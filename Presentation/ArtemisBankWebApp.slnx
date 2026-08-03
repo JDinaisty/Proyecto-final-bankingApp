@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="../Core/ArtemisBankDomain/ArtemisBankDomain.csproj" />
+    <Project Path="../Core/ArtemisBankLogic/ArtemisBankLogic.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="../Infrastructure/ArtemisBankIdentity/ArtemisBankIdentity.csproj" />
+    <Project Path="../Infrastructure/ArtemisBankPersistence/ArtemisBankPersistence.csproj" />
+    <Project Path="../Infrastructure/ArtemisBankShared/ArtemisBankShared.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="ArtemisBankWebApi/ArtemisBankWebApi.csproj" />
+    <Project Path="ArtemisBankWebApp/ArtemisBankWebApp.csproj" />
+  </Folder>
+</Solution>

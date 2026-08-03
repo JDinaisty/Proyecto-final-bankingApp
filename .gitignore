@@ -1,0 +1,54 @@
+## [ Archivos del Entorno y Compilación de .NET ]
+# Ignorar carpetas de salida de compilación (Binarios)
+[Bb]in/
+[Oo]bj/
+
+# Ignorar archivos publicados y builds listos para producción
+[Log]s/
+[Tt]mp/
+publish/
+**/App_Data/Jobs/
+
+## [ Herramientas de Desarrollo y Paquetes ]
+# Paquetes NuGet descargados automáticamente
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+
+# Paquetes a nivel de solución (versiones antiguas de .NET)
+**/packages/
+
+## [ Archivos Locales y Secretos (Seguridad) ]
+# Configuración local de la app (¡Nunca subas contraseñas!)
+appsettings.Development.json
+appsettings.Local.json
+*.secrets.json
+
+# Archivos de secretos de usuario de .NET Core (.NET User Secrets)
+secrets.json
+
+## [ IDE - Visual Studio ]
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos de caché del compilador (Roslyn)
+*.suo
+*.userprefs
+
+## [ IDE - Visual Studio Code ]
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+*.code-workspace
+
+## [ IDE - JetBrains Rider ]
+.idea/
+*.sln.iml
+
+## [ Sistemas Operativos ]
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+@ArtemisBankWebApi_HostAddress = http://localhost:5084
+
+GET {{ArtemisBankWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
