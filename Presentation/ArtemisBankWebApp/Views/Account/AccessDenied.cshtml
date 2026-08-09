@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<div class="container mt-5 text-center">
+    <div class="alert alert-warning">
+        <h3 class="text-danger">¡Alto ahí!</h3>
+
+        <!-- Mensaje exacto requerido por el documento funcional-->
+        <p class="lead">No posee permisos para acceder a esta sección.</p>
+
+        <p>Has intentado ingresar a una pantalla (como el Dashboard de Administrador) pero tu rol actual no te lo permite.</p>
+
+        <form method="post" asp-controller="Account" asp-action="Logout">
+            <button type="submit" class="btn btn-dark mt-3">Cerrar sesión e intentar con otro usuario</button>
+        </form>
+    </div>
+</div>
