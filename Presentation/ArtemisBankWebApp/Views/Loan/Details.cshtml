@@ -1,0 +1,51 @@
+﻿@model ArtemisBankLogic.ViewModels.LoanVM.LoanViewModel
+@{
+    ViewData["Title"] = "Detalles préstamos";
+}
+<div class="container mt-4">
+    <h2>Detalles del Préstamo</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Información General</h5>
+            <p><strong>Número:</strong> @Model.LoanNumber</p>
+            <p><strong>Monto Aprobado:</strong> RD$ @Model.CapitalAmount.ToString("N2")</p>
+            <p><strong>Tasa Anual:</strong> @Model.AnnualInterestRate%</p>
+            <p><strong>Plazo:</strong> @Model.TermInMonths meses</p>
+            <p><strong>Estado:</strong> @Model.Status</p>
+        </div>
+    </div>
+
+    <h4>Tabla de Amortización</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Cuota #</th>
+                <th>Vencimiento</th>
+                <th>Valor Cuota</th>
+                <th>Interés</th>
+                <th>Capital</th>
+                <th>Saldo Pendiente</th>
+                <th>Estado</th>
+                <th>Atraso</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var quota in ViewBag.AmortizationTable)
+            {
+                <tr>
+                    <td>@quota.InstallmentNumber</td>
+                    <td>@quota.DueDate.ToString("dd/MM/yyyy")</td>
+                    <td>RD$ @quota.InstallmentAmount.ToString("N2")</td>
+                    <td>RD$ @quota.InterestAmount.ToString("N2")</td>
+                    <td>RD$ @quota.CapitalAmount.ToString("N2")</td>
+                    <td>RD$ @quota.PendingInstallmentAmount.ToString("N2")</td>
+                    <td>@quota.PaymentStatus</td>
+                    <td>@(quota.IsLate ? "Sí" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver atrás</a>
+</div>

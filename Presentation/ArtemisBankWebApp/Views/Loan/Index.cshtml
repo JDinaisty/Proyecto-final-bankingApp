@@ -1,0 +1,75 @@
+﻿@model IEnumerable<ArtemisBankLogic.ViewModels.LoanVM.LoanViewModel>
+@{
+    ViewData["Title"] = "Gestión de préstamos";
+}
+<div class="container mt-4">
+    <h2>Gestión de préstamos</h2>
+
+    <!-- Botón de asignar y filtros -->
+    <div class="d-flex justify-content-between my-3">
+        <a asp-action="Create" class="btn btn-primary">Asignar préstamo</a>
+
+        <form asp-action="Index" method="get" class="d-flex gap-2">
+            <input type="text" name="identification" class="form-control" placeholder="Buscar por Cédula" value="@ViewBag.Identification" />
+            <select name="status" class="form-select">
+                <option value="Activos" selected="@(ViewBag.CurrentStatus == "Activos")">Activos</option>
+                <option value="Completados" selected="@(ViewBag.CurrentStatus == "Completados")">Completados</option>
+                <option value="Todos" selected="@(ViewBag.CurrentStatus == "Todos")">Todos</option>
+            </select>
+            <button type="submit" class="btn btn-secondary">Filtrar</button>
+        </form>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-warning">@ViewBag.Error</div>
+    }
+
+    <!-- Tabla de préstamos -->
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Número</th>
+                <th>Cliente</th>
+                <th>Capital Aprobado</th>
+                <th>Total Cuotas</th>
+                <th>Pagadas</th>
+                <th>Monto Pendiente</th>
+                <th>Tasa Anual</th>
+                <th>Plazo</th>
+                <th>Estado Préstamo</th>
+                <th>Estado Cliente</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.LoanNumber</td>
+                    <td>@item.ClientFullName</td>
+                    <td>RD$ @item.CapitalAmount.ToString("N2")</td>
+                    <td>@item.TotalInstallments</td>
+                    <td>@item.PaidInstallments</td>
+                    <td>RD$ @item.PendingAmount.ToString("N2")</td>
+                    <td>@item.AnnualInterestRate%</td>
+                    <td>@item.TermInMonths meses</td>
+                    <td>@item.Status</td>
+                    <td>@item.ClientPaymentStatus</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Ver detalles</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Paginación -->
+    <div class="d-flex justify-content-center">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <a asp-action="Index" asp-route-page="@i" asp-route-status="@ViewBag.CurrentStatus" asp-route-identification="@ViewBag.Identification" class="btn btn-sm @(i == ViewBag.CurrentPage ? "btn-primary" : "btn-outline-primary") mx-1">@i</a>
+        }
+    </div>
+</div>

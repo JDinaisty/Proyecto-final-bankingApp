@@ -1,4 +1,5 @@
-﻿using ArtemisBankLogic.Services;
+﻿using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.Services;
 using Core.Application.Interfaces.Services;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,6 +13,7 @@ namespace Application
         {
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
             services.AddTransient<IDashboardService, DashboardService>();
+            services.AddTransient<ILoanService, LoanService>();
 
             return services;
         }

@@ -21,4 +21,8 @@
     <ProjectReference Include="..\..\Infrastructure\ArtemisBankShared\ArtemisBankShared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Loan\NewFolder\" />
+  </ItemGroup>
+
 </Project>

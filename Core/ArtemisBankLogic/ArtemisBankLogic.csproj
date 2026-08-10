@@ -17,8 +17,4 @@
     <ProjectReference Include="..\ArtemisBankDomain\ArtemisBankDomain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Interfaces\Services\" />
-  </ItemGroup>
-
 </Project>
