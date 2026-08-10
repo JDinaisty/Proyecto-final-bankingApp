@@ -14,7 +14,7 @@ namespace Application
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
             services.AddTransient<IDashboardService, DashboardService>();
             services.AddTransient<ILoanService, LoanService>();
-
+            services.AddTransient<ISavingsAccountService, SavingsAccountService>();
             return services;
         }
     }

@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Gestión de Cuentas de Ahorro";
+}
+@model IEnumerable<ArtemisBankLogic.ViewModels.SavingsAccountVM.SavingsAccountViewModel>
+
+<div class="container mt-4">
+    <h2>Gestión de Cuentas de Ahorro</h2>
+
+    <div class="d-flex justify-content-between my-3">
+        <a asp-action="Create" class="btn btn-primary">Asignar cuenta de ahorro</a>
+
+        <form asp-action="Index" method="get" class="d-flex gap-2">
+            <input type="text" name="identification" class="form-control" placeholder="Buscar por Cédula" value="@ViewBag.Identification" />
+
+            <select name="type" class="form-select">
+                <option value="Todas" selected="@(ViewBag.CurrentType == "Todas")">Todas</option>
+                <option value="Principal" selected="@(ViewBag.CurrentType == "Principal")">Principal</option>
+                <option value="Secundaria" selected="@(ViewBag.CurrentType == "Secundaria")">Secundaria</option>
+            </select>
+
+            <select name="status" class="form-select">
+                <option value="Todas" selected="@(ViewBag.CurrentStatus == "Todas")">Todas</option>
+                <option value="Activas" selected="@(ViewBag.CurrentStatus == "Activas")">Activas</option>
+                <option value="Canceladas" selected="@(ViewBag.CurrentStatus == "Canceladas")">Canceladas</option>
+            </select>
+
+            <button type="submit" class="btn btn-secondary">Filtrar</button>
+        </form>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-warning">@ViewBag.Error</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Número de cuenta</th>
+                <th>Cliente</th>
+                <th>Balance</th>
+                <th>Tipo de cuenta</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@item.AccountNumber</td>
+                    <td>@item.ClientFullName</td>
+                    <td class="@(item.Balance > 0 ? "text-success fw-bold" : "")">RD$ @item.Balance.ToString("N2")</td>
+                    <td>
+                        <span class="badge @(item.Type == "Principal" ? "bg-primary" : "bg-info text-dark")">@item.Type</span>
+                    </td>
+                    <td>
+                        <span class="badge @(item.Status == "Activa" ? "bg-success" : "bg-danger")">@item.Status</span>
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Ver detalles</a>
+
+                        @if (item.Type == "Secundaria" && item.Status == "Activa")
+                        {
+                            <a asp-action="Cancel" asp-route-id="@item.Id" class="btn btn-sm btn-danger ms-1">Cancelar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-center">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <a asp-action="Index" asp-route-page="@i" asp-route-status="@ViewBag.CurrentStatus" asp-route-type="@ViewBag.CurrentType" asp-route-identification="@ViewBag.Identification" class="btn btn-sm @(i == ViewBag.CurrentPage ? "btn-primary" : "btn-outline-primary") mx-1">@i</a>
+        }
+    </div>
+</div>
