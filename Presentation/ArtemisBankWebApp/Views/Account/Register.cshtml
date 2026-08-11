@@ -1,0 +1,124 @@
+﻿@model ApplicationLogic.ViewModels.WriteVM.RegisterViewModel
+@{
+    ViewData["Title"] = "Crear Cuenta";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-8">
+        <div class="card card-shadow p-4">
+
+            <div class="text-center mb-4">
+                <h3 class="fw-bold">Únete a Real Estate App</h3>
+                <p class="text-muted">Crea tu cuenta como Cliente o Agente Inmobiliario</p>
+                <div class="position-relative d-inline-block mt-2">
+                    <img id="avatar-preview"
+                         src="https://placeholder.com"
+                         alt="Vista previa"
+                         class="rounded-circle border border-3 border-primary shadow-sm"
+                         style="width: 130px; height: 130px; object-fit: cover;" />
+                </div>
+            </div>
+
+            <form asp-action="Register" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" type="email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Username" class="form-label"></label>
+                        <input asp-for="Username" class="form-control" />
+                        <span asp-validation-for="Username" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" type="password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="UserType" class="form-label"></label>
+                        <select asp-for="UserType" class="form-select">
+                            <option value="">Seleccione un tipo...</option>
+                            <option value="Cliente">Cliente (Buscar propiedades)</option>
+                            <option value="Agente">Agente (Publicar propiedades)</option>
+                        </select>
+                        <span asp-validation-for="UserType" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="ProfilePictureFile" class="form-label"></label>
+                        <input asp-for="ProfilePictureFile" id="input-profile-picture" type="file" class="form-control" accept="image/*" />
+                        <span asp-validation-for="ProfilePictureFile" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-2">
+                    <button type="submit" class="btn btn-primary btn-lg">Completar Registro</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById('input-profile-picture').addEventListener('change', function(event) {
+            const input = event.target;
+            const preview = document.getElementById('avatar-preview');
+
+            // Verificamos si se seleccionó al menos un archivo
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const reader = new FileReader();
+
+                // Actualizamos la fuente de la imagen cuando termine de leer el archivo
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                }
+
+                reader.readAsDataURL(file);
+            } else {
+                // Si el usuario cancela o limpia la selección, restauramos el placeholder por defecto
+                preview.src = "https://placeholder.com";
+            }
+        });
+    </script>
+}

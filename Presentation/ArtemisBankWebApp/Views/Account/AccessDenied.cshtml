@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Acceso Denegado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card card-shadow border-0 text-center p-5">
+            <div class="card-body">
+                <!-- Ícono de advertencia -->
+                <i class="bi bi-shield-lock-fill text-danger mb-3" style="font-size: 5rem;"></i>
+
+                <h2 class="fw-bold text-dark mb-3">Acceso Denegado</h2>
+                <h5 class="text-muted mb-4">No tienes los permisos necesarios para acceder a esta sección.</h5>
+
+                <div class="alert alert-light border shadow-sm mb-4" role="alert">
+                    <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                    Si crees que esto es un error, por favor contacta al administrador del sistema.
+                </div>
+
+                <div class="d-grid gap-2 col-8 mx-auto">
+                    <!-- Redirigimos al LoginRedirect para que el controlador decida a dónde enviarlo
+                         dependiendo de si es admin, agente o cliente -->
+                    <a asp-controller="Account" asp-action="LoginRedirect" class="btn btn-primary btn-lg fw-bold shadow-sm">
+                        <i class="bi bi-house-door-fill me-2"></i> Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Activación de Cuenta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Obtenemos los resultados enviados desde el controlador
+    bool hasError = ViewBag.HasError ?? true;
+    string message = ViewBag.Message ?? "Ocurrió un error inesperado al procesar la solicitud.";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card card-shadow border-0 text-center p-5">
+            <div class="card-body">
+
+                @if (hasError)
+                {
+                    <i class="bi bi-x-circle-fill text-danger mb-3" style="font-size: 5rem;"></i>
+                    <h2 class="fw-bold text-dark mb-3">Error de Activación</h2>
+                    <p class="text-muted fs-5 mb-4">@message</p>
+
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg fw-bold shadow-sm w-100">
+                        Ir al inicio
+                    </a>
+                }
+                else
+                {
+                    <i class="bi bi-check-circle-fill text-success mb-3" style="font-size: 5rem;"></i>
+                    <h2 class="fw-bold text-dark mb-3">¡Cuenta Activada!</h2>
+                    <p class="text-muted fs-5 mb-4">@message</p>
+
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg fw-bold shadow-sm w-100">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Iniciar Sesión Ahora
+                    </a>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Verifica tu cuenta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card card-shadow border-0 text-center p-5">
+            <div class="card-body">
+                <!-- Ícono de correo -->
+                <div class="mb-4">
+                    <i class="bi bi-envelope-check text-primary" style="font-size: 5rem;"></i>
+                </div>
+
+                <h2 class="fw-bold text-dark mb-3">¡Cuenta creada con éxito!</h2>
+
+                <div class="alert alert-light border shadow-sm mb-4 p-4 text-start" role="alert">
+                    <h5 class="fw-bold"><i class="bi bi-info-circle-fill text-primary me-2"></i> Falta un último paso:</h5>
+                    <p class="mb-0 text-muted">
+                        Te hemos enviado un correo electrónico con un enlace de confirmación.
+                        Por favor, <strong>revisa tu bandeja de entrada (y la carpeta de spam)</strong> y haz clic en el enlace para activar tu cuenta.
+                    </p>
+                </div>
+
+                <div class="d-grid gap-2 col-8 mx-auto">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg fw-bold shadow-sm">
+                        <i class="bi bi-house-door me-2"></i> Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
