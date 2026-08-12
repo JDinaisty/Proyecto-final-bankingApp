@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces.Generics;
 using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.ViewModels.LoanVM;
+using AutoMapper;
 using Core.Application.Interfaces.Identity;
 using Core.Application.Interfaces.Services;
 using Core.Domain.Entities;
@@ -19,26 +20,36 @@ namespace ArtemisBankWebApp.Controllers
         private readonly ILoanService _loanService;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
+        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo; // <-- NUEVO: Repositorio de Cuotas
         private readonly IUserQueriesService _userQueriesService;
+        private readonly IMapper _mapper;
 
         public LoanController(
             ILoanService loanService,
             IGenericReadRepository<Loan> loanReadRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IUserQueriesService userQueriesService)
+            IGenericReadRepository<AmortizationQuota> quotaReadRepo, // <-- NUEVO
+            IUserQueriesService userQueriesService,
+            IMapper mapper)
         {
             _loanService = loanService;
             _loanReadRepo = loanReadRepo;
             _creditCardReadRepo = creditCardReadRepo;
+            _quotaReadRepo = quotaReadRepo; // <-- NUEVO
             _userQueriesService = userQueriesService;
+            _mapper = mapper;
         }
 
         // --- 1. PANTALLA INICIAL (LISTADO) ---
         [HttpGet]
-        public async Task<IActionResult> Index(string identification, string status = "Activos", int page = 1)
+        public async Task<IActionResult> Index(string? identification, string status = "Activos", int page = 1)
         {
             int pageSize = 20;
             var loans = await _loanReadRepo.GetAllAsync();
+
+            var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
+            var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
+            var allClients = activeClients.Concat(inactiveClients).ToList();
 
             if (status == "Activos")
                 loans = loans.Where(l => l.Status == "Activo").ToList();
@@ -47,17 +58,16 @@ namespace ArtemisBankWebApp.Controllers
 
             if (!string.IsNullOrEmpty(identification))
             {
-                var clients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
-                var client = clients.FirstOrDefault(c => c.Identification == identification);
+                var searchClient = allClients.FirstOrDefault(c => c.Identification == identification);
 
-                if (client == null)
+                if (searchClient == null)
                 {
                     ViewBag.Error = "No existe un cliente registrado con esta cédula.";
                     loans = new List<Loan>();
                 }
                 else
                 {
-                    loans = loans.Where(l => l.ClientId == client.Id).ToList();
+                    loans = loans.Where(l => l.ClientId.ToString().ToLower() == searchClient.Id.ToString().ToLower()).ToList();
                     if (!loans.Any())
                         ViewBag.Error = "Este cliente no tiene préstamos registrados.";
                 }
@@ -66,19 +76,23 @@ namespace ArtemisBankWebApp.Controllers
             var sortedLoans = loans.OrderByDescending(l => l.Id).ToList();
             var pagedLoans = sortedLoans.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
-            var viewModels = pagedLoans.Select(l => new LoanViewModel
+            var viewModels = _mapper.Map<List<LoanViewModel>>(pagedLoans);
+
+            // NUEVO: Traemos todas las cuotas de la base de datos
+            var allQuotas = await _quotaReadRepo.GetAllAsync();
+
+            foreach (var vm in viewModels)
             {
-                Id = l.Id,
-                LoanNumber = l.LoanNumber,
-                CapitalAmount = l.CapitalAmount,
-                AnnualInterestRate = l.AnnualInterestRate,
-                TermInMonths = l.TermInMonths,
-                PendingAmount = l.PendingAmount,
-                Status = l.Status,
-                TotalInstallments = l.AmortizationQuotas?.Count ?? 0,
-                PaidInstallments = l.AmortizationQuotas?.Count(q => q.PaymentStatus == "Pagada") ?? 0,
-                ClientPaymentStatus = l.AmortizationQuotas != null && l.AmortizationQuotas.Any(q => q.IsLate) ? "En mora" : "Al día"
-            }).ToList();
+                // Asignamos el nombre
+                var clientObj = allClients.FirstOrDefault(c => c.Id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
+                vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
+
+                // NUEVO: Filtramos y contamos las cuotas exactas de este préstamo
+                var loanQuotas = allQuotas.Where(q => q.LoanId == vm.Id).ToList();
+                vm.TotalInstallments = loanQuotas.Count;
+                vm.PaidInstallments = loanQuotas.Count(q => q.PaymentStatus == "Pagada");
+                vm.ClientPaymentStatus = loanQuotas.Any(q => q.IsLate) ? "En mora" : "Al día";
+            }
 
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = (int)Math.Ceiling(sortedLoans.Count / (double)pageSize);
@@ -90,9 +104,8 @@ namespace ArtemisBankWebApp.Controllers
 
         // --- 2. ASIGNAR PRÉSTAMO (GET) ---
         [HttpGet]
-        public async Task<IActionResult> Create(string identification)
+        public async Task<IActionResult> Create(string? identification)
         {
-            // Pasamos la cédula para filtrar si el usuario usó el buscador
             await LoadClientsToViewBag(identification);
             return View(new LoanSaveViewModel());
         }
@@ -137,31 +150,22 @@ namespace ArtemisBankWebApp.Controllers
 
             if (loan == null) return NotFound();
 
-            var vm = new LoanViewModel
-            {
-                Id = loan.Id,
-                LoanNumber = loan.LoanNumber,
-                CapitalAmount = loan.CapitalAmount,
-                AnnualInterestRate = loan.AnnualInterestRate,
-                TermInMonths = loan.TermInMonths,
-                Status = loan.Status
-            };
+            var vm = _mapper.Map<LoanViewModel>(loan);
 
-            if (loan.AmortizationQuotas != null)
-            {
-                var quotasVm = loan.AmortizationQuotas.Select(q => new AmortizationQuotaViewModel
-                {
-                    InstallmentNumber = q.InstallmentNumber,
-                    DueDate = q.DueDate,
-                    InstallmentAmount = q.InstallmentAmount,
-                    InterestAmount = q.InterestAmount,
-                    CapitalAmount = q.CapitalAmount,
-                    PendingInstallmentAmount = q.PendingInstallmentAmount,
-                    PaymentStatus = q.PaymentStatus,
-                    IsLate = q.IsLate
-                }).OrderBy(q => q.InstallmentNumber).ToList();
+            var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
+            var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
+            var allClients = activeClients.Concat(inactiveClients).ToList();
 
-                ViewBag.AmortizationTable = quotasVm;
+            var clientObj = allClients.FirstOrDefault(c => c.Id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
+            vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
+
+            // NUEVO: Buscamos las cuotas directamente con el repositorio
+            var allQuotas = await _quotaReadRepo.GetAllAsync();
+            var loanQuotasEntities = allQuotas.Where(q => q.LoanId == id).OrderBy(q => q.InstallmentNumber).ToList();
+
+            if (loanQuotasEntities.Any())
+            {
+                ViewBag.AmortizationTable = _mapper.Map<List<AmortizationQuotaViewModel>>(loanQuotasEntities);
             }
             else
             {
@@ -205,37 +209,33 @@ namespace ArtemisBankWebApp.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // --- METODO DE AYUDA: Carga clientes, buscador y promedios ---
-        private async Task LoadClientsToViewBag(string identification = null)
+        // --- METODO DE AYUDA ---
+        private async Task LoadClientsToViewBag(string? identification = null)
         {
             var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
             var loans = await _loanReadRepo.GetAllAsync();
             var cards = await _creditCardReadRepo.GetAllAsync();
 
-            // 1. Calcular promedio de deuda del sistema
             decimal totalSystemDebt = loans.Where(l => l.Status == "Activo").Sum(l => l.PendingAmount) +
                                       cards.Where(c => c.Status == "Activa").Sum(c => c.CurrentDebt);
 
             ViewBag.AverageSystemDebt = activeClients.Any() ? totalSystemDebt / activeClients.Count : 0;
 
-            // 2. Filtrar clientes que no tienen préstamos activos
-            var eligible = activeClients.Where(c => !loans.Any(l => l.ClientId == c.Id && l.Status == "Activo")).ToList();
+            var eligible = activeClients.Where(c => !loans.Any(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo")).ToList();
 
-            // 3. Aplicar filtro de búsqueda por cédula si existe
             if (!string.IsNullOrEmpty(identification))
             {
                 eligible = eligible.Where(c => c.Identification == identification).ToList();
             }
 
-            // 4. Mapear datos exactos para la tabla
             ViewBag.EligibleClients = eligible.Select(c => new
             {
                 Id = c.Id,
                 Identification = c.Identification ?? "N/A",
                 FullName = $"{c.FirstName} {c.LastName}",
                 Email = c.Email,
-                TotalDebt = loans.Where(l => l.ClientId == c.Id && l.Status == "Activo").Sum(l => l.PendingAmount) +
-                            cards.Where(card => card.ClientId == c.Id && card.Status == "Activa").Sum(card => card.CurrentDebt)
+                TotalDebt = loans.Where(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo").Sum(l => l.PendingAmount) +
+                            cards.Where(card => card.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && card.Status == "Activa").Sum(card => card.CurrentDebt)
             }).ToList();
 
             ViewBag.SearchId = identification;

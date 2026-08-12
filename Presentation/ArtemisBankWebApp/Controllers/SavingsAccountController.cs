@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces.Generics;
 using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.ViewModels.SavingsAccountVM;
+using AutoMapper;
 using Core.Application.Interfaces.Identiti;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
@@ -22,6 +23,7 @@ namespace ArtemisBankWebApp.Controllers
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
         private readonly IUserQueriesService _userQueriesService;
+        private readonly IMapper _mapper; // <-- Inyectamos AutoMapper
 
         public SavingsAccountController(
             ISavingsAccountService savingsService,
@@ -29,7 +31,8 @@ namespace ArtemisBankWebApp.Controllers
             IGenericReadRepository<Transaction> transactionReadRepo,
             IGenericReadRepository<Loan> loanReadRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IUserQueriesService userQueriesService)
+            IUserQueriesService userQueriesService,
+            IMapper mapper)
         {
             _savingsService = savingsService;
             _savingsReadRepo = savingsReadRepo;
@@ -37,6 +40,7 @@ namespace ArtemisBankWebApp.Controllers
             _loanReadRepo = loanReadRepo;
             _creditCardReadRepo = creditCardReadRepo;
             _userQueriesService = userQueriesService;
+            _mapper = mapper;
         }
 
         // --- 1. LISTADO PRINCIPAL ---
@@ -59,8 +63,8 @@ namespace ArtemisBankWebApp.Controllers
                 }
                 else
                 {
-                    // CORREGIDO: searchClient.Id ya es un Guid
-                    accounts = accounts.Where(a => a.ClientId == searchClient.Id).ToList();
+                    // Asumimos que es comparando strings o Guids según tu Entity
+                    accounts = accounts.Where(a => a.ClientId.ToString().ToLower() == searchClient.Id.ToString().ToLower()).ToList();
                     if (!accounts.Any())
                         ViewBag.Error = "Este cliente no tiene cuentas de ahorro registradas.";
                 }
@@ -79,16 +83,14 @@ namespace ArtemisBankWebApp.Controllers
 
             var pagedAccounts = sortedAccounts.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
-            var viewModels = pagedAccounts.Select(a => new SavingsAccountViewModel
+            // 1. EL PODER DE AUTOMAPPER: Mapea todo automático de Entity a ViewModel
+            var viewModels = _mapper.Map<List<SavingsAccountViewModel>>(pagedAccounts);
+
+            // 2. Asignamos el nombre del cliente cruzando con Identity
+            foreach (var vm in viewModels)
             {
-                Id = a.Id,
-                AccountNumber = a.AccountNumber,
-                ClientId = a.ClientId,
-                ClientFullName = GetClientFullName(allClients, a.ClientId),
-                Balance = a.Balance,
-                Type = a.Type,
-                Status = a.Status
-            }).ToList();
+                vm.ClientFullName = GetClientFullName(allClients, vm.ClientId);
+            }
 
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = (int)Math.Ceiling(sortedAccounts.Count / (double)pageSize);
@@ -143,29 +145,20 @@ namespace ArtemisBankWebApp.Controllers
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
             var allClients = clients.Concat(inactiveClients).ToList();
 
-            ViewBag.AccountInfo = new SavingsAccountViewModel
-            {
-                AccountNumber = account.AccountNumber,
-                ClientFullName = GetClientFullName(allClients, account.ClientId),
-                Balance = account.Balance,
-                Type = account.Type,
-                Status = account.Status
-            };
+            // Mapeamos a ViewModel usando AutoMapper
+            var accountVm = _mapper.Map<SavingsAccountViewModel>(account);
+            accountVm.ClientFullName = GetClientFullName(allClients, account.ClientId);
+
+            ViewBag.AccountInfo = accountVm;
 
             var allTransactions = await _transactionReadRepo.GetAllAsync();
-            var accountTransactions = allTransactions
+            var accountTransactionsEntities = allTransactions
                 .Where(t => t.SavingsAccountId == id)
                 .OrderByDescending(t => t.TransactionDate)
-                .Select(t => new TransactionHistoryViewModel
-                {
-                    Id = t.Id,
-                    Date = t.TransactionDate,
-                    Amount = t.Amount,
-                    TransactionType = t.TransactionType,
-                    Beneficiary = t.Beneficiary,
-                    Origin = t.Origin,
-                    Status = t.Status
-                }).ToList();
+                .ToList();
+
+            // Mapeamos el historial usando AutoMapper
+            var accountTransactions = _mapper.Map<List<TransactionHistoryViewModel>>(accountTransactionsEntities);
 
             return View(accountTransactions);
         }
@@ -182,12 +175,8 @@ namespace ArtemisBankWebApp.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            // CORREGIDO: Mapeamos a ViewModel para no romper la Onion Architecture
-            var vm = new SavingsAccountViewModel
-            {
-                Id = account.Id,
-                AccountNumber = account.AccountNumber
-            };
+            // Mapeamos a ViewModel para no romper la Onion Architecture
+            var vm = _mapper.Map<SavingsAccountViewModel>(account);
 
             return View(vm);
         }
@@ -200,7 +189,6 @@ namespace ArtemisBankWebApp.Controllers
 
             if (response.HasError)
             {
-                // CORREGIDO: Evitamos el warning de nulos (CS8625)
                 TempData["ErrorMessage"] = response.Error ?? "Error desconocido al cancelar la cuenta.";
                 return RedirectToAction("Cancel", new { id = id });
             }
@@ -222,15 +210,14 @@ namespace ArtemisBankWebApp.Controllers
                 eligible = eligible.Where(c => c.Identification == identification).ToList();
             }
 
-            // CORREGIDO: c.Id ya es un Guid en todos los filtros
             ViewBag.EligibleClients = eligible.Select(c => new
             {
                 Id = c.Id,
                 Identification = c.Identification ?? "N/A",
                 FullName = $"{c.FirstName} {c.LastName}",
                 Email = c.Email,
-                TotalDebt = loans.Where(l => l.ClientId == c.Id && l.Status == "Activo").Sum(l => l.PendingAmount) +
-                            cards.Where(card => card.ClientId == c.Id && card.Status == "Activa").Sum(card => card.CurrentDebt)
+                TotalDebt = loans.Where(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo").Sum(l => l.PendingAmount) +
+                            cards.Where(card => card.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && card.Status == "Activa").Sum(card => card.CurrentDebt)
             }).ToList();
 
             ViewBag.SearchId = identification;
@@ -238,8 +225,7 @@ namespace ArtemisBankWebApp.Controllers
 
         private string GetClientFullName(IEnumerable<dynamic> clients, Guid clientId)
         {
-            // CORREGIDO: c.Id ya es un Guid
-            var client = clients.FirstOrDefault(c => c.Id == clientId);
+            var client = clients.FirstOrDefault(c => c.Id.ToString().ToLower() == clientId.ToString().ToLower());
             return client != null ? $"{client.FirstName} {client.LastName}" : "Desconocido";
         }
     }
