@@ -15,6 +15,7 @@ namespace Application
             services.AddTransient<IDashboardService, DashboardService>();
             services.AddTransient<ILoanService, LoanService>();
             services.AddTransient<ISavingsAccountService, SavingsAccountService>();
+            services.AddTransient<IClientTransactionService, ClientTransactionService>();
             return services;
         }
     }

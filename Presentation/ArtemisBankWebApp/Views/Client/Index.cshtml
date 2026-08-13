@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Mi Banca - Inicio";
+    var accounts = ViewBag.MyAccounts as List<Core.Domain.Entities.SavingsAccount>;
+}
+
+<div class="container mt-4">
+    <!-- Mensajes de Éxito al hacer transferencias -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">Hola, @ViewBag.ClientName <span class="fs-4">👋</span></h2>
+            <p class="text-muted">Bienvenido a tu portal de banca en línea.</p>
+        </div>
+    </div>
+
+    <!-- Menú Rápido de Transacciones -->
+    <h5 class="fw-bold mb-3">Acciones Rápidas</h5>
+    <div class="row mb-5">
+        <div class="col-md-3 mb-3">
+            <a asp-controller="ClientTransaction" asp-action="Express" class="btn btn-primary w-100 py-3 shadow-sm rounded-3 fw-bold">
+                <i class="bi bi-send fs-4 d-block mb-1"></i> Transacción Express
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="ClientTransaction" asp-action="CreditCardPayment" class="btn btn-success w-100 py-3 shadow-sm rounded-3 fw-bold">
+                <i class="bi bi-credit-card fs-4 d-block mb-1"></i> Pagar Tarjeta
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="ClientTransaction" asp-action="LoanPayment" class="btn btn-warning w-100 py-3 shadow-sm rounded-3 fw-bold text-dark">
+                <i class="bi bi-cash-stack fs-4 d-block mb-1"></i> Pagar Préstamo
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="ClientTransaction" asp-action="BeneficiaryTransfer" class="btn btn-info w-100 py-3 shadow-sm rounded-3 fw-bold text-dark">
+                <i class="bi bi-people-fill fs-4 d-block mb-1"></i> Pago a Beneficiario
+            </a>
+        </div>
+    </div>
+
+    <!-- Resumen de Cuentas (Solo para que no se vea vacío) -->
+    <h5 class="fw-bold mb-3">Mis Cuentas de Ahorro</h5>
+    <div class="row">
+        @if (accounts != null && accounts.Any())
+        {
+            foreach (var account in accounts)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 bg-light rounded-4">
+                        <div class="card-body p-4">
+                            <h6 class="text-muted text-uppercase fw-bold mb-1">Cuenta @account.Type</h6>
+                            <h4 class="mb-3">@account.AccountNumber</h4>
+                            <p class="mb-0 text-muted small">Balance Disponible</p>
+                            <h3 class="text-success fw-bold mb-0">RD$ @account.Balance.ToString("N2")</h3>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-light border">No tienes cuentas activas en este momento.</div>
+            </div>
+        }
+    </div>
+</div>

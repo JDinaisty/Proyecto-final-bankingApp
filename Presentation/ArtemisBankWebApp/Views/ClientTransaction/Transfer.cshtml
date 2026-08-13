@@ -1,0 +1,73 @@
+﻿@model ArtemisBankLogic.ViewModels.ClientTransactionVM.TransferViewModel
+@{
+    ViewData["Title"] = "Transferencia entre Cuentas";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0"><i class="bi bi-arrow-left-right me-2"></i> Transferencia Propia</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted text-center mb-4">Mueva fondos rápidamente entre sus propias cuentas de ahorro.</p>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger shadow-sm">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> Corrija los errores a continuación.
+                            <div asp-validation-summary="All" class="mt-2 mb-0"></div>
+                        </div>
+                    }
+
+                    <form asp-action="Transfer" method="post">
+
+                        <!-- Cuenta de Origen -->
+                        <div class="mb-4">
+                            <label asp-for="SourceAccountId" class="form-label fw-bold"></label>
+                            <select asp-for="SourceAccountId" class="form-select form-select-lg" asp-items="ViewBag.MyAccounts">
+                                <option value="">-- Seleccione la cuenta origen --</option>
+                            </select>
+                            <span asp-validation-for="SourceAccountId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Cuenta de Destino -->
+                        <div class="mb-4">
+                            <label asp-for="DestinationAccountId" class="form-label fw-bold"></label>
+                            <select asp-for="DestinationAccountId" class="form-select form-select-lg" asp-items="ViewBag.MyAccounts">
+                                <option value="">-- Seleccione la cuenta destino --</option>
+                            </select>
+                            <span asp-validation-for="DestinationAccountId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Monto a Transferir -->
+                        <div class="mb-4">
+                            <label asp-for="Amount" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">RD$</span>
+                                <input asp-for="Amount" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00" />
+                            </div>
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-5">
+                            <a asp-controller="Client" asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left me-1"></i> Volver al Inicio
+                            </a>
+                            <button type="submit" class="btn btn-primary px-5">
+                                Realizar transferencia <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
