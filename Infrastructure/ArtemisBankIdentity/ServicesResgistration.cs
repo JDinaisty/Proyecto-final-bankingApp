@@ -93,6 +93,8 @@ namespace Infrastructure.Identity
             await DefaultRoles.SeedAsync(roleManager);
             await DefaultCliente.SeedAsync(userManager);
             await DefaultAdminUser.SeedAsync(userManager);
+            await DefaultCajero.SeedAsync(userManager);
+            await DefaultCommerceUser.SeedAsync(userManager);
         }
 
         private static void GeneralConfiguration(IServiceCollection services, IConfiguration config) 

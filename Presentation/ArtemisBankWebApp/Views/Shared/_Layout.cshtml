@@ -52,6 +52,29 @@
                                 </li>
                             }
 
+                            @* --- MENÚ DEL CAJERO --- *@
+                            @if (User.IsInRole("Cajero"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Cashier" asp-action="Index"><i class="bi bi-house-door"></i> Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="Deposit"><i class="bi bi-box-arrow-in-down"></i> Depósito</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="Withdrawal"><i class="bi bi-box-arrow-up"></i> Retiro</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="CreditCardPayment"><i class="bi bi-credit-card"></i> Pago a tarjeta de crédito</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="LoanPayment"><i class="bi bi-cash-stack"></i> Pago a préstamo</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="ThirdPartyTransfer"><i class="bi bi-arrow-left-right"></i> Transacciones a cuentas de terceros</a>
+                                </li>
+                            }
+
                             @* --- MENÚ DEL CLIENTE --- *@
                             @if (User.IsInRole("Cliente"))
                             {

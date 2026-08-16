@@ -91,5 +91,43 @@ namespace ArtemisBankLogic.Services
                 AverageClientDebt = averageDebt
             };
         }
+        public async Task<CashierDashboardViewModel> GetCashierDashboardAsync(string cashierId)
+        {
+            var today = DateTime.Today;
+
+            // Convertimos el string a Guid para que coincida con tu entidad Transaction
+            Guid.TryParse(cashierId, out Guid cashierGuid);
+
+            // Traemos todas las transacciones
+            var allTransactions = await _transactionRepo.GetAllAsync();
+
+            // 1. REGLA DE NEGOCIO: Filtramos usando t.CashierId
+            var cashierTodayTransactions = allTransactions
+                .Where(t => t.TransactionDate.Date == today &&
+                            t.CashierId == cashierGuid &&
+                            t.Status == "APROBADA")
+                .ToList();
+
+            // 2. Filtro de Depósitos: El origen debe ser "DEPÓSITO"
+            int deposits = cashierTodayTransactions.Count(t => t.Origin == "DEPÓSITO");
+
+            // 3. Filtro de Retiros: El beneficiario debe ser "RETIRO"
+            int withdrawals = cashierTodayTransactions.Count(t => t.Beneficiary == "RETIRO");
+
+            // 4. Filtro de Pagos (Tarjetas y Préstamos)
+            int payments = cashierTodayTransactions.Count(t =>
+                t.TransactionType == "DÉBITO" &&
+                t.Beneficiary != "RETIRO" &&
+                t.Origin != "DEPÓSITO");
+
+            // 5. Mapeo final al ViewModel
+            return new CashierDashboardViewModel
+            {
+                TodayTransactions = cashierTodayTransactions.Count,
+                TodayDeposits = deposits,
+                TodayWithdrawals = withdrawals,
+                TodayPayments = payments
+            };
+        }
     }
 }

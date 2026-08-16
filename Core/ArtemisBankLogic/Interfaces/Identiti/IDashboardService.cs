@@ -6,5 +6,6 @@ namespace Core.Application.Interfaces.Services
     public interface IDashboardService
     {
         Task<AdminDashboardViewModel> GetAdminDashboardAsync();
+        Task<CashierDashboardViewModel> GetCashierDashboardAsync(string cashierId);
     }
 }

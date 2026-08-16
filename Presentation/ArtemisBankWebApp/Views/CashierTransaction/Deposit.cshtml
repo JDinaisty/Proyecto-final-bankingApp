@@ -1,0 +1,113 @@
+﻿@model ArtemisBankLogic.ViewModels.CashierTransactionVM.DepositViewModel
+@{
+    ViewData["Title"] = "Realizar Depósito";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 border-top border-success border-4">
+            <div class="card-body p-4">
+                <h3 class="fw-bold text-success mb-3"><i class="bi bi-box-arrow-in-down me-2"></i> Realizar Depósito</h3>
+                <p class="text-muted">Acredite fondos a una cuenta de ahorro activa.</p>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Error en la validación
+                        <div asp-validation-summary="All" class="mb-0 mt-1 list-unstyled fw-bold text-danger"></div>
+                    </div>
+                }
+
+                <form asp-action="Deposit" method="post">
+                    <div class="mb-3">
+                        <label asp-for="DestinationAccountNumber" class="form-label fw-bold"></label>
+                        <input asp-for="DestinationAccountNumber" class="form-control form-control-lg" placeholder="Ej: 123456789" maxlength="9" />
+                        <span asp-validation-for="DestinationAccountNumber" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Amount" class="form-label fw-bold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text fw-bold">RD$</span>
+                            <input asp-for="Amount" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00" />
+                        </div>
+                        <span asp-validation-for="Amount" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-controller="Cashier" asp-action="Index" class="btn btn-outline-secondary btn-lg fw-bold"><i class="bi bi-arrow-left me-2"></i> Volver</a>
+                        <button type="submit" class="btn btn-success btn-lg fw-bold px-4">Realizar depósito <i class="bi bi-check-circle ms-2"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Confirmación -->
+@if (ViewBag.ShowConfirmModal == true && ViewBag.ConfirmData != null)
+{
+    var confirmData = (ArtemisBankLogic.ViewModels.CashierTransactionVM.DepositConfirmViewModel)ViewBag.ConfirmData;
+
+    <div class="modal fade" id="confirmDepositModal" tabindex="-1" aria-labelledby="confirmDepositModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 border-top border-warning border-4 shadow-lg">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" id="confirmDepositModalLabel">
+                        <i class="bi bi-exclamation-circle text-warning me-2"></i> Confirmar Depósito
+                    </h5>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <h5 class="fw-bold mb-4">¿Está seguro que desea realizar este depósito?</h5>
+
+                    <div class="bg-light p-3 rounded-3 text-start mb-4 border">
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted fw-bold">Titular:</div>
+                            <div class="col-7 fw-bold text-end">@confirmData.OwnerName</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted fw-bold">Cuenta destino:</div>
+                            <div class="col-7 fw-bold text-end">@confirmData.AccountNumber</div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-5 text-muted fw-bold">Monto a depositar:</div>
+                            <div class="col-7 fw-bold text-success text-end fs-5">RD$ @confirmData.Amount.ToString("N2")</div>
+                        </div>
+                    </div>
+
+                    <!-- El formulario que realmente procesa el depósito -->
+                    <form asp-action="ProcessDeposit" method="post">
+                        <input type="hidden" name="AccountId" value="@confirmData.AccountId" />
+                        <input type="hidden" name="AccountNumber" value="@confirmData.AccountNumber" />
+                        <input type="hidden" name="OwnerName" value="@confirmData.OwnerName" />
+                        <input type="hidden" name="Amount" value="@confirmData.Amount" />
+                        <input type="hidden" name="ClientEmail" value="@confirmData.ClientEmail" />
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="button" class="btn btn-secondary fw-bold px-4" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-warning fw-bold px-4 text-dark">Confirmar Depósito</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    @* Script para abrir el modal si la validación en el controlador fue exitosa *@
+    @if (ViewBag.ShowConfirmModal == true)
+    {
+        <script>
+            $(document).ready(function () {
+                var confirmModal = new bootstrap.Modal(document.getElementById('confirmDepositModal'));
+                confirmModal.show();
+            });
+        </script>
+    }
+}
