@@ -1,84 +1,73 @@
-﻿using Identity.Entities;
-using Microsoft.AspNetCore.Identity;
+﻿using ArtemisBankLogic.ViewModels.AuthVM;
+using Application.DTOs.User;
+using Core.Application.Interfaces.Identity; // o Identiti según tu carpeta
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+using Core.Application.Interfaces.Identiti;
 
 namespace ArtemisBankWebApp.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IAuthenticationService _authService;
 
-        public AccountController(
-            SignInManager<ApplicationUser> signInManager,
-            UserManager<ApplicationUser> userManager)
+        public AccountController(IAuthenticationService authService)
         {
-            _signInManager = signInManager;
-            _userManager = userManager;
+            _authService = authService;
         }
 
-        // Muestra el formulario de Login
-        [HttpGet]
+        [AllowAnonymous]
         public IActionResult Login()
         {
-            return View();
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+                return RedirectToRoleHome();
+
+            return View(new LoginViewModel());
         }
 
-        // Procesa el formulario de Login
         [HttpPost]
-        public async Task<IActionResult> Login(string userName, string password)
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel vm)
         {
-            // Validaciones básicas
-            if (string.IsNullOrEmpty(userName) || string.IsNullOrEmpty(password))
+            if (!ModelState.IsValid) return View(vm);
+
+            var response = await _authService.AutenticateAsync(new LoginDto
             {
-                ViewBag.Error = "Los datos de acceso son inválidos.";
-                return View();
+                UsernameOrEmail = vm.UserName,
+                Password = vm.Password
+            });
+
+            if (response.HasError)
+            {
+                ModelState.AddModelError(string.Empty, response.Error);
+                return View(vm);
             }
 
-            // Intentamos hacer el login con Identity validando la contraseña
-            var result = await _signInManager.PasswordSignInAsync(userName, password, false, false);
-
-            if (result.Succeeded)
-            {
-                var user = await _userManager.FindByNameAsync(userName);
-                var roles = await _userManager.GetRolesAsync(user);
-
-                // Redirección según el rol del usuario autenticado[cite: 1]
-                if (roles.Contains("Administrador"))
-                {
-                    return RedirectToAction("Index", "Admin");
-                }
-                else if (roles.Contains("Cajero"))
-                {
-                    return RedirectToAction("Index", "Cashier");
-                }
-                else if (roles.Contains("Cliente"))
-                {
-                    return RedirectToAction("Index", "Client");
-                }
-
-                return RedirectToAction("Index", "Home");
-            }
-
-            // Si la contraseña es incorrecta o no existe, mostramos el mensaje exigido[cite: 1]
-            ViewBag.Error = "Los datos de acceso son inválidos.";
-            return View();
+            return RedirectToRoleHome();
         }
 
-        // Pantalla a la que el sistema te patea si intentas entrar a una URL no permitida[cite: 1]
-        [HttpGet]
+        private IActionResult RedirectToRoleHome()
+        {
+            if (User.IsInRole("Administrador")) return RedirectToAction("Index", "Admin");
+            if (User.IsInRole("Cajero")) return RedirectToAction("Index", "Cashier");
+            if (User.IsInRole("Cliente")) return RedirectToAction("Index", "Client");
+
+            return RedirectToAction("AccessDenied");
+        }
+
+        [Authorize]
+        public async Task<IActionResult> Logout()
+        {
+            await _authService.SingOutAsync();
+            return RedirectToAction("Login", "Account");
+        }
+
+        [AllowAnonymous]
         public IActionResult AccessDenied()
         {
             return View();
-        }
-
-        // Para poder cerrar sesión y probar con otro usuario[cite: 1]
-        [HttpPost]
-        public async Task<IActionResult> Logout()
-        {
-            await _signInManager.SignOutAsync();
-            return RedirectToAction("Login", "Account");
         }
     }
 }
