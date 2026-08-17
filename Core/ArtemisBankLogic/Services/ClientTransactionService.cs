@@ -72,7 +72,8 @@ namespace ArtemisBankLogic.Services
             if (sourceAccount.Id == destAccount.Id) return Error("La cuenta destino no puede ser la misma cuenta de origen.");
             if (sourceAccount.Balance < vm.Amount) return Error("El monto ingresado excede el saldo disponible de la cuenta seleccionada.");
 
-            var destUser = await _userQueriesService.GetByIdAsync(destAccount.ClientId);
+            var destUserResponse = await _userQueriesService.GetByIdAsync(destAccount.ClientId);
+            var destUser = destUserResponse.Data;
             response.Error = $"{destUser.FirstName} {destUser.LastName}"; // Pasamos el nombre para la pantalla de confirmación
             return response;
         }
@@ -158,7 +159,8 @@ namespace ArtemisBankLogic.Services
             await _transactionWriteRepo.CreateAsync(debitTx);
 
             // Correo
-            var user = await _userQueriesService.GetByIdAsync(clientId);
+            var userResponse = await _userQueriesService.GetByIdAsync(clientId);
+            var user = userResponse.Data;
             try
             {
                 var email = new EmailRequestDto
@@ -251,7 +253,8 @@ namespace ArtemisBankLogic.Services
             await _transactionWriteRepo.CreateAsync(debitTx);
 
             // 5. Correo
-            var user = await _userQueriesService.GetByIdAsync(clientId);
+            var userR = await _userQueriesService.GetByIdAsync(clientId);
+            var user = userR.Data;
             try
             {
                 var email = new EmailRequestDto
@@ -377,7 +380,8 @@ namespace ArtemisBankLogic.Services
             await _transactionWriteRepo.CreateAsync(creditTx);
 
             // 3. Enviar correo de notificación
-            var user = await _userQueriesService.GetByIdAsync(clientId);
+            var userR = await _userQueriesService.GetByIdAsync(clientId);
+            var user = userR.Data;
             try
             {
                 string sourceLast4 = sourceAccount.AccountNumber.Substring(sourceAccount.AccountNumber.Length - 4);
@@ -408,8 +412,11 @@ namespace ArtemisBankLogic.Services
         {
             try
             {
-                var sourceUser = await _userQueriesService.GetByIdAsync(sourceAccount.ClientId);
-                var destUser = await _userQueriesService.GetByIdAsync(destAccount.ClientId);
+                var sourceUserR = await _userQueriesService.GetByIdAsync(sourceAccount.ClientId);
+                var destUserR = await _userQueriesService.GetByIdAsync(destAccount.ClientId);
+
+                var sourceUser = sourceUserR.Data;
+                var destUser = destUserR.Data;
 
                 var emailToSender = new EmailRequestDto
                 {

@@ -1,0 +1,49 @@
+﻿@model ArtemisBankLogic.ViewModels.CreditCardVM.CreditCardUpdateLimitViewModel
+
+@{
+    ViewData["Title"] = "Editar Límite de Crédito";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4 rounded-4">
+            <div class="mb-4">
+                <h3 class="fw-bold text-dark mb-1">Modificar Límite</h3>
+                <p class="text-muted">Ajuste el límite de crédito disponible para este producto financiero.</p>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm" role="alert"></div>
+
+                <div class="mb-4">
+                    <label asp-for="CreditLimit" class="form-label fw-bold"></label>
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-light fw-bold text-secondary">RD$</span>
+                        <input asp-for="CreditLimit" type="number" step="0.01" class="form-control fw-bold text-primary" placeholder="0.00" />
+                    </div>
+                    <span asp-validation-for="CreditLimit" class="text-danger small fw-bold"></span>
+                    <div class="form-text text-muted mt-2">
+                        <i class="bi bi-exclamation-circle me-1"></i> El nuevo límite no puede ser inferior al monto adeudado actualmente por el cliente.
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary fw-bold">
+                        <i class="bi bi-arrow-left me-1"></i> Volver atrás
+                    </a>
+                    <button type="submit" class="btn btn-primary fw-bold shadow-sm">
+                        <i class="bi bi-save-fill me-1"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

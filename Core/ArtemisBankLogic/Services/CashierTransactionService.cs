@@ -6,9 +6,7 @@ using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.ViewModels.CashierTransactionVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Security.Principal;
 
 namespace ArtemisBankLogic.Services
 {
@@ -50,7 +48,8 @@ namespace ArtemisBankLogic.Services
             if (account == null)
                 return (true, "El número de cuenta ingresado no corresponde a una cuenta válida.", null);
 
-            var client = await _userQueriesService.GetByIdAsync(account.ClientId);
+            var clientResponse = await _userQueriesService.GetByIdAsync(account.ClientId);
+            var client = clientResponse.Data;
 
             var data = new DepositConfirmViewModel
             {
@@ -152,8 +151,11 @@ namespace ArtemisBankLogic.Services
             if (account.Balance < effectiveAmount)
                 return (true, "El monto ingresado excede el saldo disponible de la cuenta.", null);
 
-            var sourceClient = await _userQueriesService.GetByIdAsync(account.ClientId);
-            var cardClient = await _userQueriesService.GetByIdAsync(card.ClientId);
+            var sourceClientResponse = await _userQueriesService.GetByIdAsync(account.ClientId);
+            var cardClientResponse = await _userQueriesService.GetByIdAsync(card.ClientId);
+
+            var sourceClient = sourceClientResponse.Data; // <--- Extraemos el Data
+            var cardClient = cardClientResponse.Data;
 
             var data = new CashierCreditCardPaymentConfirmViewModel
             {
@@ -270,8 +272,11 @@ namespace ArtemisBankLogic.Services
             if (sourceAccount.Balance < vm.Amount)
                 return (true, "El monto ingresado excede el saldo disponible de la cuenta.", null);
 
-            var sourceClient = await _userQueriesService.GetByIdAsync(sourceAccount.ClientId);
-            var destClient = await _userQueriesService.GetByIdAsync(destinationAccount.ClientId);
+            var sourceClientResponse = await _userQueriesService.GetByIdAsync(sourceAccount.ClientId);
+            var destClientResponse = await _userQueriesService.GetByIdAsync(destinationAccount.ClientId);
+
+            var sourceClient = sourceClientResponse.Data; // <--- Extraemos el Data
+            var destClient = destClientResponse.Data;
 
             var data = new CashierThirdPartyTransferConfirmViewModel
             {

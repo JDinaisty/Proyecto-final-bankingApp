@@ -32,7 +32,7 @@ namespace ArtemisBankWebApp.Controllers
         {
             // 1. Identificar al cliente logueado
             var users = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
-            var currentUser = users.FirstOrDefault(u => u.UserName == User.Identity.Name);
+            var currentUser = users.Data.FirstOrDefault(u => u.UserName == User.Identity.Name);
 
             if (currentUser == null) return RedirectToAction("Login", "Account");
 

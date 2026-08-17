@@ -49,7 +49,7 @@ namespace ArtemisBankWebApp.Controllers
 
             var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
-            var allClients = activeClients.Concat(inactiveClients).ToList();
+            var allClients = activeClients.Data.Concat(inactiveClients.Data).ToList();
 
             if (status == "Activos")
                 loans = loans.Where(l => l.Status == "Activo").ToList();
@@ -154,7 +154,7 @@ namespace ArtemisBankWebApp.Controllers
 
             var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
-            var allClients = activeClients.Concat(inactiveClients).ToList();
+            var allClients = activeClients.Data.Concat(inactiveClients.Data).ToList();
 
             var clientObj = allClients.FirstOrDefault(c => c.Id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
             vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
@@ -219,9 +219,9 @@ namespace ArtemisBankWebApp.Controllers
             decimal totalSystemDebt = loans.Where(l => l.Status == "Activo").Sum(l => l.PendingAmount) +
                                       cards.Where(c => c.Status == "Activa").Sum(c => c.CurrentDebt);
 
-            ViewBag.AverageSystemDebt = activeClients.Any() ? totalSystemDebt / activeClients.Count : 0;
+            ViewBag.AverageSystemDebt = activeClients.Data.Any() ? totalSystemDebt / activeClients.Data.Count : 0;
 
-            var eligible = activeClients.Where(c => !loans.Any(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo")).ToList();
+            var eligible = activeClients.Data.Where(c => !loans.Any(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo")).ToList();
 
             if (!string.IsNullOrEmpty(identification))
             {

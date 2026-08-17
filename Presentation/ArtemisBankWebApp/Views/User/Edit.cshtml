@@ -1,0 +1,112 @@
+﻿@model ArtemisBankLogic.ViewModels.UserVM.UserSaveViewModel
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-warning text-dark py-3 d-flex align-items-center">
+            <h3 class="h5 mb-0 fw-bold"><i class="bi bi-pencil-square me-2"></i>Modificar Datos de Usuario</h3>
+        </div>
+        <div class="card-body p-4">
+
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Role" /> <!-- Mantener el rol porque no es editable -->
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm" role="alert"></div>
+
+                <h5 class="text-secondary fw-bold border-bottom pb-2 mb-3">Datos Personales</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="FirstName" class="form-label fw-bold">Nombre <span class="text-danger">*</span></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="LastName" class="form-label fw-bold">Apellido <span class="text-danger">*</span></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Identification" class="form-label fw-bold">Cédula <span class="text-danger">*</span></label>
+                        <input asp-for="Identification" class="form-control" />
+                        <span asp-validation-for="Identification" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-bold">Correo Electrónico <span class="text-danger">*</span></label>
+                        <input asp-for="Email" type="email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary fw-bold border-bottom pb-2 mb-3">Datos de Acceso</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="UserName" class="form-label fw-bold">Nombre de Usuario <span class="text-danger">*</span></label>
+                        <input asp-for="UserName" class="form-control" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Tipo de Usuario</label>
+                        <input type="text" class="form-control bg-light" value="@Model.Role" readonly disabled />
+                        <div class="form-text"><i class="bi bi-info-circle me-1"></i>El rol del usuario no puede ser modificado.</div>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <div class="alert alert-secondary p-3 mb-0 border shadow-sm">
+                            <p class="mb-2 fw-semibold"><i class="bi bi-shield-lock me-2"></i>Cambio de Contraseña (Opcional)</p>
+                            <p class="small text-muted mb-3">Deje estos campos en blanco si no desea modificar la contraseña actual del usuario.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Password" class="form-label fw-bold">Nueva Contraseña</label>
+                                    <input asp-for="Password" type="password" class="form-control" placeholder="Ingrese nueva contraseña" />
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-bold">Confirmar Nueva Contraseña</label>
+                                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirme nueva contraseña" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monto Adicional: Solo si el usuario es de tipo Cliente -->
+                @if (Model.Role == "Cliente")
+                {
+                    <div class="row g-3 mb-4 mt-2">
+                        <div class="col-12">
+                            <div class="p-3 bg-light border border-success rounded">
+                                <h5 class="text-success fw-bold mb-2"><i class="bi bi-cash-coin me-2"></i>Aplicar Monto Adicional</h5>
+                                <p class="text-muted small mb-3">Si introduce un monto mayor a cero, este valor será sumado al balance actual de la cuenta de ahorro principal del cliente.</p>
+
+                                <label asp-for="AdditionalAmount" class="form-label fw-bold">Monto Adicional (RD$)</label>
+                                <div class="input-group w-50">
+                                    <span class="input-group-text fw-bold">RD$</span>
+                                    <input asp-for="AdditionalAmount" type="number" step="0.01" min="0" class="form-control fw-bold text-success" placeholder="0.00" />
+                                </div>
+                                <span asp-validation-for="AdditionalAmount" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-outline-secondary fw-bold">
+                        <i class="bi bi-arrow-left me-1"></i> Volver atrás
+                    </a>
+                    <button type="submit" class="btn btn-warning fw-bold shadow-sm">
+                        <i class="bi bi-save-fill me-1"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

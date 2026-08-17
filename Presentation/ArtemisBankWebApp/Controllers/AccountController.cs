@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-﻿using Application.DTOs.User;
+using Application.DTOs.User;
 using ArtemisBankLogic.ViewModels.AuthVM;
 using AutoMapper;
 using Core.Application.Interfaces.Identiti;
@@ -7,23 +6,11 @@ using Core.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebApp.Controllers
-=======
-﻿using ArtemisBankLogic.ViewModels.AuthVM;
-using Application.DTOs.User;
-using Core.Application.Interfaces.Identity; // o Identiti según tu carpeta
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
-using Core.Application.Interfaces.Identiti;
-
 namespace ArtemisBankWebApp.Controllers
->>>>>>> origin/modulo-cajero
 {
     public class AccountController : Controller
     {
         private readonly IAuthenticationService _authService;
-<<<<<<< HEAD
         private readonly IUserManagementService _userManagementService;
         private readonly IMapper _mapper;
         private readonly IUserStatusService _userStatusService;
@@ -32,32 +19,21 @@ namespace ArtemisBankWebApp.Controllers
             IAuthenticationService authService,
             IUserManagementService userManagementService,
             IMapper mapper,
-            IUserStatusService userStatusService) 
+            IUserStatusService userStatusService)
         {
             _authService = authService;
             _userManagementService = userManagementService;
             _mapper = mapper;
             _userStatusService = userStatusService;
-=======
-
-        public AccountController(IAuthenticationService authService)
-        {
-            _authService = authService;
->>>>>>> origin/modulo-cajero
         }
 
         [AllowAnonymous]
         public IActionResult Login()
         {
             if (User.Identity != null && User.Identity.IsAuthenticated)
-<<<<<<< HEAD
             {
                 return RedirectToAction(nameof(LoginRedirect));
             }
-=======
-                return RedirectToRoleHome();
-
->>>>>>> origin/modulo-cajero
             return View(new LoginViewModel());
         }
 
@@ -66,26 +42,16 @@ namespace ArtemisBankWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel vm)
         {
-<<<<<<< HEAD
-            if (!ModelState.IsValid)
-                return View(vm);
-
-            var response = await _authService.AutenticateAsync(new LoginDto
-            {
-                UsernameOrEmail = vm.UsernameOrEmail,
-=======
             if (!ModelState.IsValid) return View(vm);
 
             var response = await _authService.AutenticateAsync(new LoginDto
             {
-                UsernameOrEmail = vm.UserName,
->>>>>>> origin/modulo-cajero
+                UsernameOrEmail = vm.UsernameOrEmail,
                 Password = vm.Password
             });
 
             if (response.HasError)
             {
-<<<<<<< HEAD
                 ModelState.AddModelError(string.Empty, response.Error!);
                 return View(vm);
             }
@@ -97,13 +63,13 @@ namespace ArtemisBankWebApp.Controllers
         public IActionResult LoginRedirect()
         {
             if (User.IsInRole(Roles.Administrador.ToString()))
-                return RedirectToAction("Dashboard", "Admin");
+                return RedirectToAction("Index", "Admin");
 
-            if (User.IsInRole(Roles.Cajero.ToString()))
-                return RedirectToAction("Index", "Cajero");
+            if (User.IsInRole(Roles.Cajero.ToString()) || User.IsInRole("Cajero"))
+                return RedirectToAction("Index", "Cashier");
 
-            if (User.IsInRole(Roles.Cliente.ToString()))
-                return RedirectToAction("Index", "Cliente");
+            if (User.IsInRole(Roles.Cliente.ToString()) || User.IsInRole("Cliente"))
+                return RedirectToAction("Index", "Client");
 
             return RedirectToAction("Index", "Home");
         }
@@ -158,38 +124,12 @@ namespace ArtemisBankWebApp.Controllers
             ViewBag.Message = response.HasError ? response.Error : "Tu cuenta ha sido activada exitosamente. Ya puedes iniciar sesión en la plataforma.";
 
             return View();
-=======
-                ModelState.AddModelError(string.Empty, response.Error);
-                return View(vm);
-            }
-
-            return RedirectToRoleHome();
-        }
-
-        private IActionResult RedirectToRoleHome()
-        {
-            if (User.IsInRole("Administrador")) return RedirectToAction("Index", "Admin");
-            if (User.IsInRole("Cajero")) return RedirectToAction("Index", "Cashier");
-            if (User.IsInRole("Cliente")) return RedirectToAction("Index", "Client");
-
-            return RedirectToAction("AccessDenied");
->>>>>>> origin/modulo-cajero
         }
 
         [Authorize]
         public async Task<IActionResult> Logout()
         {
             await _authService.SingOutAsync();
-<<<<<<< HEAD
-            return RedirectToAction("Login");
-        }
-
-        [AllowAnonymous]
-        public IActionResult AccessDenied()
-        {
-            return View();
-        }
-=======
             return RedirectToAction("Login", "Account");
         }
 
@@ -197,19 +137,19 @@ namespace ArtemisBankWebApp.Controllers
         [HttpGet]
         public IActionResult AccessDenied()
         {
-            string returnUrl = "/Account/Login"; // Por defecto
+            string returnUrl = "/Account/Login";
 
             if (User.Identity != null && User.Identity.IsAuthenticated)
             {
-                if (User.IsInRole("Administrador"))
+                if (User.IsInRole("Administrador") || User.IsInRole(Roles.Administrador.ToString()))
                 {
-                    returnUrl = "/Admin/Index";
+                    returnUrl = "/Admin/Dashboard";
                 }
-                else if (User.IsInRole("Cajero"))
+                else if (User.IsInRole("Cajero") || User.IsInRole(Roles.Cajero.ToString()))
                 {
                     returnUrl = "/Cashier/Index";
                 }
-                else if (User.IsInRole("Cliente"))
+                else if (User.IsInRole("Cliente") || User.IsInRole(Roles.Cliente.ToString()))
                 {
                     returnUrl = "/Client/Index";
                 }
@@ -218,10 +158,5 @@ namespace ArtemisBankWebApp.Controllers
             ViewBag.ReturnUrl = returnUrl;
             return View();
         }
-        //public IActionResult AccessDenied()
-        //{
-        //    return View();
-        //}
->>>>>>> origin/modulo-cajero
     }
 }

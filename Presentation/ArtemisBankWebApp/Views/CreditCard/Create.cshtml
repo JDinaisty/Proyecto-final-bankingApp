@@ -1,0 +1,210 @@
+﻿@model ArtemisBankLogic.ViewModels.CreditCardVM.CreditCardSaveViewModel
+
+@{
+    ViewData["Title"] = "Asignar Tarjeta de Crédito";
+
+    // Asumiendo que el controlador enviará estos datos mediante ViewBag.
+    // En caso de que no existan, inicializamos valores vacíos para evitar errores.
+    var activeClients = ViewBag.ActiveClients as IEnumerable<dynamic>;
+    var averageDebt = ViewBag.AverageDebt as decimal? ?? 0.00m;
+}
+
+<div class="container-fluid mt-4">
+    <!-- Encabezado Principal -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm gap-3">
+        <h2 class="h4 mb-0 text-primary fw-bold">
+            <i class="bi bi-credit-card-2-front-fill me-2"></i>Asignar Nueva Tarjeta
+        </h2>
+    </div>
+
+    <!-- PASO 1: SELECCIÓN DE CLIENTE -->
+    <div id="step1Container" class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light py-3 d-flex align-items-center">
+            <h5 class="mb-0 fw-bold text-secondary">Paso 1: Selección de Cliente</h5>
+        </div>
+        <div class="card-body p-4">
+
+            <!-- Indicador de Deuda Promedio -->
+            <div class="alert alert-info shadow-sm mb-4 d-flex align-items-center" role="alert">
+                <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                <div>
+                    <span class="d-block fw-semibold">Monto promedio de deuda del sistema:</span>
+                    <span class="fs-5 fw-bold text-dark font-monospace">RD$ @averageDebt.ToString("N2")</span>
+                </div>
+            </div>
+
+            <div id="step1Error" class="alert alert-danger d-none shadow-sm" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> Debe seleccionar un cliente para continuar.
+            </div>
+
+            <!-- Listado de Clientes Activos -->
+            <div class="table-responsive">
+                <table id="clientsTable" class="table table-hover table-striped align-middle">
+                    <thead class="table-light text-secondary">
+                        <tr>
+                            <th class="text-center">Selección</th>
+                            <th>Cédula</th>
+                            <th>Nombre y apellido</th>
+                            <th>Correo electrónico</th>
+                            <th class="text-end">Monto total de deuda</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (activeClients != null && activeClients.Any())
+                        {
+                            foreach (dynamic client in activeClients)
+                            {
+                                <tr>
+                                    <td class="text-center">
+                                        <div class="form-check d-flex justify-content-center">
+                                            <input class="form-check-input client-radio fs-5" type="radio" name="selectedClientRadio" value="@client.Id" data-name="@client.FirstName @client.LastName">
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold font-monospace">@client.Identification</td>
+                                    <td class="fw-semibold">@client.FirstName @client.LastName</td>
+                                    <td>@client.Email</td>
+                                    <td class="text-end fw-bold @(client.TotalDebt > 0 ? "text-danger" : "text-success")">
+                                        RD$ @client.TotalDebt.ToString("N2")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                @if (activeClients == null)
+                {
+                    <div class="alert alert-warning mt-3">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        No se ha provisto el listado de clientes activos. Asegúrese de enviar <code>ViewBag.ActiveClients</code> desde el controlador.
+                    </div>
+                }
+            </div>
+
+            <!-- Botones Paso 1 -->
+            <div class="d-flex justify-content-between align-items-center pt-4 mt-2 border-top">
+                <a asp-action="Index" class="btn btn-outline-secondary fw-bold">
+                    <i class="bi bi-arrow-left me-1"></i> Volver atrás
+                </a>
+                <button type="button" id="btnNextStep" class="btn btn-primary fw-bold shadow-sm">
+                    Siguiente paso <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PASO 2: ASIGNACIÓN DE LÍMITE (Inicialmente oculto) -->
+    <div id="step2Container" class="card shadow-sm border-0 mb-4 d-none">
+        <div class="card-header bg-primary text-white py-3 d-flex align-items-center">
+            <h5 class="mb-0 fw-bold">Paso 2: Configurar Límite de Crédito</h5>
+        </div>
+        <div class="card-body p-4">
+
+            <div class="alert alert-success shadow-sm mb-4">
+                <i class="bi bi-person-check-fill me-2"></i> Cliente seleccionado: <strong id="selectedClientNameLabel"></strong>
+            </div>
+
+            <form asp-action="Create" method="post" id="assignForm">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm" role="alert"></div>
+
+                <!-- Input oculto que recibirá el Guid del radio button seleccionado -->
+                <input type="hidden" asp-for="ClientId" id="hiddenClientIdInput" />
+
+                <!-- Límite de Crédito -->
+                <div class="mb-4" style="max-width: 500px;">
+                    <label asp-for="CreditLimit" class="form-label fw-bold"></label>
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-light fw-bold text-secondary">RD$</span>
+                        <input asp-for="CreditLimit" type="number" step="0.01" min="0.01" class="form-control fw-bold text-success" placeholder="0.00" />
+                    </div>
+                    <span asp-validation-for="CreditLimit" class="text-danger small"></span>
+                    <div class="form-text text-muted mt-2">
+                        <i class="bi bi-info-circle me-1"></i> La tarjeta se asignará en estado <strong>Activa</strong> con una deuda inicial de <strong>RD$ 0.00</strong>.
+                    </div>
+                </div>
+
+                <!-- Botones Paso 2 -->
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <button type="button" id="btnBackToStep1" class="btn btn-outline-secondary fw-bold">
+                        <i class="bi bi-arrow-left me-1"></i> Volver atrás
+                    </button>
+                    <button type="submit" class="btn btn-success fw-bold shadow-sm">
+                        <i class="bi bi-check-circle-fill me-1"></i> Asignar Tarjeta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- DataTables para búsqueda por cédula -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // 1. Inicializar DataTable
+            var table = $('#clientsTable').DataTable({
+                pageLength: 10,
+                lengthChange: false,
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
+                    search: "Buscar por cédula:"
+                },
+                ordering: false
+            });
+
+            // Elementos del DOM
+            const step1Container = document.getElementById('step1Container');
+            const step2Container = document.getElementById('step2Container');
+            const btnNextStep = document.getElementById('btnNextStep');
+            const btnBackToStep1 = document.getElementById('btnBackToStep1');
+            const step1Error = document.getElementById('step1Error');
+            const hiddenClientIdInput = document.getElementById('hiddenClientIdInput');
+            const selectedClientNameLabel = document.getElementById('selectedClientNameLabel');
+
+            // 2. Lógica de "Siguiente paso"
+            btnNextStep.addEventListener('click', function() {
+                // Hay que buscar el radio seleccionado en toda la tabla, incluso si está paginada
+                var selectedRadio = table.$('input[name="selectedClientRadio"]:checked');
+
+                if (selectedRadio.length === 0) {
+                    step1Error.classList.remove('d-none');
+                    return;
+                }
+
+                // Ocultar error
+                step1Error.classList.add('d-none');
+
+                // Transferir valores
+                hiddenClientIdInput.value = selectedRadio.val();
+                selectedClientNameLabel.textContent = selectedRadio.attr('data-name');
+
+                // Transición visual
+                step1Container.classList.add('d-none');
+                step2Container.classList.remove('d-none');
+            });
+
+            // 3. Lógica de "Volver atrás" (del paso 2 al 1)
+            btnBackToStep1.addEventListener('click', function() {
+                step2Container.classList.add('d-none');
+                step1Container.classList.remove('d-none');
+            });
+
+            // 4. Si hay errores de validación de modelo al retornar del POST, forzar ir al paso 2
+            @if (!ViewData.ModelState.IsValid)
+                {
+                    <text>
+                            if (hiddenClientIdInput.value) {
+                                step1Container.classList.add('d-none');
+                            step2Container.classList.remove('d-none');
+                                    }
+                    </text>
+            }
+                });
+    </script>
+}

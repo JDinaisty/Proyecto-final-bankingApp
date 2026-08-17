@@ -8,5 +8,11 @@ namespace ArtemisBankLogic.DTOs.CreditCard
         decimal Amount,
         string CommerceName,
         string Status
-    ) : ReadDto(Id);
+    ) : ReadDto(Id)
+    {
+        // Constructor de 0 argumentos exigido por AutoMapper
+        public ConsumptionReadDto() : this(Guid.Empty, DateTime.MinValue, 0, string.Empty, string.Empty)
+        {
+        }
+    }
 }

@@ -38,7 +38,8 @@ namespace ArtemisBankLogic.Services
             var response = new ResponseDto { HasError = false };
 
             // 1. Validar que el cliente exista y esté activo
-            var client = await _userQueriesService.GetByIdAsync(vm.ClientId);
+            var clientR = await _userQueriesService.GetByIdAsync(vm.ClientId);
+            var client = clientR.Data;
             if (client == null || !client.IsActive)
             {
                 response.HasError = true;

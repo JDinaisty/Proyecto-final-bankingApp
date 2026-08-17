@@ -1,0 +1,186 @@
+﻿@model IReadOnlyList<ArtemisBankLogic.ViewModels.UserVM.UserViewModel>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Alertas de TempData -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Encabezado y Controles -->
+    <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
+        <h2 class="h4 mb-0 text-primary fw-bold"><i class="bi bi-people-fill me-2"></i>Gestión de Usuarios</h2>
+
+        <div class="d-flex align-items-center gap-3">
+            <!-- Filtro por Rol -->
+            <form asp-action="Index" method="get" class="d-flex align-items-center m-0">
+                <label for="roleFilter" class="me-2 fw-bold text-secondary text-nowrap">Filtrar por rol:</label>
+                <select id="roleFilter" name="role" class="form-select form-select-sm shadow-none border-secondary" onchange="this.form.submit()">
+                    <option value="Todos" selected="@(ViewBag.CurrentRoleFilter == "Todos")">Todos</option>
+                    <option value="Administrador" selected="@(ViewBag.CurrentRoleFilter == "Administrador")">Administrador</option>
+                    <option value="Cajero" selected="@(ViewBag.CurrentRoleFilter == "Cajero")">Cajero</option>
+                    <option value="Cliente" selected="@(ViewBag.CurrentRoleFilter == "Cliente")">Cliente</option>
+                </select>
+            </form>
+
+            <!-- Botón Crear -->
+            <a asp-action="Create" class="btn btn-primary btn-sm fw-bold shadow-sm">
+                <i class="bi bi-person-plus-fill me-1"></i> Crear usuario
+            </a>
+        </div>
+    </div>
+
+    <!-- Tabla de Usuarios -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="usersTable" class="table table-hover table-striped align-middle">
+                    <thead class="table-light text-secondary">
+                        <tr>
+                            <th>Nombre de usuario</th>
+                            <th>Cédula</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Correo electrónico</th>
+                            <th>Tipo de usuario</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@user.UserName</td>
+                                    <td>@user.Identification</td>
+                                    <td>@user.FirstName</td>
+                                    <td>@user.LastName</td>
+                                    <td>@user.Email</td>
+                                    <td>
+                                        <span class="badge bg-secondary">@user.Role</span>
+                                    </td>
+                                    <td>
+                                        @if (user.IsActive)
+                                        {
+                                            <span class="badge bg-success rounded-pill"><i class="bi bi-check-circle me-1"></i>Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger rounded-pill"><i class="bi bi-x-circle me-1"></i>Inactivo</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-outline-primary" title="Editar">
+                                                <i class="bi bi-pencil-square"></i> Editar
+                                            </a>
+
+                                            <button type="button"
+                                                    class="btn @(user.IsActive ? "btn-outline-danger" : "btn-outline-success")"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#confirmStatusModal"
+                                                    data-userid="@user.Id"
+                                                    data-isactive="@(user.IsActive.ToString().ToLower())"
+                                                    title="@(user.IsActive ? "Inactivar" : "Activar")">
+                                                <i class="bi @(user.IsActive ? "bi-person-dash-fill" : "bi-person-check-fill")"></i>
+                                                @(user.IsActive ? "Inactivar" : "Activar")
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Confirmación para Activar/Inactivar -->
+<div class="modal fade" id="confirmStatusModal" tabindex="-1" aria-labelledby="confirmStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header text-white" id="modalHeader">
+                <h5 class="modal-title" id="confirmStatusModalLabel"><i class="bi bi-exclamation-circle-fill me-2"></i>Confirmación</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body fs-5 text-center py-4">
+                <span id="modalMessage">¿Está seguro que desea modificar el estado de este usuario?</span>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="toggleStatusForm" asp-action="ToggleStatus" method="post" class="m-0">
+                    <input type="hidden" id="userIdInput" name="id" value="" />
+                    <button type="submit" class="btn btn-primary fw-bold" id="confirmBtn">Aceptar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Requisito para la paginación de 20 registros según el documento funcional -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Inicializar DataTables para manejar la paginación a 20 registros
+            $('#usersTable').DataTable({
+                pageLength: 20,
+                lengthChange: false, // Ocultar selector de cantidad (siempre 20)
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
+                    search: "Buscar:"
+                },
+                ordering: false // El ordenamiento ya viene desde el controlador (más reciente a más antiguo)
+            });
+
+            // Lógica para el modal de confirmación dinámico
+            var confirmStatusModal = document.getElementById('confirmStatusModal');
+            confirmStatusModal.addEventListener('show.bs.modal', function(event) {
+                var button = event.relatedTarget;
+                var userId = button.getAttribute('data-userid');
+                var isActive = button.getAttribute('data-isactive') === 'true';
+
+                // Referencias a los elementos del modal
+                var userIdInput = document.getElementById('userIdInput');
+                var modalMessage = document.getElementById('modalMessage');
+                var modalHeader = document.getElementById('modalHeader');
+                var confirmBtn = document.getElementById('confirmBtn');
+
+                // Asignar el ID al input hidden del formulario
+                userIdInput.value = userId;
+
+                // Configurar textos y colores según el estado actual
+                if (isActive) {
+                    modalMessage.textContent = '¿Está seguro que desea inactivar este usuario?';
+                    modalHeader.className = 'modal-header text-white bg-danger';
+                    confirmBtn.className = 'btn btn-danger fw-bold';
+                } else {
+                    modalMessage.textContent = '¿Está seguro que desea activar este usuario?';
+                    modalHeader.className = 'modal-header text-white bg-success';
+                    confirmBtn.className = 'btn btn-success fw-bold';
+                }
+            });
+        });
+    </script>
+}

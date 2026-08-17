@@ -51,7 +51,7 @@ namespace ArtemisBankWebApp.Controllers
             var accounts = await _savingsReadRepo.GetAllAsync();
             var clients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
-            var allClients = clients.Concat(inactiveClients).ToList();
+            var allClients = clients.Data.Concat(inactiveClients.Data).ToList();
 
             if (!string.IsNullOrEmpty(identification))
             {
@@ -143,7 +143,7 @@ namespace ArtemisBankWebApp.Controllers
 
             var clients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
-            var allClients = clients.Concat(inactiveClients).ToList();
+            var allClients = clients.Data.Concat(inactiveClients.Data).ToList();
 
             // Mapeamos a ViewModel usando AutoMapper
             var accountVm = _mapper.Map<SavingsAccountViewModel>(account);
@@ -203,7 +203,7 @@ namespace ArtemisBankWebApp.Controllers
             var loans = await _loanReadRepo.GetAllAsync();
             var cards = await _creditCardReadRepo.GetAllAsync();
 
-            var eligible = activeClients;
+            var eligible = activeClients.Data;
 
             if (!string.IsNullOrEmpty(identification))
             {

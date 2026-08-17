@@ -1,0 +1,122 @@
+﻿@model ArtemisBankLogic.DTOs.General.ResponseDto<ArtemisBankLogic.DTOs.CreditCard.CreditCardDetailsReadDto>
+
+@{
+    ViewData["Title"] = "Detalles de Tarjeta de Crédito";
+    var details = Model?.Data;
+}
+
+@if (Model != null && Model.HasError)
+{
+    <div class="alert alert-danger shadow-sm" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.Error
+    </div>
+}
+else if (details != null)
+{
+    <!-- Resumen de la Tarjeta -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-white p-3">
+                <span class="text-muted small fw-bold text-uppercase">Tarjeta</span>
+                <span class="h5 mb-0 fw-bold font-monospace text-primary">
+                    **** **** **** @details.LastFourDigits
+                </span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-white p-3">
+                <span class="text-muted small fw-bold text-uppercase">Límite Aprobado</span>
+                <span class="h5 mb-0 fw-bold text-success">
+                    RD$ @details.CreditLimit.ToString("N2")
+                </span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-white p-3">
+                <span class="text-muted small fw-bold text-uppercase">Deuda Actual</span>
+                <span class="h5 mb-0 fw-bold @(details.CurrentDebt > 0 ? "text-danger" : "text-secondary")">
+                    RD$ @details.CurrentDebt.ToString("N2")
+                </span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-white p-3">
+                <span class="text-muted small fw-bold text-uppercase">Estado</span>
+                <div>
+                    @if (details.Status == "Activa")
+                    {
+                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Activa</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Cancelada</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listado de Consumos -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h3 class="h6 mb-0 fw-bold text-secondary"><i class="bi bi-receipt-cutoff me-2"></i>Historial de Consumos</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="consumptionsTable" class="table table-hover align-middle">
+                    <thead class="table-light text-secondary">
+                        <tr>
+                            <th>Fecha y Hora</th>
+                            <th>Comercio</th>
+                            <th class="text-end">Monto Consumido</th>
+                            <th class="text-center">Estado del Consumo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (details.Consumptions != null && details.Consumptions.Any())
+                        {
+                            foreach (var item in details.Consumptions.OrderByDescending(c => c.Date))
+                            {
+                                <tr>
+                                    <td>@item.Date.ToString("dd/MM/yyyy hh:mm:ss tt")</td>
+                                    <td>
+                                        @if (item.CommerceName == "AVANCE")
+                                        {
+                                            <span class="badge bg-warning text-dark font-monospace"><i class="bi bi-cash-stack me-1"></i>AVANCE DE EFECTIVO</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-semibold">@item.CommerceName</span>
+                                        }
+                                    </td>
+                                    <td class="text-end fw-bold">
+                                        RD$ @item.Amount.ToString("N2")
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.Status == "APROBADO")
+                                        {
+                                            <span class="badge bg-success rounded-pill">APROBADO</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger rounded-pill">RECHAZADO</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                                    No existen consumos registrados para esta tarjeta de crédito.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

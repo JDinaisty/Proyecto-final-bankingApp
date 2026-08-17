@@ -42,7 +42,7 @@ namespace ArtemisBankWebApp.Controllers
         {
             // Busca al usuario autenticado actual
             var users = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
-            var currentUser = users.FirstOrDefault(u => u.UserName == User.Identity.Name);
+            var currentUser = users.Data.FirstOrDefault(u => u.UserName == User.Identity.Name);
             return currentUser?.Id ?? Guid.Empty;
         }
 

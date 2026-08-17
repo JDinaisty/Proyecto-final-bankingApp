@@ -54,7 +54,8 @@ namespace ArtemisBankLogic.Services
         {
             var response = new ResponseDto { HasError = false };
 
-            var client = await _userQueriesService.GetByIdAsync(vm.ClientId);
+            var clientR = await _userQueriesService.GetByIdAsync(vm.ClientId);
+            var client = clientR.Data;
             if (client == null || !client.IsActive)
             {
                 response.HasError = true;
@@ -297,7 +298,9 @@ namespace ArtemisBankLogic.Services
             // Notificación por correo
             try
             {
-                var client = await _userQueriesService.GetByIdAsync(loan.ClientId);
+                var clientR = await _userQueriesService.GetByIdAsync(loan.ClientId);
+                var client = clientR.Data;
+
                 var nextQuota = futurePendingQuotas.First();
 
                 var emailDto = new EmailRequestDto
@@ -321,7 +324,8 @@ namespace ArtemisBankLogic.Services
         // Métodos auxiliares
         private async Task<decimal> CalculateAverageSystemDebtAsync()
         {
-            var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
+            var activeClientsR = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
+            var activeClients = activeClientsR.Data;
             if (activeClients == null || !activeClients.Any()) return 0;
 
             var loans = await _loanReadRepo.GetAllAsync();

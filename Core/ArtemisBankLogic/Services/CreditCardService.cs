@@ -47,6 +47,9 @@ namespace Core.Application.Services
 
                 foreach (var card in cards.OrderByDescending(c => c.CreatedAt))
                 {
+                    // 1. Mapeo de Entidad -> DTO (Mapeamos la tarjeta individual de esta iteración)
+                    var cardDto = _mapper.Map<CreditCardReadDto>(card);
+
                     // Llenar datos del cliente desde Identity usando IUserQueriesService
                     var clientResponse = await _userQueriesService.GetByIdAsync(card.ClientId);
 
@@ -57,7 +60,9 @@ namespace Core.Application.Services
                         continue;
                     }
 
-                    var vm = _mapper.Map<CreditCardViewModel>(card);
+                    // 2. Mapeo de DTO -> ViewModel
+                    var vm = _mapper.Map<CreditCardViewModel>(cardDto);
+
                     if (!clientResponse.HasError && clientResponse.Data != null)
                     {
                         vm.ClientFullName = $"{clientResponse.Data.FirstName} {clientResponse.Data.LastName}";

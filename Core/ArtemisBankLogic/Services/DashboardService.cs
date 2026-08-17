@@ -46,8 +46,11 @@ namespace ArtemisBankLogic.Services
                 .ToList();
 
             // 3. Traemos clientes activos e inactivos mediante el servicio que ya tienes
-            var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
-            var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
+            var activeClientsR = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
+            var inactiveClientsR = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
+
+            var activeClients = activeClientsR.Data;
+            var inactiveClients = inactiveClientsR.Data;
 
             // 4. Traemos los productos financieros y los filtramos por su estado activo
             var savingsAccounts = await _savingsAccountRepo.GetAllAsync();
