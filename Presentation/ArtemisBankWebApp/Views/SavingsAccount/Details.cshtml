@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Detalles de la Cuenta";
+}
+@model IEnumerable<ArtemisBankLogic.ViewModels.SavingsAccountVM.TransactionHistoryViewModel>
+
+<div class="container mt-4">
+    <h2>Transacciones de la Cuenta</h2>
+
+    <div class="card mb-4 mt-3 border-info">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-info">@ViewBag.AccountInfo.ClientFullName</h5>
+                    <p class="mb-1"><strong>Número de Cuenta:</strong> @ViewBag.AccountInfo.AccountNumber</p>
+                    <p class="mb-0"><strong>Tipo:</strong> @ViewBag.AccountInfo.Type</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h3 class="@((ViewBag.AccountInfo.Balance > 0) ? "text-success" : "")">RD$ @ViewBag.AccountInfo.Balance.ToString("N2")</h3>
+                    <span class="badge @(ViewBag.AccountInfo.Status == "Activa" ? "bg-success" : "bg-danger")">@ViewBag.AccountInfo.Status</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>Historial</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover mt-2">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Origen</th>
+                    <th>Beneficiario</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var tx in Model)
+                    {
+                        <tr>
+                            <td>@tx.Date.ToString("dd/MM/yyyy hh:mm tt")</td>
+                            <td>
+                                <span class="badge @(tx.TransactionType == "CRÉDITO" ? "bg-success" : "bg-danger")">@tx.TransactionType</span>
+                            </td>
+                            <td>@tx.Origin</td>
+                            <td>@tx.Beneficiary</td>
+                            <td class="fw-bold">RD$ @tx.Amount.ToString("N2")</td>
+                            <td>
+                                <span class="badge @(tx.Status == "APROBADA" ? "bg-success" : "bg-warning text-dark")">@tx.Status</span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No hay transacciones registradas para esta cuenta.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver atrás</a>
+</div>

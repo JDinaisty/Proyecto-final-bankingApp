@@ -1,0 +1,21 @@
+﻿@model ArtemisBankLogic.ViewModels.LoanVM.LoanUpdateRateViewModel
+@{
+    ViewData["Title"] = "Editar Prestamo";
+}
+<div class="container mt-4">
+    <h2>Modificar tasa de interés</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="AnnualInterestRate"></label>
+            <input asp-for="AnnualInterestRate" type="number" step="0.01" class="form-control" />
+            <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">Volver atrás</a>
+        <button type="submit" class="btn btn-warning">Modificar tasa</button>
+    </form>
+</div>

@@ -3,6 +3,7 @@
     public class LoanViewModel
     {
         public Guid Id { get; set; }
+        public Guid ClientId { get; set; } // agregue esta linea para poder poder cruzar los datos en el controlador  para que el ViewModel sepa quién es el cliente
         public string LoanNumber { get; set; } = string.Empty;
         public string ClientFullName { get; set; } = string.Empty;
         public decimal CapitalAmount { get; set; }

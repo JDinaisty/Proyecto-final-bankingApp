@@ -1,7 +1,7 @@
-﻿using Identity.Entities;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Core.Domain.Enums;
 using Identity.Entities;
+using System.Threading.Tasks;
 
 namespace Identity.Seeds
 {
@@ -9,10 +9,9 @@ namespace Identity.Seeds
     {
         public static async Task SeedAsync(UserManager<ApplicationUser> userManager)
         {
-            string emailTarget = "sabielmendez5@gmail.com";
-
-            // Buscamos directamente si ya existe este usuario por su correo
-            var existingUser = await userManager.FindByEmailAsync(emailTarget);
+            // 1. Buscamos al usuario por el username real que le vas a poner
+            string userTarget = "cajero";
+            var existingUser = await userManager.FindByNameAsync(userTarget);
 
             if (existingUser == null)
             {
@@ -21,14 +20,13 @@ namespace Identity.Seeds
                     FirstName = "Cajero",
                     LastName = "Principal",
                     Email = "cajero@artemis.com",
-                    UserName = "cajero",
+                    UserName = userTarget,
                     EmailConfirmed = true,
                     IsActiveAccount = true,
                     Identification = "00000000002",
                     Role = Roles.Cajero.ToString()
                 };
 
-                // Creamos el usuario e inyectamos el hash de la contraseña una sola vez
                 var result = await userManager.CreateAsync(user, "Sabiel77xz#");
 
                 if (result.Succeeded)
@@ -36,7 +34,14 @@ namespace Identity.Seeds
                     await userManager.AddToRoleAsync(user, Roles.Cajero.ToString());
                 }
             }
+            else
+            {
+                // 2. VACUNA: Si el usuario se creó antes pero el error no dejó ponerle el rol, se lo ponemos ahora
+                if (!await userManager.IsInRoleAsync(existingUser, Roles.Cajero.ToString()))
+                {
+                    await userManager.AddToRoleAsync(existingUser, Roles.Cajero.ToString());
+                }
+            }
         }
-
     }
 }

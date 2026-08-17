@@ -1,0 +1,112 @@
+﻿@model ArtemisBankLogic.ViewModels.DashboardVM.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard de Administrador";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Panel del Administrador</h2>
+
+    <div class="row g-4">
+        <!-- Transacciones y Pagos -->
+        <div class="col-md-3">
+            <div class="card text-white bg-primary h-100 box-shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Transacciones Históricas</h5>
+                    <h3 class="card-text">@Model.TotalHistoricalTransactions</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info h-100 box-shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Transacciones del Día</h5>
+                    <h3 class="card-text">@Model.TodayTransactions</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success h-100 box-shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Pagos Históricos</h5>
+                    <h3 class="card-text">@Model.TotalHistoricalPayments</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success h-100 box-shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Pagos del Día</h5>
+                    <h3 class="card-text">@Model.TodayPayments</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clientes -->
+        <div class="col-md-6">
+            <div class="card bg-light h-100 box-shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Estado de Clientes</h5>
+                    <div class="d-flex justify-content-between mt-3">
+                        <div>
+                            <h6 class="text-success">Clientes Activos</h6>
+                            <h4>@Model.ActiveClientsCount</h4>
+                        </div>
+                        <div>
+                            <h6 class="text-danger">Clientes Inactivos</h6>
+                            <h4>@Model.InactiveClientsCount</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deuda Promedio -->
+        <div class="col-md-6">
+            <div class="card bg-warning text-dark h-100 box-shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Monto Promedio de Deuda por Cliente</h5>
+                    <h2 class="card-text mt-3">RD$ @Model.AverageClientDebt.ToString("N2")</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos Financieros -->
+        <div class="col-12 mt-4">
+            <h4 class="mb-3">Resumen de Productos Financieros</h4>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-secondary h-100 box-shadow">
+                <div class="card-body">
+                    <h6 class="card-title">Total de Productos</h6>
+                    <h3 class="card-text">@Model.TotalFinancialProducts</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-dark h-100 box-shadow">
+                <div class="card-body">
+                    <h6 class="card-title">Cuentas de Ahorro Activas</h6>
+                    <h3 class="card-text">@Model.ActiveSavingsAccountsCount</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-dark h-100 box-shadow">
+                <div class="card-body">
+                    <h6 class="card-title">Préstamos Vigentes</h6>
+                    <h3 class="card-text">@Model.ActiveLoansCount</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-dark h-100 box-shadow">
+                <div class="card-body">
+                    <h6 class="card-title">Tarjetas de Crédito Activas</h6>
+                    <h3 class="card-text">@Model.ActiveCreditCardsCount</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

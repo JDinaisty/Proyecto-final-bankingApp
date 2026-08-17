@@ -19,6 +19,18 @@ namespace Core.Application.Mappings
 
             // Read DTOs -> ViewModels (Para la UI)
             CreateMap<SavingsAccountReadDto, SavingsAccountViewModel>();
+
+            // --- NUEVOS MAPEOS DIRECTOS PARA EL CONTROLADOR (UI) ---
+
+            // Mapeo: Entidad -> ViewModel (Listado y Cancelar)
+            CreateMap<SavingsAccount, SavingsAccountViewModel>()
+                // Ignoramos el nombre del cliente porque lo buscamos en el Identity Service (Controlador)
+                .ForMember(dest => dest.ClientFullName, opt => opt.Ignore());
+
+            // Mapeo: Entidad -> ViewModel (Historial de transacciones)
+            CreateMap<Transaction, TransactionHistoryViewModel>()
+                // Le decimos que la propiedad 'Date' del ViewModel viene de 'TransactionDate' de la entidad
+                .ForMember(dest => dest.Date, opt => opt.MapFrom(src => src.TransactionDate));
         }
     }
 }

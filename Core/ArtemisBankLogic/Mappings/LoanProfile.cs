@@ -33,6 +33,15 @@ namespace Core.Application.Mappings
             // Read DTOs -> ViewModels (Para la UI)
             CreateMap<LoanReadDto, LoanViewModel>();
             CreateMap<AmortizationQuotaReadDto, AmortizationQuotaViewModel>();
+
+            CreateMap<Loan, LoanViewModel>()
+                .ForMember(dest => dest.ClientFullName, opt => opt.Ignore()) // Lo ignoramos aquí porque el nombre está en Identity
+                .ForMember(dest => dest.TotalInstallments, opt => opt.MapFrom(src => src.AmortizationQuotas != null ? src.AmortizationQuotas.Count : 0))
+                .ForMember(dest => dest.PaidInstallments, opt => opt.MapFrom(src => src.AmortizationQuotas != null ? src.AmortizationQuotas.Count(q => q.PaymentStatus == "Pagada") : 0))
+                .ForMember(dest => dest.ClientPaymentStatus, opt => opt.MapFrom(src => src.AmortizationQuotas != null && src.AmortizationQuotas.Any(q => q.IsLate) ? "En mora" : "Al día"));
+
+            // Mapeo automático de Cuotas a la Vista
+            CreateMap<AmortizationQuota, AmortizationQuotaViewModel>();
         }
     }
 }

@@ -1,0 +1,142 @@
+﻿@model ArtemisBankLogic.ViewModels.LoanVM.LoanSaveViewModel
+@{
+    ViewData["Title"] = "Asignar Prestamo";
+}
+<div class="container mt-4">
+    <h2>Asignar préstamo</h2>
+
+    <!-- Promedio de deuda del sistema -->
+    <div class="alert alert-info d-flex align-items-center mb-4">
+        <i class="bi bi-info-circle-fill me-2"></i>
+        <span><strong>Monto promedio de deuda de los clientes activos:</strong> RD$ @(((decimal)ViewBag.AverageSystemDebt).ToString("N2"))</span>
+    </div>
+
+    <!-- Advertencia de Alto Riesgo -->
+    @if (ViewBag.WarningMessage != null)
+    {
+        <div class="alert alert-danger">
+            <h4>¡Advertencia de Alto Riesgo!</h4>
+            <p>@ViewBag.WarningMessage</p>
+        </div>
+    }
+
+    @if (ViewBag.ShowConfirmRisk != true)
+    {
+        <!-- Buscador de Clientes por Cédula (GET Form) -->
+        <form method="get" asp-action="Create" class="mb-4 bg-light p-3 border rounded">
+            <label class="form-label fw-bold">Buscar cliente elegible</label>
+            <div class="input-group">
+                <input type="text" name="identification" class="form-control" placeholder="Ingrese la cédula del cliente..." value="@ViewBag.SearchId" />
+                <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+                <a asp-action="Create" class="btn btn-outline-danger">Ver todos</a>
+            </div>
+        </form>
+    }
+
+    <!-- Formulario Principal de Asignación (POST Form) -->
+    <form asp-action="Create" method="post">
+        @if (ViewBag.ShowConfirmRisk == true)
+        {
+            <!-- Si hay riesgo, ocultamos el formulario de datos y mostramos confirmación -->
+            <input type="hidden" asp-for="ClientId" />
+            <input type="hidden" asp-for="TermInMonths" />
+            <input type="hidden" asp-for="CapitalAmount" />
+            <input type="hidden" asp-for="AnnualInterestRate" />
+            <input type="hidden" name="ConfirmHighRisk" value="true" />
+            
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">Confirmar asignación bajo riesgo</button>
+        }
+        else
+        {
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-4">
+                <h5 class="mb-3">1. Seleccione el cliente</h5>
+                <div class="table-responsive border rounded">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center">Seleccionar</th>
+                                <th>Cédula</th>
+                                <th>Nombre y apellido</th>
+                                <th>Correo electrónico</th>
+                                <th>Monto total de deuda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.EligibleClients != null && Enumerable.Count(ViewBag.EligibleClients) > 0)
+                            {
+                                foreach (var client in ViewBag.EligibleClients)
+                                {
+                                    <tr>
+                                        <td class="text-center">
+                                            <!-- Aquí está el Radio Button exigido -->
+                                            <input type="radio" asp-for="ClientId" value="@client.Id" class="form-check-input" required>
+                                        </td>
+                                        <td>@client.Identification</td>
+                                        <td>@client.FullName</td>
+                                        <td>@client.Email</td>
+                                        <td class="fw-bold">RD$ @client.TotalDebt.ToString("N2")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-3">No se encontraron clientes elegibles o activos.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <span asp-validation-for="ClientId" class="text-danger mt-1 d-block"></span>
+            </div>
+
+            <hr class="my-4" />
+            <h5 class="mb-3">2. Configure el préstamo</h5>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="TermInMonths" class="form-label fw-bold"></label>
+                    <select asp-for="TermInMonths" class="form-select">
+                        <option value="6">6 meses</option>
+                        <option value="12">12 meses</option>
+                        <option value="18">18 meses</option>
+                        <option value="24">24 meses</option>
+                        <option value="30">30 meses</option>
+                        <option value="36">36 meses</option>
+                        <option value="42">42 meses</option>
+                        <option value="48">48 meses</option>
+                        <option value="54">54 meses</option>
+                        <option value="60">60 meses</option>
+                    </select>
+                    <span asp-validation-for="TermInMonths" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="CapitalAmount" class="form-label fw-bold"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">RD$</span>
+                        <input asp-for="CapitalAmount" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                    </div>
+                    <span asp-validation-for="CapitalAmount" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label asp-for="AnnualInterestRate" class="form-label fw-bold"></label>
+                    <div class="input-group">
+                        <input asp-for="AnnualInterestRate" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                        <span class="input-group-text">%</span>
+                    </div>
+                    <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a asp-action="Index" class="btn btn-secondary me-2">Volver atrás</a>
+                <button type="submit" class="btn btn-success">Siguiente paso (Asignar préstamo)</button>
+            </div>
+        }
+    </form>
+</div>

@@ -1,0 +1,14 @@
+﻿using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.ViewModels.UserVM;
+
+namespace ArtemisBankLogic.Interfaces.Services
+{
+    public interface IUserService
+    {
+        Task<ResponseDto<UserViewModel>> CreateUserAsync(UserSaveViewModel vm);
+        Task<ResponseDto<IReadOnlyList<UserViewModel>>> GetAllUsersAsync(string? roleFilter = null);
+        Task<ResponseDto<UserSaveViewModel>> GetUserByIdAsync(string id);
+        Task<ResponseDto> ToggleUserStatusAsync(string id);
+        Task<ResponseDto<UserViewModel>> UpdateUserAsync(string id, UserSaveViewModel vm);
+    }
+}

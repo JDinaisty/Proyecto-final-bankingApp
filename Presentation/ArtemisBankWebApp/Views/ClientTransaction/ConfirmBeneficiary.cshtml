@@ -1,0 +1,54 @@
+﻿@model ArtemisBankLogic.ViewModels.ClientTransactionVM.BeneficiaryTransactionViewModel
+@{
+    ViewData["Title"] = "Confirmar Transacción";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 border-top border-warning border-4">
+                <div class="card-body p-5 text-center">
+
+                    <div class="mb-4">
+                        <i class="bi bi-shield-exclamation text-warning" style="font-size: 4rem;"></i>
+                    </div>
+
+                    <h3 class="mb-4 text-dark">¿Está seguro de que desea realizar esta transacción?</h3>
+
+                    <div class="bg-light rounded p-4 mb-4 text-start shadow-sm border">
+                        <p class="mb-2 fs-5">
+                            <span class="text-muted fw-bold d-block fs-6">Beneficiario:</span>
+                            <i class="bi bi-person-fill text-primary me-2"></i> @ViewBag.BeneficiaryName
+                        </p>
+                        <p class="mb-2 fs-5">
+                            <span class="text-muted fw-bold d-block fs-6">Cuenta destino:</span>
+                            <i class="bi bi-credit-card-2-front text-primary me-2"></i> @ViewBag.BeneficiaryAccount
+                        </p>
+                        <hr />
+                        <p class="mb-0 fs-3 text-center fw-bold text-success">
+                            RD$ @Model.Amount.ToString("N2")
+                        </p>
+                    </div>
+
+                    <form asp-action="ExecuteBeneficiaryTransfer" method="post">
+                        <!-- Campos ocultos para mantener la data al enviar el POST -->
+                        <input type="hidden" asp-for="SourceAccountId" />
+                        <input type="hidden" asp-for="BeneficiaryId" />
+                        <input type="hidden" asp-for="Amount" />
+
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <!-- El documento exige que Cancelar redirija al Home del cliente -->
+                            <a asp-controller="Client" asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                                Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-warning btn-lg px-5 fw-bold text-dark">
+                                Confirmar
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

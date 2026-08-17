@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿using Application.DTOs.User;
 using Application.Interfaces.Services;
 using ApplicationLogic.ViewModels.WriteVM;
@@ -10,10 +11,22 @@ using Microsoft.AspNetCore.Mvc;
 using WebApp.ViewModels.WriteVM;
 
 namespace WebApp.Controllers
+=======
+﻿using ArtemisBankLogic.ViewModels.AuthVM;
+using Application.DTOs.User;
+using Core.Application.Interfaces.Identity; // o Identiti según tu carpeta
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+using Core.Application.Interfaces.Identiti;
+
+namespace ArtemisBankWebApp.Controllers
+>>>>>>> origin/modulo-cajero
 {
     public class AccountController : Controller
     {
         private readonly IAuthenticationService _authService;
+<<<<<<< HEAD
         private readonly IUserManagementService _userManagementService;
         private readonly IMapper _mapper;
         private readonly IAlmacenamientoService _almacenamientoService;
@@ -31,15 +44,26 @@ namespace WebApp.Controllers
             _mapper = mapper;
             _almacenamientoService = almacenamientoService;
             _userStatusService = userStatusService;
+=======
+
+        public AccountController(IAuthenticationService authService)
+        {
+            _authService = authService;
+>>>>>>> origin/modulo-cajero
         }
 
         [AllowAnonymous]
         public IActionResult Login()
         {
             if (User.Identity != null && User.Identity.IsAuthenticated)
+<<<<<<< HEAD
             {
                 return RedirectToAction(nameof(LoginRedirect));
             }
+=======
+                return RedirectToRoleHome();
+
+>>>>>>> origin/modulo-cajero
             return View(new LoginViewModel());
         }
 
@@ -48,17 +72,26 @@ namespace WebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel vm)
         {
+<<<<<<< HEAD
             if (!ModelState.IsValid)
                 return View(vm);
 
             var response = await _authService.AutenticateAsync(new LoginDto
             {
                 UsernameOrEmail = vm.UsernameOrEmail,
+=======
+            if (!ModelState.IsValid) return View(vm);
+
+            var response = await _authService.AutenticateAsync(new LoginDto
+            {
+                UsernameOrEmail = vm.UserName,
+>>>>>>> origin/modulo-cajero
                 Password = vm.Password
             });
 
             if (response.HasError)
             {
+<<<<<<< HEAD
                 ModelState.AddModelError(string.Empty, response.Error!);
                 return View(vm);
             }
@@ -133,12 +166,29 @@ namespace WebApp.Controllers
             ViewBag.Message = response.HasError ? response.Error : "Tu cuenta ha sido activada exitosamente. Ya puedes iniciar sesión en la plataforma.";
 
             return View();
+=======
+                ModelState.AddModelError(string.Empty, response.Error);
+                return View(vm);
+            }
+
+            return RedirectToRoleHome();
+        }
+
+        private IActionResult RedirectToRoleHome()
+        {
+            if (User.IsInRole("Administrador")) return RedirectToAction("Index", "Admin");
+            if (User.IsInRole("Cajero")) return RedirectToAction("Index", "Cashier");
+            if (User.IsInRole("Cliente")) return RedirectToAction("Index", "Client");
+
+            return RedirectToAction("AccessDenied");
+>>>>>>> origin/modulo-cajero
         }
 
         [Authorize]
         public async Task<IActionResult> Logout()
         {
             await _authService.SingOutAsync();
+<<<<<<< HEAD
             return RedirectToAction("Login");
         }
 
@@ -147,5 +197,39 @@ namespace WebApp.Controllers
         {
             return View();
         }
+=======
+            return RedirectToAction("Login", "Account");
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            string returnUrl = "/Account/Login"; // Por defecto
+
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Administrador"))
+                {
+                    returnUrl = "/Admin/Index";
+                }
+                else if (User.IsInRole("Cajero"))
+                {
+                    returnUrl = "/Cashier/Index";
+                }
+                else if (User.IsInRole("Cliente"))
+                {
+                    returnUrl = "/Client/Index";
+                }
+            }
+
+            ViewBag.ReturnUrl = returnUrl;
+            return View();
+        }
+        //public IActionResult AccessDenied()
+        //{
+        //    return View();
+        //}
+>>>>>>> origin/modulo-cajero
     }
 }

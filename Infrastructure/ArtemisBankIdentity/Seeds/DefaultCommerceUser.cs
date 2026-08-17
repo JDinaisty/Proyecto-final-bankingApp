@@ -8,34 +8,31 @@ namespace Identity.Seeds
     {
         public static async Task SeedAsync(UserManager<ApplicationUser> userManager)
         {
-            string emailTarget = "sabielmendez5@gmail.com";
+            string emailTarget = "comercio@artemis.com";
 
-            // Buscamos directamente si ya existe este usuario por su correo
             var existingUser = await userManager.FindByEmailAsync(emailTarget);
 
             if (existingUser == null)
             {
                 ApplicationUser user = new()
                 {
-                    FirstName = "Cliente",
+                    FirstName = "Comercio",
                     LastName = "Principal",
-                    Email = "cliente@artemis.com",
-                    UserName = "cliente",
+                    Email = emailTarget,
+                    UserName = "comercio",
                     EmailConfirmed = true,
                     IsActiveAccount = true,
-                    Identification = "00000000003",
-                    Role = Roles.Cliente.ToString()
+                    Identification = "00000000004",
+                    Role = Roles.Comercio.ToString()
                 };
 
-                // Creamos el usuario e inyectamos el hash de la contraseña una sola vez
                 var result = await userManager.CreateAsync(user, "Sabiel77xz#");
 
                 if (result.Succeeded)
                 {
-                    await userManager.AddToRoleAsync(user, Roles.Cliente.ToString());
+                    await userManager.AddToRoleAsync(user, Roles.Comercio.ToString());
                 }
             }
         }
-
     }
 }

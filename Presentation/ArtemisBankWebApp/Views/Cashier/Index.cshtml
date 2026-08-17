@@ -1,0 +1,84 @@
+﻿@model ArtemisBankLogic.ViewModels.DashboardVM.CashierDashboardViewModel
+@{
+    ViewData["Title"] = "Home del Cajero";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-primary"><i class="bi bi-person-workspace me-2"></i> Panel de Operaciones - Cajero</h2>
+            <p class="text-muted">Resumen de sus operaciones realizadas durante la fecha actual (@DateTime.Today.ToString("dd/MM/yyyy")).</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Indicador 1: Transacciones Totales -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-primary border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted fw-bold mb-1">Transacciones de Hoy</h6>
+                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayTransactions</h2>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle">
+                            <i class="bi bi-arrow-left-right text-primary fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador 2: Depósitos -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-success border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted fw-bold mb-1">Depósitos Realizados</h6>
+                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayDeposits</h2>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded-circle">
+                            <i class="bi bi-box-arrow-in-down text-success fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador 3: Retiros -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-danger border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted fw-bold mb-1">Retiros Realizados</h6>
+                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayWithdrawals</h2>
+                        </div>
+                        <div class="bg-danger bg-opacity-10 p-3 rounded-circle">
+                            <i class="bi bi-box-arrow-up text-danger fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador 4: Pagos -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-warning border-4 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted fw-bold mb-1">Pagos Procesados</h6>
+                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayPayments</h2>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded-circle">
+                            <i class="bi bi-credit-card text-warning fs-3"></i>
+                        </div>
+                    </div>
+                    <small class="text-muted d-block mt-2">Préstamos y Tarjetas de Crédito</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
