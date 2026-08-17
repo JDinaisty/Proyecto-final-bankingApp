@@ -1,7 +1,12 @@
 ﻿using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.Interfaces.Services.Admin;
+using ArtemisBankLogic.Interfaces.Services.Casher;
+using ArtemisBankLogic.Interfaces.Services.Client;
 using ArtemisBankLogic.Services;
+using ArtemisBankLogic.Services.Admin;
+using ArtemisBankLogic.Services.Cashier;
+using ArtemisBankLogic.Services.Client;
 using Core.Application.Interfaces.Services;
-using Core.Application.Services;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -17,9 +22,16 @@ namespace Application
             services.AddTransient<ILoanService, LoanService>();
             services.AddTransient<ISavingsAccountService, SavingsAccountService>();
             services.AddTransient<IClientTransactionService, ClientTransactionService>();
-            services.AddScoped<ICashierTransactionService, CashierTransactionService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<ICreditCardService, CreditCardService>();
+            services.AddTransient<ICashAdvanceService, CashAdvanceService>();
+            services.AddTransient<IBeneficiaryService, BeneficiaryService>();
+            services.AddScoped<ICashierDepositService, CashierDepositService>();
+            services.AddScoped<ICashierCreditCardPaymentService, CashierCreditCardPaymentService>();
+            services.AddScoped<ICashierThirdPartyTransferService, CashierThirdPartyTransferService>();
+            services.AddScoped<ICashierWithdrawalService, CashierWithdrawalService>();
+            services.AddTransient<ICashierLoanPaymentService, CashierLoanPaymentService>();
+
             return services;
         }
     }

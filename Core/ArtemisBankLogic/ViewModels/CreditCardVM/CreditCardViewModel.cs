@@ -5,6 +5,7 @@
         public Guid Id { get; set; }
         public string MaskedCardNumber { get; set; } = string.Empty;
         public string LastFourDigits { get; set; } = string.Empty;
+        public string ClientId { get; set; } = string.Empty;
         public string ClientFullName { get; set; } = string.Empty;
         public decimal CreditLimit { get; set; }
         public decimal AvailableCredit { get; set; }

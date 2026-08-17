@@ -1,0 +1,111 @@
+﻿@model ArtemisBankLogic.ViewModels.CashierTransactionVM.WithdrawalViewModel
+@using ArtemisBankLogic.ViewModels.CashierTransactionVM
+
+@{
+    ViewData["Title"] = "Retiro de Efectivo";
+    var showConfirmModal = ViewBag.ShowConfirmModal as bool? ?? false;
+    var confirmData = ViewBag.ConfirmData as WithdrawalConfirmViewModel;
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white py-3 d-flex align-items-center">
+            <h3 class="h5 mb-0 fw-bold"><i class="bi bi-box-arrow-up me-2"></i>Retiro de Efectivo</h3>
+        </div>
+        <div class="card-body p-4">
+
+            <div class="alert alert-info shadow-sm mb-4" role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Solo se pueden procesar retiros desde <strong>cuentas de ahorro activas</strong> con fondos disponibles.
+            </div>
+
+            <form asp-action="Withdrawal" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm" role="alert"></div>
+
+                <div class="mb-4">
+                    <label asp-for="SourceAccountNumber" class="form-label fw-bold">Número de cuenta origen <span class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-light text-secondary"><i class="bi bi-123"></i></span>
+                        <input asp-for="SourceAccountNumber" class="form-control font-monospace fw-bold" placeholder="Ej: 100000000" maxlength="9" autocomplete="off" />
+                    </div>
+                    <span asp-validation-for="SourceAccountNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Amount" class="form-label fw-bold">Monto a retirar <span class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-light fw-bold text-secondary">RD$</span>
+                        <input asp-for="Amount" type="number" step="0.01" min="0.01" class="form-control fw-bold text-danger" placeholder="0.00" autocomplete="off" />
+                    </div>
+                    <span asp-validation-for="Amount" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <a asp-controller="Cashier" asp-action="Index" class="btn btn-outline-secondary fw-bold">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-danger fw-bold shadow-sm">
+                        Realizar retiro <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (showConfirmModal && confirmData != null)
+{
+    <div class="modal fade" id="confirmWithdrawalModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-circle-fill me-2"></i>Confirmar Retiro</h5>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-5 text-center mb-4">¿Está seguro que desea realizar este retiro?</p>
+
+                    <div class="bg-light p-3 rounded border">
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted small text-uppercase fw-bold">Titular</div>
+                            <div class="col-7 fw-semibold">@confirmData.OwnerName</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted small text-uppercase fw-bold">Cuenta origen</div>
+                            <div class="col-7 font-monospace fw-bold">@confirmData.AccountNumber</div>
+                        </div>
+                        <hr />
+                        <div class="row align-items-center">
+                            <div class="col-5 text-muted small text-uppercase fw-bold">Monto a retirar</div>
+                            <div class="col-7 text-danger fs-4 fw-bold">RD$ @confirmData.Amount.ToString("N2")</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-top-0 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Cancelar</button>
+
+                    <form asp-action="ProcessWithdrawal" method="post" class="m-0">
+                        <input type="hidden" name="AccountId" value="@confirmData.AccountId" />
+                        <input type="hidden" name="AccountNumber" value="@confirmData.AccountNumber" />
+                        <input type="hidden" name="OwnerName" value="@confirmData.OwnerName" />
+                        <input type="hidden" name="Amount" value="@confirmData.Amount" />
+                        <input type="hidden" name="ClientEmail" value="@confirmData.ClientEmail" />
+                        <button type="submit" class="btn btn-danger fw-bold shadow-sm px-4">Confirmar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    @if (showConfirmModal)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                var myModal = new bootstrap.Modal(document.getElementById('confirmWithdrawalModal'));
+                myModal.show();
+            });
+        </script>
+    }
+}

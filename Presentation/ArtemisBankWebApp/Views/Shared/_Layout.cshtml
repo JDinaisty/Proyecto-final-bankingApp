@@ -59,19 +59,19 @@
                                     <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Cashier" asp-action="Index"><i class="bi bi-house-door"></i> Home</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="Deposit"><i class="bi bi-box-arrow-in-down"></i> Depósito</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierDeposit" asp-action="Deposit"><i class="bi bi-box-arrow-in-down"></i> Depósito</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="Withdrawal"><i class="bi bi-box-arrow-up"></i> Retiro</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierWithdrawal" asp-action="Withdrawal"><i class="bi bi-box-arrow-up"></i> Retiro</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="CreditCardPayment"><i class="bi bi-credit-card"></i> Pago a tarjeta de crédito</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierCreditCardPayment" asp-action="CreditCardPayment"><i class="bi bi-credit-card"></i> Pago a tarjeta de crédito</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="LoanPayment"><i class="bi bi-cash-stack"></i> Pago a préstamo</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierLoanPayment" asp-action="LoanPayment"><i class="bi bi-cash-stack"></i> Pago a préstamo</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierTransaction" asp-action="ThirdPartyTransfer"><i class="bi bi-arrow-left-right"></i> Transacciones a cuentas de terceros</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="CashierThirdPartyTransfer" asp-action="ThirdPartyTransfer"><i class="bi bi-arrow-left-right"></i> Transacciones a cuentas de terceros</a>
                                 </li>
                             }
 
@@ -91,7 +91,9 @@
                                         <li><hr class="dropdown-divider"></li>
                                         <li><a class="dropdown-item" asp-area="" asp-controller="ClientTransaction" asp-action="CreditCardPayment"><i class="bi bi-credit-card me-2"></i> Pagar Tarjeta</a></li>
                                         <li><a class="dropdown-item" asp-area="" asp-controller="ClientTransaction" asp-action="LoanPayment"><i class="bi bi-cash-stack me-2"></i> Pagar Préstamo</a></li>
+                                        <li><a class="dropdown-item" asp-area="" asp-controller="CashAdvance" asp-action="Index"><i class="bi bi-cash-stack me-2"></i> Avances de Afectivo</a></li>
                                         <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" asp-area="" asp-controller="Beneficiary" asp-action="Index"><i class="bi bi-people-fill me-2"></i> Beneficiarios</a></li>
                                         <li><a class="dropdown-item" asp-area="" asp-controller="ClientTransaction" asp-action="BeneficiaryTransfer"><i class="bi bi-people-fill me-2"></i> Pago a Beneficiario</a></li>
                                     </ul>
                                 </li>

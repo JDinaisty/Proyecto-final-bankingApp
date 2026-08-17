@@ -1,0 +1,56 @@
+﻿@model ArtemisBankLogic.ViewModels.BeneficiaryVM.BeneficiarySaveViewModel
+
+@{
+    ViewData["Title"] = "Agregar Beneficiario";
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+
+    <!-- Alertas de TempData por si regresa un error de post-validación -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3 d-flex align-items-center">
+            <h3 class="h5 mb-0 fw-bold"><i class="bi bi-person-plus-fill me-2"></i>Agregar Nuevo Beneficiario</h3>
+        </div>
+        <div class="card-body p-4">
+
+            <div class="alert alert-info shadow-sm mb-4" role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Ingrese los 9 dígitos de la cuenta que desea registrar como beneficiario. El sistema validará su existencia.
+            </div>
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm" role="alert"></div>
+
+                <div class="mb-4">
+                    <label asp-for="AccountNumber" class="form-label fw-bold">Número de cuenta <span class="text-danger">*</span></label>
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-light"><i class="bi bi-123"></i></span>
+                        <input asp-for="AccountNumber" class="form-control font-monospace fw-bold" placeholder="Ej: 100000000" autocomplete="off" maxlength="9" />
+                    </div>
+                    <span asp-validation-for="AccountNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-outline-secondary fw-bold">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary fw-bold shadow-sm px-4">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

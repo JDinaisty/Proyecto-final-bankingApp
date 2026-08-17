@@ -31,6 +31,10 @@ namespace Core.Application.Mappings
             CreateMap<Transaction, TransactionHistoryViewModel>()
                 // Le decimos que la propiedad 'Date' del ViewModel viene de 'TransactionDate' de la entidad
                 .ForMember(dest => dest.Date, opt => opt.MapFrom(src => src.TransactionDate));
+
+            CreateMap<SavingsAccount, SavingsAccountDetailsReadDto>()
+                .ForMember(dest => dest.ClientFullName, opt => opt.Ignore())
+                .ForMember(dest => dest.Identification, opt => opt.Ignore());
         }
     }
 }

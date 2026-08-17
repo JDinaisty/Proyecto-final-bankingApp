@@ -1,6 +1,7 @@
 ﻿using ArtemisBankLogic.DTOs.Transaction;
 using ArtemisBankLogic.ViewModels.CashierTransactionVM;
 using ArtemisBankLogic.ViewModels.ClientTransactionVM;
+using ArtemisBankLogic.ViewModels.LoanVM;
 using ArtemisBankLogic.ViewModels.SavingsAccountVM;
 using AutoMapper;
 using Core.Domain.Entities;

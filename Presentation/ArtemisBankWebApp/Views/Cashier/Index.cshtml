@@ -1,84 +1,91 @@
 ﻿@model ArtemisBankLogic.ViewModels.DashboardVM.CashierDashboardViewModel
 @{
-    ViewData["Title"] = "Home del Cajero";
+    ViewData["Title"] = "Dashboard de Cajero";
 }
 
-<div class="container-fluid mt-4">
+<div class="container mt-4">
+    <!-- Alertas de Transacciones Exitosas o Fallidas -->
+    @if (TempData["TransactionMessage"] != null)
+    {
+        var message = TempData["TransactionMessage"].ToString();
+        var alertClass = message.ToLower().Contains("error") || message.ToLower().Contains("no fue posible") ? "alert-warning" : "alert-success";
+
+        <div class="alert @alertClass alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i> @message
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
     <div class="row mb-4">
         <div class="col-12">
-            <h2 class="fw-bold text-primary"><i class="bi bi-person-workspace me-2"></i> Panel de Operaciones - Cajero</h2>
-            <p class="text-muted">Resumen de sus operaciones realizadas durante la fecha actual (@DateTime.Today.ToString("dd/MM/yyyy")).</p>
+            <h2 class="fw-bold"><i class="bi bi-person-badge text-primary me-2"></i>Panel de Control Operativo</h2>
+            <p class="text-muted">Resumen de sus operaciones del día (@DateTime.Now.ToString("dd/MM/yyyy")).</p>
         </div>
     </div>
 
-    <div class="row g-4">
-        <!-- Indicador 1: Transacciones Totales -->
+    <!-- Indicadores -->
+    <div class="row g-4 mb-5">
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 border-start border-primary border-4 h-100">
+            <div class="card bg-primary text-white shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-bold mb-1">Transacciones de Hoy</h6>
-                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayTransactions</h2>
-                        </div>
-                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle">
-                            <i class="bi bi-arrow-left-right text-primary fs-3"></i>
-                        </div>
-                    </div>
+                    <h6 class="text-uppercase fw-bold text-white-50 mb-1">Transacciones Hoy</h6>
+                    <h2 class="display-5 fw-bold mb-0">@Model.TodayTransactions</h2>
                 </div>
             </div>
         </div>
-
-        <!-- Indicador 2: Depósitos -->
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 border-start border-success border-4 h-100">
+            <div class="card bg-success text-white shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-bold mb-1">Depósitos Realizados</h6>
-                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayDeposits</h2>
-                        </div>
-                        <div class="bg-success bg-opacity-10 p-3 rounded-circle">
-                            <i class="bi bi-box-arrow-in-down text-success fs-3"></i>
-                        </div>
-                    </div>
+                    <h6 class="text-uppercase fw-bold text-white-50 mb-1">Depósitos</h6>
+                    <h2 class="display-5 fw-bold mb-0">@Model.TodayDeposits</h2>
                 </div>
             </div>
         </div>
-
-        <!-- Indicador 3: Retiros -->
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 border-start border-danger border-4 h-100">
+            <div class="card bg-danger text-white shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-bold mb-1">Retiros Realizados</h6>
-                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayWithdrawals</h2>
-                        </div>
-                        <div class="bg-danger bg-opacity-10 p-3 rounded-circle">
-                            <i class="bi bi-box-arrow-up text-danger fs-3"></i>
-                        </div>
-                    </div>
+                    <h6 class="text-uppercase fw-bold text-white-50 mb-1">Retiros</h6>
+                    <h2 class="display-5 fw-bold mb-0">@Model.TodayWithdrawals</h2>
                 </div>
             </div>
         </div>
-
-        <!-- Indicador 4: Pagos -->
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 border-start border-warning border-4 h-100">
+            <div class="card bg-info text-white shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-bold mb-1">Pagos Procesados</h6>
-                            <h2 class="fw-bold mb-0 text-dark">@Model.TodayPayments</h2>
-                        </div>
-                        <div class="bg-warning bg-opacity-10 p-3 rounded-circle">
-                            <i class="bi bi-credit-card text-warning fs-3"></i>
-                        </div>
-                    </div>
-                    <small class="text-muted d-block mt-2">Préstamos y Tarjetas de Crédito</small>
+                    <h6 class="text-uppercase fw-bold text-white-50 mb-1">Pagos Procesados</h6>
+                    <h2 class="display-5 fw-bold mb-0">@Model.TodayPayments</h2>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    <h4 class="fw-bold mb-3 border-bottom pb-2">Acciones Operativas</h4>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <a asp-controller="CashierDeposit" asp-action="Deposit" class="btn btn-outline-success w-100 py-3 fw-bold shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
+                <i class="bi bi-box-arrow-in-down fs-2 mb-2"></i> Realizar Depósito
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="CashierWithdrawal" asp-action="Withdrawal" class="btn btn-outline-danger w-100 py-3 fw-bold shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
+                <i class="bi bi-box-arrow-up fs-2 mb-2"></i> Realizar Retiro
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="CashierCreditCardPayment" asp-action="CreditCardPayment" class="btn btn-outline-primary w-100 py-3 fw-bold shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
+                <i class="bi bi-credit-card fs-2 mb-2"></i> Pagar Tarjeta
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="CashierLoanPayment" asp-action="LoanPayment" class="btn btn-outline-primary w-100 py-3 fw-bold shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
+                <i class="bi bi-credit-card fs-2 mb-2"></i> Pagar Prestamo
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a asp-controller="CashierThirdPartyTransfer" asp-action="ThirdPartyTransfer" class="btn btn-outline-info w-100 py-3 fw-bold shadow-sm h-100 d-flex flex-column align-items-center justify-content-center">
+                <i class="bi bi-arrow-left-right fs-2 mb-2"></i> Transferencia a Terceros
+            </a>
         </div>
     </div>
 </div>
