@@ -1,14 +1,11 @@
 <<<<<<< HEAD
 ﻿using Application.DTOs.User;
-using Application.Interfaces.Services;
-using ApplicationLogic.ViewModels.WriteVM;
+using ArtemisBankLogic.ViewModels.AuthVM;
 using AutoMapper;
 using Core.Application.Interfaces.Identiti;
-using Core.Application.Interfaces.Identity;
 using Core.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApp.ViewModels.WriteVM;
 
 namespace WebApp.Controllers
 =======
@@ -29,20 +26,17 @@ namespace ArtemisBankWebApp.Controllers
 <<<<<<< HEAD
         private readonly IUserManagementService _userManagementService;
         private readonly IMapper _mapper;
-        private readonly IAlmacenamientoService _almacenamientoService;
         private readonly IUserStatusService _userStatusService;
 
         public AccountController(
             IAuthenticationService authService,
             IUserManagementService userManagementService,
             IMapper mapper,
-            IAlmacenamientoService almacenamientoService,
             IUserStatusService userStatusService) 
         {
             _authService = authService;
             _userManagementService = userManagementService;
             _mapper = mapper;
-            _almacenamientoService = almacenamientoService;
             _userStatusService = userStatusService;
 =======
 
@@ -105,8 +99,11 @@ namespace ArtemisBankWebApp.Controllers
             if (User.IsInRole(Roles.Administrador.ToString()))
                 return RedirectToAction("Dashboard", "Admin");
 
-            if (User.IsInRole(Roles.Agente.ToString()))
-                return RedirectToAction("Index", "Agent");
+            if (User.IsInRole(Roles.Cajero.ToString()))
+                return RedirectToAction("Index", "Cajero");
+
+            if (User.IsInRole(Roles.Cliente.ToString()))
+                return RedirectToAction("Index", "Cliente");
 
             return RedirectToAction("Index", "Home");
         }
@@ -131,11 +128,6 @@ namespace ArtemisBankWebApp.Controllers
             var origin = Request.Headers["origin"].ToString();
 
             var userWriteDto = _mapper.Map<UserWriteDto>(vm);
-
-            if (vm.ProfilePictureFile != null)
-            {
-                userWriteDto.ProfilePictureUrl = await _almacenamientoService.GuardarArchivoLocalAsync(vm.ProfilePictureFile, vm.Username);
-            }
 
             var response = await _userManagementService.RegisterUserAsync(userWriteDto, origin);
 

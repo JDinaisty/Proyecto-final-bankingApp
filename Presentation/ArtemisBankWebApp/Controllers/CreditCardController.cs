@@ -1,5 +1,5 @@
-﻿using ArtemisBankLogic.ViewModels.CreditCardVM;
-using Core.Application.Interfaces.Services;
+﻿using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.ViewModels.CreditCardVM;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

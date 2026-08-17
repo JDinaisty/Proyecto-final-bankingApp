@@ -1,5 +1,5 @@
-﻿using ArtemisBankLogic.ViewModels.BeneficiaryVM;
-using Core.Application.Interfaces.Services;
+﻿using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.ViewModels.BeneficiaryVM;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

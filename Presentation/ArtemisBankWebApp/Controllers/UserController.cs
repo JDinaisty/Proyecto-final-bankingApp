@@ -1,5 +1,5 @@
-﻿using ArtemisBankLogic.ViewModels.UserVM;
-using Core.Application.Interfaces.Services;
+﻿using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.ViewModels.UserVM;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -18,10 +18,16 @@ namespace Presentation.WebApp.Controllers
 
         public async Task<IActionResult> Index(string role = "Todos", int page = 1)
         {
-            var users = await _userService.GetAllUsersAsync(role);
+            var response = await _userService.GetAllUsersAsync(role);
+
+            if (response.HasError)
+            {
+                TempData["ErrorMessage"] = response.Error;
+                return View(new List<UserViewModel>());
+            }
+
             ViewBag.CurrentRoleFilter = role;
-            // La paginación de 20 registros por página se manejaría desde la UI con X.PagedList o similar
-            return View(users);
+            return View(response.Data);
         }
 
         public IActionResult Create()
@@ -36,17 +42,16 @@ namespace Presentation.WebApp.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            try
+            var response = await _userService.CreateUserAsync(model);
+
+            if (response.HasError)
             {
-                await _userService.CreateUserAsync(model);
-                TempData["SuccessMessage"] = "Usuario creado y enlace de activación enviado correctamente.";
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
+                ModelState.AddModelError(string.Empty, response.Error ?? "Error al crear usuario.");
                 return View(model);
             }
+
+            TempData["SuccessMessage"] = "Usuario creado exitosamente.";
+            return RedirectToAction(nameof(Index));
         }
 
         public async Task<IActionResult> Edit(string id)
@@ -58,10 +63,15 @@ namespace Presentation.WebApp.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            var user = await _userService.GetUserByIdAsync(id);
-            if (user == null) return NotFound();
+            var response = await _userService.GetUserByIdAsync(id);
 
-            return View(user);
+            if (response.HasError || response.Data == null)
+            {
+                TempData["ErrorMessage"] = response.Error ?? "Usuario no encontrado.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(response.Data);
         }
 
         [HttpPost]
@@ -71,17 +81,17 @@ namespace Presentation.WebApp.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            try
+            model.Id = Guid.Parse(id);
+            var response = await _userService.UpdateUserAsync(id, model);
+
+            if (response.HasError)
             {
-                await _userService.UpdateUserAsync(id, model);
-                TempData["SuccessMessage"] = "Usuario actualizado correctamente.";
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
+                ModelState.AddModelError(string.Empty, response.Error ?? "Error al actualizar usuario.");
                 return View(model);
             }
+
+            TempData["SuccessMessage"] = "Usuario actualizado exitosamente.";
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
@@ -95,15 +105,16 @@ namespace Presentation.WebApp.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            try
+            var response = await _userService.ToggleUserStatusAsync(id);
+            if (response.HasError)
             {
-                await _userService.ToggleUserStatusAsync(id);
-                TempData["SuccessMessage"] = "Estado del usuario actualizado correctamente.";
+                TempData["ErrorMessage"] = response.Error;
             }
-            catch (Exception ex)
+            else
             {
-                TempData["ErrorMessage"] = ex.Message;
+                TempData["SuccessMessage"] = "Estado modificado exitosamente.";
             }
+
             return RedirectToAction(nameof(Index));
         }
     }

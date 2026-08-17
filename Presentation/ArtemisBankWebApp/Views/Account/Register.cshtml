@@ -1,4 +1,4 @@
-﻿@model ApplicationLogic.ViewModels.WriteVM.RegisterViewModel
+﻿@model ArtemisBankLogic.ViewModels.AuthVM.RegisterViewModel
 @{
     ViewData["Title"] = "Crear Cuenta";
 }
@@ -78,11 +78,6 @@
                             <option value="Agente">Agente (Publicar propiedades)</option>
                         </select>
                         <span asp-validation-for="UserType" class="text-danger small"></span>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <label asp-for="ProfilePictureFile" class="form-label"></label>
-                        <input asp-for="ProfilePictureFile" id="input-profile-picture" type="file" class="form-control" accept="image/*" />
-                        <span asp-validation-for="ProfilePictureFile" class="text-danger small"></span>
                     </div>
                 </div>
 

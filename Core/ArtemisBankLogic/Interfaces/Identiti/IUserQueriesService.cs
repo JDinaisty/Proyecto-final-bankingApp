@@ -1,12 +1,16 @@
-﻿using Core.Application.DTOs.User;
+﻿using ArtemisBankLogic.DTOs.General;
+using Core.Application.DTOs.User;
 
 namespace Core.Application.Interfaces.Identity
 {
-    // Responsable exclusivamente de consultas (Lectura / CQRS)
+    /// <summary>
+    /// Contrato para el servicio de consultas de usuarios. 
+    /// Protege a las capas superiores para que no usen Identity directamente.
+    /// </summary>
     public interface IUserQueriesService
     {
-        Task<List<UserReadDto>> GetAllAsync(bool? isActiveAccount = true);
-        Task<List<UserReadDto>> GetUsersByRoleAsync(string roleName, bool? isActiveAccount);
-        Task<UserReadDto> GetByIdAsync(Guid id);
+        Task<ResponseDto<List<UserReadDto>>> GetAllAsync(bool? isActiveAccount = true);
+        Task<ResponseDto<List<UserReadDto>>> GetUsersByRoleAsync(string roleName, bool? isActiveAccount);
+        Task<ResponseDto<UserReadDto>> GetByIdAsync(Guid id);
     }
 }
