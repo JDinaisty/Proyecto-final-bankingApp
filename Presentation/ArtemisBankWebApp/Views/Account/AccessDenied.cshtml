@@ -1,18 +1,29 @@
 ﻿@{
-    ViewData["Title"] = "Acceso denegado";
+    ViewData["Title"] = "Acceso Denegado";
+    Layout = "_Layout"; // O usa null si quieres que no tenga el menú de navegación arriba
 }
 
-<div class="container mt-5 text-center">
-    <div class="alert alert-warning">
-        <h3 class="text-danger">¡Alto ahí!</h3>
+<div class="d-flex align-items-center justify-content-center" style="min-height: 70vh;">
+    <div class="card shadow-lg border-0 border-top border-danger border-4" style="max-width: 500px; width: 100%;">
+        <div class="card-body p-5 text-center">
 
-        <!-- Mensaje exacto requerido por el documento funcional-->
-        <p class="lead">No posee permisos para acceder a esta sección.</p>
+            <div class="mb-4">
+                <i class="bi bi-shield-lock-fill text-danger" style="font-size: 5rem;"></i>
+            </div>
 
-        <p>Has intentado ingresar a una pantalla (como el Dashboard de Administrador) pero tu rol actual no te lo permite.</p>
+            <h2 class="fw-bold text-dark mb-3">Acceso Restringido</h2>
 
-        <form method="post" asp-controller="Account" asp-action="Logout">
-            <button type="submit" class="btn btn-dark mt-3">Cerrar sesión e intentar con otro usuario</button>
-        </form>
+            <p class="text-muted fs-5 mb-4">
+                No posee permisos para acceder a esta sección.
+            </p>
+
+            <div class="d-grid gap-2">
+                <!-- Botón dinámico que regresa al Home según el rol del usuario -->
+                <a href="@ViewBag.ReturnUrl" class="btn btn-danger btn-lg fw-bold">
+                    <i class="bi bi-house-door-fill me-2"></i> Regresar a mi Home
+                </a>
+            </div>
+
+        </div>
     </div>
 </div>

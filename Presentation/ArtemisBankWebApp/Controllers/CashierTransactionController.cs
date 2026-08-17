@@ -59,5 +59,85 @@ namespace ArtemisBankWebApp.Controllers
 
             return RedirectToAction("Index", "Cashier");
         }
+
+
+
+        // PANTALLA 1: Formulario de Pago a Tarjeta de Crédito
+        public IActionResult CreditCardPayment()
+        {
+            return View(new CashierCreditCardPaymentViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreditCardPayment(CashierCreditCardPaymentViewModel vm)
+        {
+            if (!ModelState.IsValid) return View(vm);
+
+            var validation = await _transactionService.ValidateCreditCardPaymentAsync(vm);
+
+            if (validation.HasError)
+            {
+                ModelState.AddModelError(string.Empty, validation.ErrorMessage);
+                return View(vm);
+            }
+
+            // Encendemos la bandera del modal y pasamos los datos
+            ViewBag.ShowConfirmModal = true;
+            ViewBag.ConfirmData = validation.Data;
+
+            return View(vm);
+        }
+
+        // PANTALLA 2: Procesamiento del Pago
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ProcessCreditCardPayment(CashierCreditCardPaymentConfirmViewModel vm)
+        {
+            var cashierId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            var result = await _transactionService.ProcessCreditCardPaymentAsync(vm, cashierId);
+
+            TempData["TransactionMessage"] = result.Error;
+            return RedirectToAction("Index", "Cashier");
+        }
+
+        // PANTALLA 1: Formulario de Transacción a Terceros
+        public IActionResult ThirdPartyTransfer()
+        {
+            return View(new CashierThirdPartyTransferViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ThirdPartyTransfer(CashierThirdPartyTransferViewModel vm)
+        {
+            if (!ModelState.IsValid) return View(vm);
+
+            var validation = await _transactionService.ValidateThirdPartyTransferAsync(vm);
+
+            if (validation.HasError)
+            {
+                ModelState.AddModelError(string.Empty, validation.ErrorMessage);
+                return View(vm);
+            }
+
+            // Encendemos la bandera del modal y pasamos los datos
+            ViewBag.ShowConfirmModal = true;
+            ViewBag.ConfirmData = validation.Data;
+
+            return View(vm);
+        }
+
+        // PANTALLA 2: Procesamiento
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ProcessThirdPartyTransfer(CashierThirdPartyTransferConfirmViewModel vm)
+        {
+            var cashierId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            var result = await _transactionService.ProcessThirdPartyTransferAsync(vm, cashierId);
+
+            TempData["TransactionMessage"] = result.Error;
+            return RedirectToAction("Index", "Cashier");
+        }
     }
 }

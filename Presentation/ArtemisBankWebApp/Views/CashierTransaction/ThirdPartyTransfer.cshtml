@@ -1,0 +1,121 @@
+﻿@model ArtemisBankLogic.ViewModels.CashierTransactionVM.CashierThirdPartyTransferViewModel
+@{
+    ViewData["Title"] = "Transacción a Terceros";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 border-top border-info border-4">
+            <div class="card-body p-4">
+                <h3 class="fw-bold text-info mb-3"><i class="bi bi-arrow-left-right me-2"></i> Transacción a Terceros</h3>
+                <p class="text-muted">Realizar transferencia entre cuentas de ahorro registradas en el sistema.</p>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Error en la validación
+                        <div asp-validation-summary="All" class="mb-0 mt-1 list-unstyled fw-bold text-danger"></div>
+                    </div>
+                }
+
+                <form asp-action="ThirdPartyTransfer" method="post">
+                    <div class="mb-3">
+                        <label asp-for="SourceAccountNumber" class="form-label fw-bold"></label>
+                        <input asp-for="SourceAccountNumber" class="form-control form-control-lg" placeholder="Ej: 123456789" maxlength="9" />
+                        <span asp-validation-for="SourceAccountNumber" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DestinationAccountNumber" class="form-label fw-bold"></label>
+                        <input asp-for="DestinationAccountNumber" class="form-control form-control-lg" placeholder="Ej: 987654321" maxlength="9" />
+                        <span asp-validation-for="DestinationAccountNumber" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Amount" class="form-label fw-bold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text fw-bold">RD$</span>
+                            <input asp-for="Amount" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00" />
+                        </div>
+                        <span asp-validation-for="Amount" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-controller="Cashier" asp-action="Index" class="btn btn-outline-secondary btn-lg fw-bold"><i class="bi bi-arrow-left me-2"></i> Volver</a>
+                        <button type="submit" class="btn btn-info btn-lg fw-bold px-4 text-white">Realizar transacción <i class="bi bi-send ms-2"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Confirmación -->
+@if (ViewBag.ShowConfirmModal == true && ViewBag.ConfirmData != null)
+{
+    var confirmData = (ArtemisBankLogic.ViewModels.CashierTransactionVM.CashierThirdPartyTransferConfirmViewModel)ViewBag.ConfirmData;
+
+    <div class="modal fade" id="confirmTransferModal" tabindex="-1" aria-labelledby="confirmTransferModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 border-top border-warning border-4 shadow-lg">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" id="confirmTransferModalLabel">
+                        <i class="bi bi-exclamation-circle text-warning me-2"></i> Confirmar Transacción
+                    </h5>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <h5 class="fw-bold mb-4">¿Está seguro de que desea realizar esta transacción?</h5>
+
+                    <div class="bg-light p-3 rounded-3 text-start mb-4 border">
+                        <p class="text-info fw-bold mb-2 border-bottom pb-1">Origen (Débito)</p>
+                        <div class="row mb-1"><div class="col-5 text-muted fw-bold">Titular:</div><div class="col-7 fw-bold text-end">@confirmData.SourceOwnerName</div></div>
+                        <div class="row mb-3"><div class="col-5 text-muted fw-bold">Cuenta:</div><div class="col-7 fw-bold text-end">@confirmData.SourceAccountNumber</div></div>
+
+                        <p class="text-info fw-bold mb-2 border-bottom pb-1">Destino (Crédito)</p>
+                        <div class="row mb-1"><div class="col-5 text-muted fw-bold">Titular:</div><div class="col-7 fw-bold text-end">@confirmData.DestinationOwnerName</div></div>
+                        <div class="row mb-3"><div class="col-5 text-muted fw-bold">Cuenta:</div><div class="col-7 fw-bold text-end">@confirmData.DestinationAccountNumber</div></div>
+
+                        <hr />
+                        <div class="row">
+                            <div class="col-5 text-muted fw-bold d-flex align-items-center">Monto a transferir:</div>
+                            <div class="col-7 fw-bold text-success text-end fs-5">RD$ @confirmData.Amount.ToString("N2")</div>
+                        </div>
+                    </div>
+
+                    <form asp-action="ProcessThirdPartyTransfer" method="post">
+                        <input type="hidden" name="SourceAccountId" value="@confirmData.SourceAccountId" />
+                        <input type="hidden" name="DestinationAccountId" value="@confirmData.DestinationAccountId" />
+                        <input type="hidden" name="SourceOwnerName" value="@confirmData.SourceOwnerName" />
+                        <input type="hidden" name="SourceAccountNumber" value="@confirmData.SourceAccountNumber" />
+                        <input type="hidden" name="DestinationOwnerName" value="@confirmData.DestinationOwnerName" />
+                        <input type="hidden" name="DestinationAccountNumber" value="@confirmData.DestinationAccountNumber" />
+                        <input type="hidden" name="Amount" value="@confirmData.Amount" />
+                        <input type="hidden" name="SourceOwnerEmail" value="@confirmData.SourceOwnerEmail" />
+                        <input type="hidden" name="DestinationOwnerEmail" value="@confirmData.DestinationOwnerEmail" />
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="button" class="btn btn-secondary fw-bold px-4" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-warning fw-bold px-4 text-dark">Confirmar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    @if (ViewBag.ShowConfirmModal == true)
+    {
+        <script>
+            $(document).ready(function () {
+                var confirmModal = new bootstrap.Modal(document.getElementById('confirmTransferModal'));
+                confirmModal.show();
+            });
+        </script>
+    }
+}

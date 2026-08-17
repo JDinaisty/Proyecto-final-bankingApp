@@ -65,9 +65,33 @@ namespace ArtemisBankWebApp.Controllers
         }
 
         [AllowAnonymous]
+        [HttpGet]
         public IActionResult AccessDenied()
         {
+            string returnUrl = "/Account/Login"; // Por defecto
+
+            if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Administrador"))
+                {
+                    returnUrl = "/Admin/Index";
+                }
+                else if (User.IsInRole("Cajero"))
+                {
+                    returnUrl = "/Cashier/Index";
+                }
+                else if (User.IsInRole("Cliente"))
+                {
+                    returnUrl = "/Client/Index";
+                }
+            }
+
+            ViewBag.ReturnUrl = returnUrl;
             return View();
         }
+        //public IActionResult AccessDenied()
+        //{
+        //    return View();
+        //}
     }
 }
