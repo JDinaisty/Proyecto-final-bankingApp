@@ -6,81 +6,121 @@ using Domain.ValueObjects;
 using Infrastructure.Identity;
 using Infrastructure.Shared;
 using Microsoft.EntityFrameworkCore;
+using ArtemisBankWebApi.Extensions;
+using Microsoft.Extensions.Logging;
+using Serilog; // <-- AGREGADO PARA SERILOG
 
-var builder = WebApplication.CreateBuilder(args);
+// 1. INICIALIZAR SERILOG ANTES DE QUE ARRANQUE LA APP
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .Enrich.FromLogContext()
+    .WriteTo.Console()
+    .WriteTo.File("Logs/ArtemisBankLog-.txt", rollingInterval: RollingInterval.Day)
+    .CreateLogger();
 
-// Add services to the container.
-builder.Services.AddControllers();
-
-// 1. REGISTRAR API VERSIONING (ESTO SOLUCIONA EL ERROR)
-builder.Services.AddApiVersioning(options =>
+try
 {
-    options.DefaultApiVersion = new ApiVersion(1, 0); // Versión por defecto (1.0)
-    options.AssumeDefaultVersionWhenUnspecified = true; // Si no se especifica, asume la por defecto
-    options.ReportApiVersions = true; // Agrega las versiones soportadas en los Headers de la respuesta
-})
-.AddApiExplorer(options =>
-{
-    // Configuración para que Swagger entienda las versiones (v1, v2, etc.)
-    options.GroupNameFormat = "'v'VVV";
-    options.SubstituteApiVersionInUrl = true;
-});
+    Log.Information("Iniciando la Web API de Artemis Bank Pro...");
+    var builder = WebApplication.CreateBuilder(args);
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-builder.Services.AddEndpointsApiExplorer();
+    // 2. USAR SERILOG COMO EL LOGGER OFICIAL DE LA APLICACIÓN
+    builder.Host.UseSerilog();
 
-// 2. Registrar configuración JWT y Swagger (Extensiones)
-//builder.Services.AddJwtAuthentication(builder.Configuration);
-//builder.Services.AddSwaggerExtension();
+    // Add services to the container.
+    builder.Services.AddControllers();
 
-// 3. REGISTRAR EL DB CONTEXTO 
-builder.Services.AddDbContext<AppDBContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    // 3. AGREGAR SOPORTE PARA PROBLEM DETAILS (Estándar RFC 7807)
+    builder.Services.AddProblemDetails();
 
-// 4. CONFIGURAR MAIL SETTINGS
-builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
-
-// 5. REGISTRAR TODAS LAS CAPAS DE LA ARQUITECTURA ONION
-builder.Services.AddApplicationLayer();
-builder.Services.AddIdentityLayerIocForWenApp(builder.Configuration);
-builder.Services.AddPersistenceLayerIocForWebApp(builder.Configuration);
-builder.Services.AddSharedLayerIoc(builder.Configuration);
-
-// 6. REGISTRAR AUTOMAPPER
-builder.Services.AddAutoMapper(cfg =>
-{
-    cfg.AddMaps(typeof(UserProfile).Assembly);
-    cfg.AddMaps(typeof(Infrastructure.Identity.Mappings.IdentityProfile).Assembly);
-});
-
-builder.Services.AddHealthChecks();
-
-var app = builder.Build();
-
-// Ejecutar seeders si es necesario
-await app.Services.RunIdentitySeedAsync();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-
-    // Habilitar Swagger UI en entorno de desarrollo
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
+    // 1. REGISTRAR API VERSIONING
+    builder.Services.AddApiVersioning(options =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Real Estate API v1");
+        options.DefaultApiVersion = new ApiVersion(1, 0);
+        options.AssumeDefaultVersionWhenUnspecified = true;
+        options.ReportApiVersions = true;
+    })
+    .AddApiExplorer(options =>
+    {
+        options.GroupNameFormat = "'v'VVV";
+        options.SubstituteApiVersionInUrl = true;
     });
+
+    builder.Services.AddEndpointsApiExplorer();
+
+    // 2. Registrar configuración JWT y Swagger (Extensiones)
+    //builder.Services.AddJwtAuthentication(builder.Configuration);
+    builder.Services.AddSwaggerExtension();
+
+    // 3. REGISTRAR EL DB CONTEXTO 
+    builder.Services.AddDbContext<AppDBContext>(options =>
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+    // 4. CONFIGURAR MAIL SETTINGS
+    builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
+
+    // 5. REGISTRAR TODAS LAS CAPAS DE LA ARQUITECTURA ONION
+    builder.Services.AddApplicationLayer();
+    builder.Services.AddIdentityLayerIocForWenApp(builder.Configuration);
+    builder.Services.AddPersistenceLayerIocForWebApp(builder.Configuration);
+    builder.Services.AddSharedLayerIoc(builder.Configuration);
+
+    // 6. REGISTRAR AUTOMAPPER
+    builder.Services.AddAutoMapper(cfg =>
+    {
+        cfg.AddMaps(typeof(UserProfile).Assembly);
+        cfg.AddMaps(typeof(Infrastructure.Identity.Mappings.IdentityProfile).Assembly);
+    });
+
+    builder.Services.AddHealthChecks();
+
+    var app = builder.Build();
+
+    // 4. HABILITAR EL GLOBAL EXCEPTION HANDLER CUSTOMIZADO
+    app.UseMiddleware<ArtemisBankWebApi.Middlewares.ErrorHandlerMiddleware>();
+
+    // Ejecutar seeders DE FORMA SEGURA
+    using (var scope = app.Services.CreateScope())
+    {
+        var services = scope.ServiceProvider;
+        try
+        {
+            await services.RunIdentitySeedAsync();
+        }
+        catch (Exception ex)
+        {
+            var logger = services.GetRequiredService<ILogger<Program>>();
+            logger.LogError(ex, "Ocurrió un error crítico al intentar ejecutar los Seeds de Identity.");
+        }
+    }
+
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI(c =>
+        {
+            c.SwaggerEndpoint("/swagger/v1/swagger.json", "Artemis Banking Pro API v1");
+        });
+    }
+
+    app.UseHttpsRedirection();
+
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    // 5. REGISTRAR MIDDLEWARE DE SERILOG PARA AUDITORÍA DE PETICIONES HTTP
+    app.UseSerilogRequestLogging();
+
+    app.UseHealthChecks("/health");
+    app.MapControllers();
+
+    app.Run();
 }
-
-app.UseHttpsRedirection();
-
-// IMPORTANTE: El orden de estos middlewares es estricto
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.UseHealthChecks("/health");
-app.MapControllers();
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "La aplicación falló al arrancar.");
+}
+finally
+{
+    Log.CloseAndFlush(); // Cierra el archivo de log correctamente al apagar
+}

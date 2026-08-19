@@ -8,6 +8,7 @@ using ArtemisBankLogic.Services.Cashier;
 using ArtemisBankLogic.Services.Client;
 using Core.Application.Interfaces.Services;
 using FluentValidation;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -31,7 +32,12 @@ namespace Application
             services.AddScoped<ICashierThirdPartyTransferService, CashierThirdPartyTransferService>();
             services.AddScoped<ICashierWithdrawalService, CashierWithdrawalService>();
             services.AddTransient<ICashierLoanPaymentService, CashierLoanPaymentService>();
-
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+                // Aquí registramos el Behavior de validación para interceptar las peticiones
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ArtemisBankLogic.Behaviors.ValidationBehavior<,>));
+            });
             return services;
         }
     }

@@ -13,7 +13,8 @@ namespace Core.Domain.Entities
         public string Status { get; set; }
 
         public Guid ClientId { get; set; }
-
+        // Se agrega este campo exigido por la regla de negocio
+        public string AdminUserId { get; set; } = string.Empty;
         public virtual ICollection<AmortizationQuota> AmortizationQuotas { get; set; } = new List<AmortizationQuota>();
     }
 }
