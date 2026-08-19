@@ -9,7 +9,7 @@ namespace Core.Application.Mappings
         public CommerceProfile()
         {
             // Entidad -> Read DTO (Los comercios son mayormente manejados por la Web API, así que no suelen usar ViewModels)
-            CreateMap<Commerce, CommerceReadDto>()
+            CreateMap<Commerce, CommerceDto>()
                 .ForMember(dest => dest.HasAssociatedUser, opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.ApplicationUserId.ToString())));
 
             CreateMap<Commerce, CommerceDetailsReadDto>()

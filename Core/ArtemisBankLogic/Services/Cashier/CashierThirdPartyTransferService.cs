@@ -7,28 +7,25 @@ using ArtemisBankLogic.ViewModels.CashierTransactionVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 
-namespace ArtemisBankLogic.Services.Cashier
+namespace ArtemisBankLogic.Services
 {
     public class CashierThirdPartyTransferService : ICashierThirdPartyTransferService
     {
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
+        private readonly ITransactionProcessingService _transactionProcessor;
 
         public CashierThirdPartyTransferService(
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IUserQueriesService userQueriesService,
-            IEmailService emailService)
+            IEmailService emailService,
+            ITransactionProcessingService transactionProcessor)
         {
             _savingsReadRepo = savingsReadRepo;
-            _savingsWriteRepo = savingsWriteRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _userQueriesService = userQueriesService;
             _emailService = emailService;
+            _transactionProcessor = transactionProcessor;
         }
 
         public async Task<(bool HasError, string ErrorMessage, CashierThirdPartyTransferConfirmViewModel? Data)> ValidateThirdPartyTransferAsync(CashierThirdPartyTransferViewModel vm)
@@ -84,8 +81,9 @@ namespace ArtemisBankLogic.Services.Cashier
 
             if (sourceAccount != null && destAccount != null)
             {
-                await _savingsWriteRepo.UpdateAsync(sourceAccount.Id, a => { a.Balance -= vm.Amount; });
-                await _savingsWriteRepo.UpdateAsync(destAccount.Id, a => { a.Balance += vm.Amount; });
+                // Uso del Transaction Processor
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(sourceAccount.Id, vm.Amount, isCredit: false);
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(destAccount.Id, vm.Amount, isCredit: true);
 
                 Guid.TryParse(cashierId, out Guid cashierGuid);
 
@@ -103,7 +101,7 @@ namespace ArtemisBankLogic.Services.Cashier
                     CreatedAt = DateTime.UtcNow,
                     IsActive = true
                 };
-                await _transactionWriteRepo.CreateAsync(debitTransaction);
+                await _transactionProcessor.CreateTransactionAsync(debitTransaction);
 
                 var creditTransaction = new Transaction
                 {
@@ -119,7 +117,7 @@ namespace ArtemisBankLogic.Services.Cashier
                     CreatedAt = DateTime.UtcNow,
                     IsActive = true
                 };
-                await _transactionWriteRepo.CreateAsync(creditTransaction);
+                await _transactionProcessor.CreateTransactionAsync(creditTransaction);
             }
 
             try

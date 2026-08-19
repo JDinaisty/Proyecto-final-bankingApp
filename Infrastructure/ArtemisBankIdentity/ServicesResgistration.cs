@@ -1,4 +1,5 @@
-﻿using Core.Application.Interfaces.Identiti;
+﻿using ArtemisBankLogic.Interfaces.Identiti;
+using Core.Application.Interfaces.Identiti;
 using Core.Application.Interfaces.Identity;
 using Identity.Contexts;
 using Identity.Entities;
@@ -77,7 +78,7 @@ namespace Infrastructure.Identity
             services.AddScoped<IUserManagementService, UserManagementService>();
             services.AddScoped<IUserQueriesService, UserQueriesService>();
             services.AddScoped<IUserStatusService, UserStatusService>();
-
+            services.AddTransient<IApiAuthenticationService, ApiAuthenticationService>();
             #endregion
             #endregion
         }

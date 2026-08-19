@@ -6,35 +6,32 @@ using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.ViewModels.CashierTransactionVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services
 {
     public class CashierCreditCardPaymentService : ICashierCreditCardPaymentService
     {
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
-        private readonly IGenericWriteRepository<CreditCard> _creditCardWriteRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
+        private readonly ITransactionProcessingService _transactionProcessor;
 
         public CashierCreditCardPaymentService(
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IGenericWriteRepository<CreditCard> creditCardWriteRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IUserQueriesService userQueriesService,
-            IEmailService emailService)
+            IEmailService emailService,
+            ITransactionProcessingService transactionProcessor)
         {
             _savingsReadRepo = savingsReadRepo;
-            _savingsWriteRepo = savingsWriteRepo;
             _creditCardReadRepo = creditCardReadRepo;
-            _creditCardWriteRepo = creditCardWriteRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _userQueriesService = userQueriesService;
             _emailService = emailService;
+            _transactionProcessor = transactionProcessor;
         }
 
         public async Task<(bool HasError, string ErrorMessage, CashierCreditCardPaymentConfirmViewModel? Data)> ValidateCreditCardPaymentAsync(CashierCreditCardPaymentViewModel vm)
@@ -97,8 +94,9 @@ namespace ArtemisBankLogic.Services
 
             if (account != null && card != null)
             {
-                await _savingsWriteRepo.UpdateAsync(account.Id, a => { a.Balance -= vm.EffectiveAmount; });
-                await _creditCardWriteRepo.UpdateAsync(card.Id, c => { c.CurrentDebt -= vm.EffectiveAmount; });
+                // Uso del Transaction Processor
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(account.Id, vm.EffectiveAmount, isCredit: false);
+                await _transactionProcessor.UpdateCreditCardDebtAsync(card.Id, vm.EffectiveAmount, isPayment: true);
 
                 Guid.TryParse(cashierId, out Guid cashierGuid);
                 var transaction = new Transaction
@@ -115,7 +113,8 @@ namespace ArtemisBankLogic.Services
                     CreatedAt = DateTime.UtcNow,
                     IsActive = true
                 };
-                await _transactionWriteRepo.CreateAsync(transaction);
+
+                await _transactionProcessor.CreateTransactionAsync(transaction);
             }
 
             try

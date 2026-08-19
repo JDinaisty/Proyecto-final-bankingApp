@@ -12,23 +12,20 @@ namespace ArtemisBankLogic.Services
     public class CashierWithdrawalService : ICashierWithdrawalService
     {
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
+        private readonly ITransactionProcessingService _transactionProcessor;
 
         public CashierWithdrawalService(
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IUserQueriesService userQueriesService,
-            IEmailService emailService)
+            IEmailService emailService,
+            ITransactionProcessingService transactionProcessor)
         {
             _savingsReadRepo = savingsReadRepo;
-            _savingsWriteRepo = savingsWriteRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _userQueriesService = userQueriesService;
             _emailService = emailService;
+            _transactionProcessor = transactionProcessor;
         }
 
         public async Task<(bool HasError, string ErrorMessage, WithdrawalConfirmViewModel? Data)> ValidateWithdrawalAsync(WithdrawalViewModel vm)
@@ -78,10 +75,8 @@ namespace ArtemisBankLogic.Services
                     return new ResponseDto { HasError = true, Error = "Fondos insuficientes para procesar la transacción." };
                 }
 
-                await _savingsWriteRepo.UpdateAsync(account.Id, a =>
-                {
-                    a.Balance -= vm.Amount;
-                });
+                // Uso del Transaction Processor
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(account.Id, vm.Amount, isCredit: false);
 
                 Guid.TryParse(cashierId, out Guid cashierGuid);
                 var transaction = new Transaction
@@ -99,7 +94,7 @@ namespace ArtemisBankLogic.Services
                     IsActive = true
                 };
 
-                await _transactionWriteRepo.CreateAsync(transaction);
+                await _transactionProcessor.CreateTransactionAsync(transaction);
             }
 
             try

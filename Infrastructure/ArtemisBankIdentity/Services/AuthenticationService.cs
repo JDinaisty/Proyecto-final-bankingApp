@@ -3,7 +3,6 @@ using ArtemisBankLogic.DTOs.General;
 using Core.Application.Interfaces.Identiti;
 using Identity.Entities;
 using Microsoft.AspNetCore.Identity;
-using System.Threading.Tasks;
 
 namespace Identity.Services
 {

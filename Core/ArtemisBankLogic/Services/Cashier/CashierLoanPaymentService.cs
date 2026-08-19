@@ -3,42 +3,32 @@ using Application.Interfaces.Generics;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
 using ArtemisBankLogic.Interfaces.Services;
-using ArtemisBankLogic.ViewModels.CashierTransactionVM;
 using ArtemisBankLogic.ViewModels.LoanVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services
 {
     public class CashierLoanPaymentService : ICashierLoanPaymentService
     {
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
-        private readonly IGenericWriteRepository<Loan> _loanWriteRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
+        private readonly ITransactionProcessingService _transactionProcessor;
 
         public CashierLoanPaymentService(
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
             IGenericReadRepository<Loan> loanReadRepo,
-            IGenericWriteRepository<Loan> loanWriteRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IUserQueriesService userQueriesService,
-            IEmailService emailService)
+            IEmailService emailService,
+            ITransactionProcessingService transactionProcessor)
         {
             _savingsReadRepo = savingsReadRepo;
-            _savingsWriteRepo = savingsWriteRepo;
             _loanReadRepo = loanReadRepo;
-            _loanWriteRepo = loanWriteRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _userQueriesService = userQueriesService;
             _emailService = emailService;
+            _transactionProcessor = transactionProcessor;
         }
 
         public async Task<(bool HasError, string ErrorMessage, CashierLoanPaymentConfirmViewModel? Data)> ValidateLoanPaymentAsync(CashierLoanPaymentViewModel vm)
@@ -61,7 +51,6 @@ namespace ArtemisBankLogic.Services
             if (loan.PendingAmount <= 0)
                 return (true, "El préstamo seleccionado no tiene deuda pendiente.", null);
 
-            // REGLA: Calcular el monto efectivo para evitar pagar de más
             decimal effectiveAmount = Math.Min(vm.Amount, loan.PendingAmount);
 
             if (account.Balance < effectiveAmount)
@@ -102,20 +91,10 @@ namespace ArtemisBankLogic.Services
 
             if (account != null && loan != null)
             {
-                // 1. Debitar de la cuenta de ahorro
-                await _savingsWriteRepo.UpdateAsync(account.Id, a => { a.Balance -= vm.EffectiveAmount; });
+                // Uso del Transaction Processor
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(account.Id, vm.EffectiveAmount, isCredit: false);
+                await _transactionProcessor.UpdateLoanPendingAmountAsync(loan.Id, vm.EffectiveAmount, isPayment: true);
 
-                // 2. Reducir deuda del préstamo (y saldar si llega a 0)
-                await _loanWriteRepo.UpdateAsync(loan.Id, l =>
-                {
-                    l.PendingAmount -= vm.EffectiveAmount;
-                    if (l.PendingAmount <= 0)
-                    {
-                        l.Status = "Saldado";
-                    }
-                });
-
-                // 3. Registrar transacción DÉBITO
                 Guid.TryParse(cashierId, out Guid cashierGuid);
                 var transaction = new Transaction
                 {
@@ -124,17 +103,16 @@ namespace ArtemisBankLogic.Services
                     Amount = vm.EffectiveAmount,
                     TransactionType = "DÉBITO",
                     Origin = vm.SourceAccountNumber,
-                    Beneficiary = vm.LoanNumber, // El préstamo es el beneficiario de este débito
+                    Beneficiary = vm.LoanNumber,
                     Status = "APROBADA",
                     CashierId = cashierGuid,
                     SavingsAccountId = account.Id,
                     CreatedAt = DateTime.UtcNow,
                     IsActive = true
                 };
-                await _transactionWriteRepo.CreateAsync(transaction);
+                await _transactionProcessor.CreateTransactionAsync(transaction);
             }
 
-            // 4. Enviar correos
             try
             {
                 string last4Account = vm.SourceAccountNumber.Substring(Math.Max(0, vm.SourceAccountNumber.Length - 4));
@@ -150,7 +128,6 @@ namespace ArtemisBankLogic.Services
                     <p><strong>Fecha y hora:</strong> {DateTime.Now:dd/MM/yyyy hh:mm:ss tt}</p>
                     <p><i>Si usted no reconoce esta operación, comuníquese con la entidad bancaria.</i></p>";
 
-                // Correo al dueño del préstamo
                 await _emailService.SendAsync(new EmailRequestDto
                 {
                     To = vm.LoanOwnerEmail,
@@ -158,7 +135,6 @@ namespace ArtemisBankLogic.Services
                     HtmlBody = string.Format(bodyTemplate, vm.LoanOwnerName)
                 });
 
-                // Si el dueño de la cuenta es diferente, también se le envía un correo
                 if (vm.LoanOwnerEmail != vm.SourceOwnerEmail)
                 {
                     await _emailService.SendAsync(new EmailRequestDto

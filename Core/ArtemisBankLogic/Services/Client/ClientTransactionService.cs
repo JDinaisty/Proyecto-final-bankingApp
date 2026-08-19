@@ -2,6 +2,7 @@
 using Application.Interfaces.Generics;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.Interfaces.Services.Client;
 using ArtemisBankLogic.ViewModels.ClientTransactionVM;
 using Core.Application.Interfaces.Identity;
@@ -15,47 +16,32 @@ namespace ArtemisBankLogic.Services.Client
     public class ClientTransactionService : IClientTransactionService
     {
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
-        private readonly IGenericReadRepository<Transaction> _transactionReadRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IGenericReadRepository<CreditCard> _cardReadRepo;
-        private readonly IGenericWriteRepository<CreditCard> _cardWriteRepo;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
-        private readonly IGenericWriteRepository<Loan> _loanWriteRepo;
         private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;
-        private readonly IGenericWriteRepository<AmortizationQuota> _quotaWriteRepo;
         private readonly IGenericReadRepository<Beneficiary> _beneficiaryReadRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
+        private readonly ITransactionProcessingService _transactionProcessor;
 
         public ClientTransactionService(
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
-            IGenericReadRepository<Transaction> transactionReadRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IGenericReadRepository<CreditCard> cardReadRepo,
-            IGenericWriteRepository<CreditCard> cardWriteRepo,
             IGenericReadRepository<Loan> loanReadRepo,
-            IGenericWriteRepository<Loan> loanWriteRepo,
             IGenericReadRepository<AmortizationQuota> quotaReadRepo,
-            IGenericWriteRepository<AmortizationQuota> quotaWriteRepo,
             IGenericReadRepository<Beneficiary> beneficiaryReadRepo,
             IUserQueriesService userQueriesService,
-            IEmailService emailService)
+            IEmailService emailService,
+            ITransactionProcessingService transactionProcessor)
         {
             _savingsReadRepo = savingsReadRepo;
-            _savingsWriteRepo = savingsWriteRepo;
-            _transactionReadRepo = transactionReadRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _cardReadRepo = cardReadRepo;
-            _cardWriteRepo = cardWriteRepo;
             _loanReadRepo = loanReadRepo;
-            _loanWriteRepo = loanWriteRepo;
             _quotaReadRepo = quotaReadRepo;
-            _quotaWriteRepo = quotaWriteRepo;
             _beneficiaryReadRepo = beneficiaryReadRepo;
             _userQueriesService = userQueriesService;
             _emailService = emailService;
+            _transactionProcessor = transactionProcessor;
         }
 
         // --- TRANSACCIÓN EXPRESS ---
@@ -74,7 +60,7 @@ namespace ArtemisBankLogic.Services.Client
 
             var destUserResponse = await _userQueriesService.GetByIdAsync(destAccount.ClientId);
             var destUser = destUserResponse.Data;
-            response.Error = $"{destUser.FirstName} {destUser.LastName}"; // Pasamos el nombre para la pantalla de confirmación
+            response.Error = $"{destUser.FirstName} {destUser.LastName}";
             return response;
         }
 
@@ -87,37 +73,41 @@ namespace ArtemisBankLogic.Services.Client
             var sourceAccount = allAccounts.First(a => a.Id == vm.SourceAccountId);
             var destAccount = allAccounts.First(a => a.AccountNumber == vm.DestinationAccountNumber);
 
-            // 1. Actualizar balances
-            await _savingsWriteRepo.UpdateAsync(sourceAccount.Id, a => a.Balance -= vm.Amount);
-            await _savingsWriteRepo.UpdateAsync(destAccount.Id, a => a.Balance += vm.Amount);
+            // Uso de Transaction Processor
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(sourceAccount.Id, vm.Amount, isCredit: false);
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(destAccount.Id, vm.Amount, isCredit: true);
 
-            // 2. Registrar transacciones cruzadas
             var debitTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = vm.Amount,
                 TransactionType = "DÉBITO",
                 Origin = sourceAccount.AccountNumber,
                 Beneficiary = destAccount.AccountNumber,
                 Status = "APROBADA",
-                SavingsAccountId = sourceAccount.Id
+                SavingsAccountId = sourceAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
 
             var creditTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = vm.Amount,
                 TransactionType = "CRÉDITO",
                 Origin = sourceAccount.AccountNumber,
                 Beneficiary = destAccount.AccountNumber,
                 Status = "APROBADA",
-                SavingsAccountId = destAccount.Id
+                SavingsAccountId = destAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
 
-            await _transactionWriteRepo.CreateAsync(debitTx);
-            await _transactionWriteRepo.CreateAsync(creditTx);
+            await _transactionProcessor.CreateTransactionAsync(debitTx);
+            await _transactionProcessor.CreateTransactionAsync(creditTx);
 
-            // 3. Enviar correos (Sin revertir si fallan)
             await SendTransferEmailsAsync(sourceAccount, destAccount, vm.Amount);
 
             return new ResponseDto { HasError = false };
@@ -136,29 +126,29 @@ namespace ArtemisBankLogic.Services.Client
             if (destCard == null) return Error("La tarjeta seleccionada no es válida.");
             if (destCard.CurrentDebt <= 0) return Error("La tarjeta seleccionada no tiene deuda pendiente.");
 
-            // Regla de no sobrepago: Si el monto ingresado por el cliente es mayor que la deuda actual, tomar solo la deuda
             decimal effectiveAmount = Math.Min(vm.Amount, destCard.CurrentDebt);
 
             if (sourceAccount.Balance < effectiveAmount) return Error("No dispone de fondos suficientes.");
 
-            // Actualizar balances
-            await _savingsWriteRepo.UpdateAsync(sourceAccount.Id, a => a.Balance -= effectiveAmount);
-            await _cardWriteRepo.UpdateAsync(destCard.Id, c => c.CurrentDebt -= effectiveAmount);
+            // Uso de Transaction Processor
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(sourceAccount.Id, effectiveAmount, isCredit: false);
+            await _transactionProcessor.UpdateCreditCardDebtAsync(destCard.Id, effectiveAmount, isPayment: true);
 
-            // Registrar transacción
             var debitTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = effectiveAmount,
                 TransactionType = "DÉBITO",
                 Origin = sourceAccount.AccountNumber,
                 Beneficiary = destCard.CardNumber.Substring(destCard.CardNumber.Length - 4),
                 Status = "APROBADA",
-                SavingsAccountId = sourceAccount.Id
+                SavingsAccountId = sourceAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
-            await _transactionWriteRepo.CreateAsync(debitTx);
+            await _transactionProcessor.CreateTransactionAsync(debitTx);
 
-            // Correo
             var userResponse = await _userQueriesService.GetByIdAsync(clientId);
             var user = userResponse.Data;
             try
@@ -194,13 +184,12 @@ namespace ArtemisBankLogic.Services.Client
 
             if (!pendingQuotas.Any()) return Error("El préstamo seleccionado no tiene cuotas pendientes de pago.");
 
-            // Regla de no sobrepago
             decimal effectiveAmount = Math.Min(vm.Amount, destLoan.PendingAmount);
 
             if (sourceAccount.Balance < effectiveAmount) return Error("No dispone de fondos suficientes.");
 
             // 1. Debitar de cuenta
-            await _savingsWriteRepo.UpdateAsync(sourceAccount.Id, a => a.Balance -= effectiveAmount);
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(sourceAccount.Id, effectiveAmount, isCredit: false);
 
             // 2. Aplicar sistema de cascada a cuotas
             decimal remainingPayment = effectiveAmount;
@@ -211,9 +200,8 @@ namespace ArtemisBankLogic.Services.Client
 
                 if (remainingPayment >= quota.PendingInstallmentAmount)
                 {
-                    // Paga la cuota completa
                     remainingPayment -= quota.PendingInstallmentAmount;
-                    await _quotaWriteRepo.UpdateAsync(quota.Id, q =>
+                    await _transactionProcessor.UpdateAmortizationQuotaAsync(quota.Id, q =>
                     {
                         q.PendingInstallmentAmount = 0;
                         q.PaymentStatus = "Pagada";
@@ -222,8 +210,7 @@ namespace ArtemisBankLogic.Services.Client
                 }
                 else
                 {
-                    // Pago parcial
-                    await _quotaWriteRepo.UpdateAsync(quota.Id, q =>
+                    await _transactionProcessor.UpdateAmortizationQuotaAsync(quota.Id, q =>
                     {
                         q.PendingInstallmentAmount -= remainingPayment;
                         q.PaymentStatus = "Parcial";
@@ -233,24 +220,23 @@ namespace ArtemisBankLogic.Services.Client
             }
 
             // 3. Actualizar préstamo principal
-            await _loanWriteRepo.UpdateAsync(destLoan.Id, l =>
-            {
-                l.PendingAmount -= effectiveAmount;
-                if (l.PendingAmount <= 0) l.Status = "Completado";
-            });
+            await _transactionProcessor.UpdateLoanPendingAmountAsync(destLoan.Id, effectiveAmount, isPayment: true);
 
             // 4. Registrar Transacción
             var debitTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = effectiveAmount,
                 TransactionType = "DÉBITO",
                 Origin = sourceAccount.AccountNumber,
                 Beneficiary = destLoan.LoanNumber,
                 Status = "APROBADA",
-                SavingsAccountId = sourceAccount.Id
+                SavingsAccountId = sourceAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
-            await _transactionWriteRepo.CreateAsync(debitTx);
+            await _transactionProcessor.CreateTransactionAsync(debitTx);
 
             // 5. Correo
             var userR = await _userQueriesService.GetByIdAsync(clientId);
@@ -287,7 +273,7 @@ namespace ArtemisBankLogic.Services.Client
             var destAccount = allAccounts.FirstOrDefault(a => a.AccountNumber == beneficiary.AccountNumber && a.Status == "Activa");
             if (destAccount == null) return Error("La cuenta del beneficiario no se encuentra disponible.");
 
-            response.Error = $"{beneficiary.FirstName} {beneficiary.LastName}|{destAccount.AccountNumber}"; // Data para confirmar
+            response.Error = $"{beneficiary.FirstName} {beneficiary.LastName}|{destAccount.AccountNumber}";
             return response;
         }
 
@@ -299,7 +285,6 @@ namespace ArtemisBankLogic.Services.Client
             var allBeneficiaries = await _beneficiaryReadRepo.GetAllAsync();
             var beneficiary = allBeneficiaries.First(b => b.Id == vm.BeneficiaryId);
 
-            // Reutilizamos la lógica de ExpressTransfer
             var expressVm = new TransactionExpressViewModel
             {
                 SourceAccountId = vm.SourceAccountId,
@@ -335,7 +320,6 @@ namespace ArtemisBankLogic.Services.Client
             if (sourceAccount.Balance < vm.Amount)
                 return Error("No dispone del monto requerido en la cuenta seleccionada.");
 
-            // Retornamos los números de cuenta para usarlos en la pantalla de confirmación
             response.Error = $"{sourceAccount.AccountNumber}|{destAccount.AccountNumber}";
             return response;
         }
@@ -349,37 +333,41 @@ namespace ArtemisBankLogic.Services.Client
             var sourceAccount = allAccounts.First(a => a.Id == vm.SourceAccountId);
             var destAccount = allAccounts.First(a => a.Id == vm.DestinationAccountId);
 
-            // 1. Descontar y Acreditar de forma transaccional (EF Core lo maneja en memoria antes de guardar)
-            await _savingsWriteRepo.UpdateAsync(sourceAccount.Id, a => a.Balance -= vm.Amount);
-            await _savingsWriteRepo.UpdateAsync(destAccount.Id, a => a.Balance += vm.Amount);
+            // Uso de Transaction Processor
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(sourceAccount.Id, vm.Amount, isCredit: false);
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(destAccount.Id, vm.Amount, isCredit: true);
 
-            // 2. Registrar movimientos
             var debitTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = vm.Amount,
                 TransactionType = "DÉBITO",
                 Origin = sourceAccount.AccountNumber,
                 Beneficiary = destAccount.AccountNumber,
                 Status = "APROBADA",
-                SavingsAccountId = sourceAccount.Id
+                SavingsAccountId = sourceAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
 
             var creditTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = vm.Amount,
                 TransactionType = "CRÉDITO",
                 Origin = sourceAccount.AccountNumber,
-                Beneficiary = destAccount.AccountNumber, // En destino, el beneficiario es su propia cuenta
+                Beneficiary = destAccount.AccountNumber,
                 Status = "APROBADA",
-                SavingsAccountId = destAccount.Id
+                SavingsAccountId = destAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
 
-            await _transactionWriteRepo.CreateAsync(debitTx);
-            await _transactionWriteRepo.CreateAsync(creditTx);
+            await _transactionProcessor.CreateTransactionAsync(debitTx);
+            await _transactionProcessor.CreateTransactionAsync(creditTx);
 
-            // 3. Enviar correo de notificación
             var userR = await _userQueriesService.GetByIdAsync(clientId);
             var user = userR.Data;
             try
@@ -405,7 +393,6 @@ namespace ArtemisBankLogic.Services.Client
             return new ResponseDto { HasError = false };
         }
 
-        // --- Métodos de Ayuda Privados ---
         private ResponseDto Error(string message) => new ResponseDto { HasError = true, Error = message };
 
         private async Task SendTransferEmailsAsync(SavingsAccount sourceAccount, SavingsAccount destAccount, decimal amount)
@@ -435,10 +422,7 @@ namespace ArtemisBankLogic.Services.Client
                 await _emailService.SendAsync(emailToSender);
                 await _emailService.SendAsync(emailToReceiver);
             }
-            catch
-            {
-                // La transacción aprobada no debe revertirse por errores en correos
-            }
+            catch { }
         }
     }
 }

@@ -4,7 +4,6 @@ using ArtemisBankLogic.Interfaces.Services.Casher;
 using ArtemisBankLogic.Interfaces.Services.Client;
 using ArtemisBankLogic.Services;
 using ArtemisBankLogic.Services.Admin;
-using ArtemisBankLogic.Services.Cashier;
 using ArtemisBankLogic.Services.Client;
 using Core.Application.Interfaces.Services;
 using FluentValidation;
@@ -18,19 +17,29 @@ namespace Application
         public static IServiceCollection AddApplicationLayer(this IServiceCollection services)
         {
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-            services.AddTransient<IDashboardService, DashboardService>();
-            services.AddTransient<ILoanService, LoanService>();
-            services.AddTransient<ISavingsAccountService, SavingsAccountService>();
-            services.AddTransient<IClientTransactionService, ClientTransactionService>();
+
+            // --- SERVICIOS SCOPED (Recomendados para lógica de negocio y base de datos) ---
+            // Todos los servicios que modifican datos o procesan dinero deben compartir el mismo ciclo del DbContext.
+            services.AddScoped<ILoanService, LoanService>();
+            services.AddScoped<ISavingsAccountService, SavingsAccountService>();
+            services.AddScoped<IClientTransactionService, ClientTransactionService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<ICreditCardService, CreditCardService>();
-            services.AddTransient<ICashAdvanceService, CashAdvanceService>();
-            services.AddTransient<IBeneficiaryService, BeneficiaryService>();
+            services.AddScoped<ICashAdvanceService, CashAdvanceService>();
+            services.AddScoped<IBeneficiaryService, BeneficiaryService>();
+            services.AddScoped<ITransactionProcessingService, TransactionProcessingService>();
+
+            // Servicios específicos de Caja (Mantener consistencia en la ventanilla)
             services.AddScoped<ICashierDepositService, CashierDepositService>();
             services.AddScoped<ICashierCreditCardPaymentService, CashierCreditCardPaymentService>();
             services.AddScoped<ICashierThirdPartyTransferService, CashierThirdPartyTransferService>();
             services.AddScoped<ICashierWithdrawalService, CashierWithdrawalService>();
-            services.AddTransient<ICashierLoanPaymentService, CashierLoanPaymentService>();
+            services.AddScoped<ICashierLoanPaymentService, CashierLoanPaymentService>(); // <- Cambiado a Scoped
+
+            // --- SERVICIOS TRANSIENT (Solo lectura o utilitarios sin estado) ---
+            // Ideal para tableros que solo consultan datos agregados y no guardan cambios.
+            services.AddTransient<IDashboardService, DashboardService>();
+            services.AddTransient<ICommerceService, CommerceService>();
 
             return services;
         }

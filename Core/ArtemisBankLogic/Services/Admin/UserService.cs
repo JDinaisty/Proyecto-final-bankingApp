@@ -1,6 +1,7 @@
 ﻿using Application.DTOs.User;
 using Application.Interfaces.Generics;
 using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.Interfaces.Services.Admin;
 using ArtemisBankLogic.ViewModels.UserVM;
 using AutoMapper;
@@ -21,10 +22,9 @@ namespace ArtemisBankLogic.Services.Admin
         private readonly IUserQueriesService _userQueriesService;
         private readonly IUserManagementService _userManagementService;
         private readonly IUserStatusService _userStatusService;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
+        private readonly ITransactionProcessingService _transactionProcessor;
         private readonly IMapper _mapper;
         private readonly ILogger<UserService> _logger;
 
@@ -32,20 +32,18 @@ namespace ArtemisBankLogic.Services.Admin
             IUserQueriesService userQueriesService,
             IUserManagementService userManagementService,
             IUserStatusService userStatusService,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
             IGenericReadRepository<Loan> loanReadRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
+            ITransactionProcessingService transactionProcessor,
             IMapper mapper,
             ILogger<UserService> logger)
         {
             _userQueriesService = userQueriesService;
             _userManagementService = userManagementService;
             _userStatusService = userStatusService;
-            _savingsWriteRepo = savingsWriteRepo;
             _savingsReadRepo = savingsReadRepo;
             _loanReadRepo = loanReadRepo;
-            _transactionWriteRepo = transactionWriteRepo;
+            _transactionProcessor = transactionProcessor;
             _mapper = mapper;
             _logger = logger;
         }
@@ -54,14 +52,13 @@ namespace ArtemisBankLogic.Services.Admin
         {
             try
             {
-                var response = await _userQueriesService.GetAllAsync(null); // null = trae todos (activos e inactivos)
+                var response = await _userQueriesService.GetAllAsync(null);
 
                 if (response.HasError)
                 {
                     return new ResponseDto<IReadOnlyList<UserViewModel>> { HasError = true, Error = response.Error };
                 }
 
-                // Filtrar comercios según el requerimiento
                 var users = response.Data?.Where(u => u.Role != "Comercio").ToList() ?? new List<UserReadDto>();
 
                 if (!string.IsNullOrEmpty(roleFilter) && roleFilter != "Todos")
@@ -111,8 +108,6 @@ namespace ArtemisBankLogic.Services.Admin
             {
                 var writeDto = _mapper.Map<UserWriteDto>(vm);
 
-                // Usamos un origin por defecto ya que la firma original no lo incluye. 
-                // En un caso real se pasaría desde el Request en el controlador.
                 var response = await _userManagementService.RegisterUserAsync(writeDto, "https://localhost");
 
                 if (response.HasError)
@@ -120,12 +115,8 @@ namespace ArtemisBankLogic.Services.Admin
                     return new ResponseDto<UserViewModel> { HasError = true, Error = response.Error };
                 }
 
-                // Lógica de Dominio: crear la Cuenta de Ahorro principal (para clientes).
                 if (vm.Role == "Cliente")
                 {
-                    // Asumimos que RegisterUserAsync devuelve el ID del nuevo usuario en el Error
-                    // o lo obtienes consultando el UserName justo después.
-                    // Ajusta esta consulta de cliente según tu IUserQueriesService (buscando por UserName es lo más seguro aquí)
                     var createdUsersResponse = await _userQueriesService.GetAllAsync(null);
                     var newClient = createdUsersResponse.Data?.FirstOrDefault(u => u.UserName == vm.UserName);
 
@@ -145,9 +136,9 @@ namespace ArtemisBankLogic.Services.Admin
                             IsActive = true
                         };
 
-                        await _savingsWriteRepo.CreateAsync(newAccount);
+                        await _transactionProcessor.CreateSavingsAccountAsync(newAccount);
 
-                        if (vm.InitialAmount > 0)
+                        if (initialAmount > 0)
                         {
                             var initialTx = new Transaction
                             {
@@ -162,7 +153,7 @@ namespace ArtemisBankLogic.Services.Admin
                                 CreatedAt = DateTime.UtcNow,
                                 IsActive = true
                             };
-                            await _transactionWriteRepo.CreateAsync(initialTx);
+                            await _transactionProcessor.CreateTransactionAsync(initialTx);
                         }
                     }
                 }
@@ -190,15 +181,15 @@ namespace ArtemisBankLogic.Services.Admin
                 }
 
                 decimal additionalAmount = vm.AdditionalAmount ?? 0m;
-                // Lógica para añadir monto adicional si el usuario es cliente
-                if (vm.Role == "Cliente" && vm.AdditionalAmount > 0 && Guid.TryParse(id, out Guid clientGuidId))
+
+                if (vm.Role == "Cliente" && additionalAmount > 0 && Guid.TryParse(id, out Guid clientGuidId))
                 {
                     var allSavings = await _savingsReadRepo.GetAllAsync();
                     var principalAccount = allSavings.FirstOrDefault(a => a.ClientId == clientGuidId && a.Type == "Principal" && a.Status == "Activa");
 
                     if (principalAccount != null)
                     {
-                        await _savingsWriteRepo.UpdateAsync(principalAccount.Id, a => a.Balance += additionalAmount);
+                        await _transactionProcessor.UpdateSavingsAccountBalanceAsync(principalAccount.Id, additionalAmount, isCredit: true);
 
                         var creditTx = new Transaction
                         {
@@ -213,7 +204,7 @@ namespace ArtemisBankLogic.Services.Admin
                             CreatedAt = DateTime.UtcNow,
                             IsActive = true
                         };
-                        await _transactionWriteRepo.CreateAsync(creditTx);
+                        await _transactionProcessor.CreateTransactionAsync(creditTx);
                     }
                 }
 

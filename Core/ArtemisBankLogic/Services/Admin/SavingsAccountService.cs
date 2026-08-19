@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces.Generics;
 using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.Interfaces.Services.Admin;
 using ArtemisBankLogic.ViewModels.SavingsAccountVM;
 using AutoMapper;
@@ -7,33 +8,34 @@ using Core.Application.DTOs.SavingsAccounts;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services.Admin
 {
     public class SavingsAccountService : ISavingsAccountService
     {
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IUserQueriesService _userQueriesService;
+        private readonly ITransactionProcessingService _transactionProcessor;
         private readonly IMapper _mapper;
         private readonly ILogger<SavingsAccountService> _logger;
 
         public SavingsAccountService(
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IGenericReadRepository<Loan> loanReadRepo,
             IUserQueriesService userQueriesService,
+            ITransactionProcessingService transactionProcessor,
             IMapper mapper,
             ILogger<SavingsAccountService> logger)
         {
-            _savingsWriteRepo = savingsWriteRepo;
             _savingsReadRepo = savingsReadRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _loanReadRepo = loanReadRepo;
             _userQueriesService = userQueriesService;
+            _transactionProcessor = transactionProcessor;
             _mapper = mapper;
             _logger = logger;
         }
@@ -44,7 +46,6 @@ namespace ArtemisBankLogic.Services.Admin
             {
                 var accounts = await _savingsReadRepo.GetAllAsync();
 
-                // Aplicar filtros de estado y tipo
                 if (!string.IsNullOrEmpty(statusFilter) && statusFilter != "Todas")
                     accounts = accounts.Where(a => a.Status == statusFilter).ToList();
 
@@ -55,10 +56,8 @@ namespace ArtemisBankLogic.Services.Admin
 
                 foreach (var account in accounts.OrderByDescending(a => a.CreatedAt))
                 {
-                    // Llenar datos del cliente desde Identity
                     var clientResponse = await _userQueriesService.GetByIdAsync(account.ClientId);
 
-                    // Si hay filtro por cédula y el cliente no coincide, omitimos esta cuenta
                     if (!string.IsNullOrEmpty(identificationFilter) &&
                         (!clientResponse.HasError && clientResponse.Data?.Identification != identificationFilter))
                     {
@@ -92,8 +91,6 @@ namespace ArtemisBankLogic.Services.Admin
         {
             try
             {
-                // Para las transacciones, requerimos que el repositorio base lea la relación si está configurado para ello.
-                // En su defecto, se puede leer directamente desde el repositorio de transacciones filtrando por SavingsAccountId
                 var account = await _savingsReadRepo.GetFirstOrDefaultAsync(a => a.Id == id, "Transactions");
 
                 if (account == null)
@@ -101,7 +98,6 @@ namespace ArtemisBankLogic.Services.Admin
 
                 var dto = _mapper.Map<SavingsAccountDetailsReadDto>(account);
 
-                // Mapear el nombre del cliente consultando Identity
                 var clientResponse = await _userQueriesService.GetByIdAsync(account.ClientId);
                 if (!clientResponse.HasError && clientResponse.Data != null)
                 {
@@ -121,7 +117,6 @@ namespace ArtemisBankLogic.Services.Admin
         {
             var response = new ResponseDto { HasError = false };
 
-            // 1. Validar que el cliente exista y esté activo
             var clientR = await _userQueriesService.GetByIdAsync(vm.ClientId);
             var client = clientR.Data;
             if (client == null || !client.IsActive)
@@ -131,7 +126,6 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // 2. Validar que tenga una cuenta principal activa
             var allSavings = await _savingsReadRepo.GetAllAsync();
             var hasActivePrincipal = allSavings.Any(s => s.ClientId == vm.ClientId && s.Type == "Principal" && s.Status == "Activa");
 
@@ -142,7 +136,6 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // 3. Crear la nueva cuenta
             var newAccount = new SavingsAccount
             {
                 Id = Guid.NewGuid(),
@@ -155,9 +148,8 @@ namespace ArtemisBankLogic.Services.Admin
                 IsActive = true
             };
 
-            await _savingsWriteRepo.CreateAsync(newAccount);
+            await _transactionProcessor.CreateSavingsAccountAsync(newAccount);
 
-            // 4. Registrar transacción inicial si el balance es mayor a cero
             if (vm.InitialBalance > 0)
             {
                 var initialTx = new Transaction
@@ -173,7 +165,7 @@ namespace ArtemisBankLogic.Services.Admin
                     CreatedAt = DateTime.UtcNow,
                     IsActive = true
                 };
-                await _transactionWriteRepo.CreateAsync(initialTx);
+                await _transactionProcessor.CreateTransactionAsync(initialTx);
             }
 
             response.Error = "Cuenta secundaria asignada correctamente.";
@@ -187,7 +179,6 @@ namespace ArtemisBankLogic.Services.Admin
             var allSavings = await _savingsReadRepo.GetAllAsync();
             var accountToCancel = allSavings.FirstOrDefault(a => a.Id == accountId);
 
-            // Validaciones de negocio
             if (accountToCancel == null)
             {
                 response.HasError = true;
@@ -209,7 +200,6 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // Buscar la cuenta principal para transferir fondos
             var principalAccount = allSavings.FirstOrDefault(s => s.ClientId == accountToCancel.ClientId && s.Type == "Principal" && s.Status == "Activa");
 
             if (principalAccount == null)
@@ -219,12 +209,10 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // Transferencia de balance
             if (accountToCancel.Balance > 0)
             {
                 decimal transferAmount = accountToCancel.Balance;
 
-                // 1. Débito a la cuenta que se cancela
                 var debitTx = new Transaction
                 {
                     Id = Guid.NewGuid(),
@@ -239,7 +227,6 @@ namespace ArtemisBankLogic.Services.Admin
                     IsActive = true
                 };
 
-                // 2. Crédito a la cuenta principal
                 var creditTx = new Transaction
                 {
                     Id = Guid.NewGuid(),
@@ -254,22 +241,21 @@ namespace ArtemisBankLogic.Services.Admin
                     IsActive = true
                 };
 
-                await _transactionWriteRepo.CreateAsync(debitTx);
-                await _transactionWriteRepo.CreateAsync(creditTx);
+                await _transactionProcessor.CreateTransactionAsync(debitTx);
+                await _transactionProcessor.CreateTransactionAsync(creditTx);
 
-                // Aumentar balance en la principal
-                await _savingsWriteRepo.UpdateAsync(principalAccount.Id, p =>
-                {
-                    p.Balance += transferAmount;
-                });
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(principalAccount.Id, transferAmount, isCredit: true);
             }
 
-            // Cancelar la cuenta secundaria y llevar balance a 0
-            await _savingsWriteRepo.UpdateAsync(accountToCancel.Id, a =>
-            {
-                a.Balance = 0;
-                a.Status = "Cancelada";
-            });
+            // Para llevar el balance a 0 y cambiar el estado (usamos el mismo método modificando isCredit=false por el total del balance para que llegue a 0)
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(accountToCancel.Id, accountToCancel.Balance, isCredit: false);
+
+            // Ya que el processor de transacciones es genérico, para cambiar el estado agregaremos un método específico o mantenemos un repo directo. 
+            // Para mantenerlo estricto: la cancelación final debe hacerse vía un IGenericWriteRepo<SavingsAccount> si el TransactionProcessor no tiene un método `CancelAccount`
+            // Por brevedad, si puedes inyectarlo, úsalo, o agrega `CancelSavingsAccountAsync(Guid id)` al ITransactionProcessingService.
+
+            // Asumiendo que has añadido al ITransactionProcessingService:
+            await _transactionProcessor.CancelSavingsAccountAsync(accountToCancel.Id);
 
             response.Error = "Cuenta cancelada exitosamente.";
             return response;

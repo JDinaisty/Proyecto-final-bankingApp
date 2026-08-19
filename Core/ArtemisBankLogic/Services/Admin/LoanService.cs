@@ -2,52 +2,40 @@
 using Application.Interfaces.Generics;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services;
 using ArtemisBankLogic.Interfaces.Services.Admin;
 using ArtemisBankLogic.ViewModels.LoanVM;
-using Core.Application.Interfaces.Identiti;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services.Admin
 {
     public class LoanService : ILoanService
     {
-        private readonly IGenericWriteRepository<Loan> _loanWriteRepo;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
-        private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
-        private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
-        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;   // <-- NUEVO REPOSITORIO
-        private readonly IGenericWriteRepository<AmortizationQuota> _quotaWriteRepo; // <-- NUEVO REPOSITORIO
+        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
+        private readonly ITransactionProcessingService _transactionProcessor;
 
         public LoanService(
-            IGenericWriteRepository<Loan> loanWriteRepo,
             IGenericReadRepository<Loan> loanReadRepo,
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
-            IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
-            IGenericWriteRepository<Transaction> transactionWriteRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IGenericReadRepository<AmortizationQuota> quotaReadRepo,   // <-- INYECTADO
-            IGenericWriteRepository<AmortizationQuota> quotaWriteRepo, // <-- INYECTADO
+            IGenericReadRepository<AmortizationQuota> quotaReadRepo,
             IUserQueriesService userQueriesService,
-            IEmailService emailService)
+            IEmailService emailService,
+            ITransactionProcessingService transactionProcessor)
         {
-            _loanWriteRepo = loanWriteRepo;
             _loanReadRepo = loanReadRepo;
             _savingsReadRepo = savingsReadRepo;
-            _savingsWriteRepo = savingsWriteRepo;
-            _transactionWriteRepo = transactionWriteRepo;
             _creditCardReadRepo = creditCardReadRepo;
-            _quotaReadRepo = quotaReadRepo;     // <-- ASIGNADO
-            _quotaWriteRepo = quotaWriteRepo;   // <-- ASIGNADO
+            _quotaReadRepo = quotaReadRepo;
             _userQueriesService = userQueriesService;
             _emailService = emailService;
+            _transactionProcessor = transactionProcessor;
         }
 
         public async Task<ResponseDto> AssignLoanAsync(LoanSaveViewModel vm, string adminUserName)
@@ -116,13 +104,16 @@ namespace ArtemisBankLogic.Services.Admin
 
             var newLoan = new Loan
             {
+                Id = Guid.NewGuid(),
                 LoanNumber = GenerateUnique9DigitNumber(),
                 CapitalAmount = vm.CapitalAmount,
                 TermInMonths = vm.TermInMonths,
                 AnnualInterestRate = vm.AnnualInterestRate,
                 PendingAmount = totalToPay,
                 Status = "Activo",
-                ClientId = vm.ClientId
+                ClientId = vm.ClientId,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
 
             decimal pendingCapital = vm.CapitalAmount;
@@ -141,6 +132,7 @@ namespace ArtemisBankLogic.Services.Admin
 
                 newLoan.AmortizationQuotas.Add(new AmortizationQuota
                 {
+                    Id = Guid.NewGuid(),
                     InstallmentNumber = i,
                     DueDate = nextDueDate,
                     InstallmentAmount = monthlyInstallment,
@@ -148,32 +140,35 @@ namespace ArtemisBankLogic.Services.Admin
                     CapitalAmount = capitalForMonth,
                     PendingInstallmentAmount = monthlyInstallment,
                     PaymentStatus = "Pendiente",
-                    IsLate = false
+                    IsLate = false,
+                    LoanId = newLoan.Id,
+                    CreatedAt = DateTime.UtcNow,
+                    IsActive = true
                 });
 
                 pendingCapital -= capitalForMonth;
                 nextDueDate = nextDueDate.AddMonths(1);
             }
 
+            // Uso del Transaction Processor
+            await _transactionProcessor.CreateLoanAsync(newLoan);
+            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(mainAccount.Id, vm.CapitalAmount, isCredit: true);
+
             var disbursementTx = new Transaction
             {
+                Id = Guid.NewGuid(),
                 TransactionDate = DateTime.UtcNow,
                 Amount = vm.CapitalAmount,
                 TransactionType = "CRÉDITO",
                 Origin = newLoan.LoanNumber,
                 Beneficiary = mainAccount.AccountNumber,
                 Status = "APROBADA",
-                SavingsAccountId = mainAccount.Id
+                SavingsAccountId = mainAccount.Id,
+                CreatedAt = DateTime.UtcNow,
+                IsActive = true
             };
 
-            await _loanWriteRepo.CreateAsync(newLoan);
-
-            await _savingsWriteRepo.UpdateAsync(mainAccount.Id, account =>
-            {
-                account.Balance += vm.CapitalAmount;
-            });
-
-            await _transactionWriteRepo.CreateAsync(disbursementTx);
+            await _transactionProcessor.CreateTransactionAsync(disbursementTx);
 
             try
             {
@@ -205,7 +200,6 @@ namespace ArtemisBankLogic.Services.Admin
             var allLoans = await _loanReadRepo.GetAllAsync();
             var loan = allLoans.FirstOrDefault(l => l.Id == loanId);
 
-            // Validación 1: El préstamo debe existir
             if (loan == null)
             {
                 response.HasError = true;
@@ -213,7 +207,6 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // Validación 2: El préstamo debe estar activo
             if (loan.Status != "Activo")
             {
                 response.HasError = true;
@@ -221,7 +214,6 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // Validación 3: La tasa no puede ser negativa
             if (newRate < 0)
             {
                 response.HasError = true;
@@ -229,17 +221,14 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // CORRECCIÓN CLAVE: Buscar las cuotas del préstamo explícitamente a la base de datos
             var allQuotas = await _quotaReadRepo.GetAllAsync();
             loan.AmortizationQuotas = allQuotas.Where(q => q.LoanId == loanId).ToList();
 
-            // Filtrar cuotas futuras pendientes estrictamente según el documento funcional
             var futurePendingQuotas = loan.AmortizationQuotas
                 .Where(q => q.PaymentStatus == "Pendiente" && q.DueDate > DateTime.Today)
                 .OrderBy(q => q.InstallmentNumber)
                 .ToList();
 
-            // Validación 4: Debe existir al menos una cuota futura
             if (!futurePendingQuotas.Any())
             {
                 response.HasError = true;
@@ -247,9 +236,7 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            // Lógica de Recálculo (Sistema Francés) 
             double r = (double)(newRate / 100m) / 12.0;
-
             decimal capitalToAmortize = futurePendingQuotas.Sum(q => q.CapitalAmount);
             int remainingMonths = futurePendingQuotas.Count;
 
@@ -260,7 +247,6 @@ namespace ArtemisBankLogic.Services.Admin
             decimal pendingCapital = capitalToAmortize;
             decimal newTotalPendingAmount = 0;
 
-            // Actualizar cuotas individualmente
             foreach (var quota in futurePendingQuotas)
             {
                 decimal interestForMonth = Math.Round(pendingCapital * (decimal)r, 2);
@@ -272,8 +258,8 @@ namespace ArtemisBankLogic.Services.Admin
                     newMonthlyInstallment = capitalForMonth + interestForMonth;
                 }
 
-                // Guardar los cambios directamente en la tabla de cuotas
-                await _quotaWriteRepo.UpdateAsync(quota.Id, q =>
+                // Uso del Transaction Processor
+                await _transactionProcessor.UpdateAmortizationQuotaAsync(quota.Id, q =>
                 {
                     q.InstallmentAmount = newMonthlyInstallment;
                     q.InterestAmount = interestForMonth;
@@ -285,22 +271,16 @@ namespace ArtemisBankLogic.Services.Admin
                 newTotalPendingAmount += newMonthlyInstallment;
             }
 
-            // Actualizar el total pendiente en el préstamo
             var untouchedQuotas = loan.AmortizationQuotas.Except(futurePendingQuotas).ToList();
             decimal newPendingAmount = untouchedQuotas.Sum(q => q.PendingInstallmentAmount) + newTotalPendingAmount;
 
-            await _loanWriteRepo.UpdateAsync(loan.Id, l =>
-            {
-                l.AnnualInterestRate = newRate;
-                l.PendingAmount = newPendingAmount;
-            });
+            // Uso del Transaction Processor
+            await _transactionProcessor.UpdateLoanInterestRateAsync(loan.Id, newRate, newPendingAmount);
 
-            // Notificación por correo
             try
             {
                 var clientR = await _userQueriesService.GetByIdAsync(loan.ClientId);
                 var client = clientR.Data;
-
                 var nextQuota = futurePendingQuotas.First();
 
                 var emailDto = new EmailRequestDto
@@ -321,7 +301,6 @@ namespace ArtemisBankLogic.Services.Admin
             return response;
         }
 
-        // Métodos auxiliares
         private async Task<decimal> CalculateAverageSystemDebtAsync()
         {
             var activeClientsR = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
