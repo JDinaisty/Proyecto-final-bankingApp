@@ -8,7 +8,7 @@
         <div class="card shadow-sm border-0 p-4 rounded-4">
             <div class="text-center mb-4">
                 <i class="bi bi-bank2 text-primary" style="font-size: 3.5rem;"></i>
-                <h3 class="fw-bold mt-2">ArtemisBank</h3>
+                <h3 class="fw-bold mt-2">Artemis Bank Pro</h3>
                 <p class="text-muted">Acceso seguro a tu portal financiero</p>
             </div>
 
@@ -25,7 +25,7 @@
                     <label asp-for="UsernameOrEmail" class="form-label fw-bold"></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
-                        <input asp-for="UsernameOrEmail" class="form-control form-control-lg border-start-0" placeholder="Ingrese su usuario" />
+                        <input asp-for="UsernameOrEmail" class="form-control form-control-lg border-start-0" placeholder="Ingrese su usuario o correo" />
                     </div>
                     <span asp-validation-for="UsernameOrEmail" class="text-danger small fw-bold"></span>
                 </div>
@@ -43,6 +43,21 @@
                     Iniciar sesión <i class="bi bi-box-arrow-in-right ms-2"></i>
                 </button>
             </form>
+
+            <!-- ENLACES DE RECUPERACIÓN Y ACTIVACIÓN AÑADIDOS AQUÍ -->
+            <div class="mt-4 text-center border-top pt-4">
+                <div class="mb-3">
+                    <p class="mb-1 text-muted small"><i class="bi bi-key me-1"></i> ¿Olvidaste tu contraseña?</p>
+                    <a asp-controller="Account" asp-action="ForgotPassword" class="text-decoration-none fw-bold text-primary">Restablecer contraseña</a>
+                </div>
+
+                <div>
+                    <p class="mb-1 text-muted small"><i class="bi bi-envelope-exclamation me-1"></i> ¿No has activado tu cuenta?</p>
+                    <a asp-controller="Account" asp-action="ResendActivation" class="text-decoration-none fw-bold text-secondary">Reenviar correo de activación</a>
+                </div>
+            </div>
+            <!-- FIN ENLACES -->
+
         </div>
     </div>
 </div>

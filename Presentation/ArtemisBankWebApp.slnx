@@ -12,4 +12,6 @@
     <Project Path="ArtemisBankWebApi/ArtemisBankWebApi.csproj" />
     <Project Path="ArtemisBankWebApp/ArtemisBankWebApp.csproj" />
   </Folder>
+  <Project Path="ArtemisBank.Functions/ArtemisBank.Functions.csproj" Id="5fb50cc5-1c79-47b7-9e9e-5c414e451ce1" />
+  <Project Path="ArtemisBank.Tests/ArtemisBank.Tests.csproj" Id="278f5c6c-4300-49ab-957a-039cb0d8c878" />
 </Solution>

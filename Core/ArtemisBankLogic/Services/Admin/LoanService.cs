@@ -7,9 +7,6 @@ using ArtemisBankLogic.Interfaces.Services.Admin;
 using ArtemisBankLogic.ViewModels.LoanVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services.Admin
 {
@@ -18,7 +15,8 @@ namespace ArtemisBankLogic.Services.Admin
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IGenericReadRepository<SavingsAccount> _savingsReadRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
-        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;
+        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;  
+        private readonly IGenericWriteRepository<AmortizationQuota> _quotaWriteRepo; 
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
         private readonly ITransactionProcessingService _transactionProcessor;
@@ -27,7 +25,8 @@ namespace ArtemisBankLogic.Services.Admin
             IGenericReadRepository<Loan> loanReadRepo,
             IGenericReadRepository<SavingsAccount> savingsReadRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IGenericReadRepository<AmortizationQuota> quotaReadRepo,
+            IGenericReadRepository<AmortizationQuota> quotaReadRepo,   
+            IGenericWriteRepository<AmortizationQuota> quotaWriteRepo,
             IUserQueriesService userQueriesService,
             IEmailService emailService,
             ITransactionProcessingService transactionProcessor)
@@ -35,7 +34,8 @@ namespace ArtemisBankLogic.Services.Admin
             _loanReadRepo = loanReadRepo;
             _savingsReadRepo = savingsReadRepo;
             _creditCardReadRepo = creditCardReadRepo;
-            _quotaReadRepo = quotaReadRepo;
+            _quotaReadRepo = quotaReadRepo;     
+            _quotaWriteRepo = quotaWriteRepo;   
             _userQueriesService = userQueriesService;
             _emailService = emailService;
             _transactionProcessor = transactionProcessor;
@@ -333,6 +333,38 @@ namespace ArtemisBankLogic.Services.Admin
         {
             var random = new Random();
             return random.Next(100000000, 999999999).ToString();
+        }
+        public async Task ProcessOverdueLoansAsync()
+        {
+            // 1. Obtener todos los préstamos activos
+            var allLoans = await _loanReadRepo.GetAllAsync();
+            var activeLoans = allLoans.Where(l => l.Status == "Activo").ToList();
+
+            // 2. Obtener todas las cuotas
+            var allQuotas = await _quotaReadRepo.GetAllAsync();
+
+            // 3. Evaluar cuotas por cada préstamo activo
+            foreach (var loan in activeLoans)
+            {
+                var loanQuotas = allQuotas.Where(q => q.LoanId == loan.Id).ToList();
+
+                foreach (var quota in loanQuotas)
+                {
+                    // Regla A: Marcar como atrasada si la fecha ya pasó y NO está pagada completamente
+                    if (quota.PaymentStatus != "Pagada" && quota.DueDate.Date < DateTime.Today)
+                    {
+                        if (!quota.IsLate) // Solo actualizar si hay un cambio en el estado
+                        {
+                            await _quotaWriteRepo.UpdateAsync(quota.Id, q => q.IsLate = true);
+                        }
+                    }
+                    // Regla B: Si una cuota atrasada es pagada posteriormente, quitar el atraso
+                    else if (quota.PaymentStatus == "Pagada" && quota.IsLate)
+                    {
+                        await _quotaWriteRepo.UpdateAsync(quota.Id, q => q.IsLate = false);
+                    }
+                }
+            }
         }
     }
 }
