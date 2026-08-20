@@ -478,3 +478,38 @@ Core.Domain.Entities.Beneficiary -> ArtemisBankLogic.ViewModels.BeneficiaryVM.Be
 2026-08-20 16:11:33 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 7f2a9630-f568-4127-a846-4a27b2921f84 validation failed: DuplicateRoleName.
 2026-08-20 16:11:33 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 57bd5f9c-129c-4f34-8b14-3f8c70768891 validation failed: DuplicateRoleName.
 2026-08-20 16:11:37 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 16:45:04 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 16:45:05 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 16:45:07 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 116e084f-153b-48b8-ab9e-a02329ac18e3 validation failed: DuplicateRoleName.
+2026-08-20 16:45:07 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 6694371f-e48c-4f3f-b406-5b12739b688b validation failed: DuplicateRoleName.
+2026-08-20 16:45:07 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 2afaa8c0-9355-485c-9091-9ec78dfeffec validation failed: DuplicateRoleName.
+2026-08-20 16:45:07 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 3a1dc547-58a2-4bb5-a351-f12a5545aafa validation failed: DuplicateRoleName.
+2026-08-20 16:45:10 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 16:56:12 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 16:56:13 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 16:56:15 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 4772a380-d1ae-48f1-b5ec-704b457d614f validation failed: DuplicateRoleName.
+2026-08-20 16:56:15 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role c57c878f-d3cb-4cac-a2c2-96fccd372bc9 validation failed: DuplicateRoleName.
+2026-08-20 16:56:15 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 5d28aff8-a2b6-46a3-a9c4-d6d67719df03 validation failed: DuplicateRoleName.
+2026-08-20 16:56:15 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 8f746ec1-5dbf-4daf-861d-170b9a2eea5f validation failed: DuplicateRoleName.
+2026-08-20 16:56:21 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 16:59:51 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 16:59:53 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 16:59:54 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role e76c7cda-8496-4dc2-b0d1-2bb92bab935c validation failed: DuplicateRoleName.
+2026-08-20 16:59:54 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role e62cab01-2a6e-4fa7-bd69-42fc9fc906c7 validation failed: DuplicateRoleName.
+2026-08-20 16:59:54 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 4a1ab0cb-196c-444c-b59d-b73937410032 validation failed: DuplicateRoleName.
+2026-08-20 16:59:54 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role fad5418b-fdba-4ab6-8bc3-f7832f9ef359 validation failed: DuplicateRoleName.
+2026-08-20 16:59:57 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 17:06:42 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 17:06:43 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 17:06:44 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 5c28853e-7885-4fd4-8ae1-cfff258bc949 validation failed: DuplicateRoleName.
+2026-08-20 17:06:44 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 0d12b0bf-0b7f-494d-9f59-8ead4ef9b3be validation failed: DuplicateRoleName.
+2026-08-20 17:06:44 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role c5f19ec0-4170-4238-8b75-ab1787e040f2 validation failed: DuplicateRoleName.
+2026-08-20 17:06:44 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 8fcf0b8e-9043-4326-9f6f-06d58e2a365d validation failed: DuplicateRoleName.
+2026-08-20 17:06:48 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 17:10:02 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 17:10:03 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 17:10:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 5f42632d-f4db-4ed3-a518-8964a0238317 validation failed: DuplicateRoleName.
+2026-08-20 17:10:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role d5c3d342-c53b-43ef-b433-0d6b0b4b2eb7 validation failed: DuplicateRoleName.
+2026-08-20 17:10:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role f85c0914-e0e8-4ac6-afb8-3269ad52b53f validation failed: DuplicateRoleName.
+2026-08-20 17:10:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role f3c13319-6a2b-4bf4-9a51-a57621114548 validation failed: DuplicateRoleName.
+2026-08-20 17:10:09 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.

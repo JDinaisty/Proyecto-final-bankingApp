@@ -76,16 +76,18 @@ namespace Shared.ExternalServices
         public string HtmlBodyResetDefault(string userName, string resetLink)
         {
             return $@"
-            <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
+           <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
                 <div style='text-align: center; margin-bottom: 20px;'><h2 style='color: #0d6efd; margin: 0;'>ArtemisBank Pro</h2></div>
-                <h3 style='color: #333333;'>¡Hola, {userName}!</h3>
-                <p style='color: #555555; font-size: 16px;'>Haz clic en el botón de abajo para restablecer tu contraseña:</p>
+                <h3 style='color: #333333;'>Hola {userName},</h3>
+                <p style='color: #555555; font-size: 16px;'>Hemos recibido una solicitud para restablecer la contraseña de su cuenta.</p>
+                <p style='color: #555555; font-size: 16px;'>Para continuar, haga clic en el siguiente enlace:</p>
                 <div style='text-align: center; margin: 35px 0;'>
                     <a href='{resetLink}' style='background-color: #0d6efd; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;'>Restablecer contraseña</a>
                 </div>
-                <p style='color: #777777; font-size: 14px;'>Si el botón no funciona, copia y pega este enlace: <a href='{resetLink}'>{resetLink}</a></p>
+                <p style='color: #777777; font-size: 14px;'>Si el botón no funciona, copia y pega este enlace:<br><a href='{resetLink}'>{resetLink}</a></p>
                 <hr style='border: none; border-top: 1px solid #eeeeee; margin: 20px 0;'>
-                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Este enlace expirará en 1 hora.</p>
+                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Este enlace tendrá una vigencia de 30 minutos.</p>
+                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Si usted no solicitó este cambio, ignore este mensaje.</p>
             </div>";
         }
 

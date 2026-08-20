@@ -291,7 +291,7 @@ namespace ArtemisBankWebApp.Controllers
             {
                 if (User.IsInRole("Administrador") || User.IsInRole(Roles.Administrador.ToString()))
                 {
-                    returnUrl = "/Admin/Dashboard";
+                    returnUrl = "/Admin/index";
                 }
                 else if (User.IsInRole("Cajero") || User.IsInRole(Roles.Cajero.ToString()))
                 {

@@ -15,7 +15,7 @@ namespace ArtemisBank.WebApi.Controllers.v1
 {
     [ApiController]
     [Route("api/v{version:apiVersion}/users")]
-    [Authorize(Roles = "Administrador")] // Seguridad requerida
+    [Authorize(AuthenticationSchemes = "Bearer", Roles = "Administrador")]
     [ApiVersion("1.0")]
     public class UsersController : ControllerBase
     {
