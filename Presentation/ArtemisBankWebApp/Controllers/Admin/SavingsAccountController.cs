@@ -64,7 +64,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
                 else
                 {
                     // Asumimos que es comparando strings o Guids según tu Entity
-                    accounts = accounts.Where(a => a.ClientId.ToString().ToLower() == searchClient.Id.ToString().ToLower()).ToList();
+                    accounts = accounts.Where(a => a.ClientId.ToString().ToLower() == searchClient.id.ToString().ToLower()).ToList();
                     if (!accounts.Any())
                         ViewBag.Error = "Este cliente no tiene cuentas de ahorro registradas.";
                 }
@@ -212,12 +212,12 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             ViewBag.EligibleClients = eligible.Select(c => new
             {
-                Id = c.Id,
+                id = c.id,
                 Identification = c.Identification ?? "N/A",
                 FullName = $"{c.FirstName} {c.LastName}",
                 Email = c.Email,
-                TotalDebt = loans.Where(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo").Sum(l => l.PendingAmount) +
-                            cards.Where(card => card.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && card.Status == "Activa").Sum(card => card.CurrentDebt)
+                TotalDebt = loans.Where(l => l.ClientId.ToString().ToLower() == c.id.ToString().ToLower() && l.Status == "Activo").Sum(l => l.PendingAmount) +
+                            cards.Where(card => card.ClientId.ToString().ToLower() == c.id.ToString().ToLower() && card.Status == "Activa").Sum(card => card.CurrentDebt)
             }).ToList();
 
             ViewBag.SearchId = identification;
@@ -225,7 +225,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
         private string GetClientFullName(IEnumerable<dynamic> clients, Guid clientId)
         {
-            var client = clients.FirstOrDefault(c => c.Id.ToString().ToLower() == clientId.ToString().ToLower());
+            var client = clients.FirstOrDefault(c => c.id.ToString().ToLower() == clientId.ToString().ToLower());
             return client != null ? $"{client.FirstName} {client.LastName}" : "Desconocido";
         }
     }

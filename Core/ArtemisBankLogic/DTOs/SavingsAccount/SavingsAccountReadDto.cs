@@ -1,10 +1,10 @@
 ﻿using ArtemisBankLogic.DTOs.General;
+using System;
 
 namespace Core.Application.DTOs.SavingsAccounts
 {
-
     public record SavingsAccountReadDto(
-        Guid Id,
+        Guid id,
         string AccountNumber,
         Guid ClientId,
         string ClientFullName,
@@ -13,5 +13,21 @@ namespace Core.Application.DTOs.SavingsAccounts
         string Type,
         string Status,
         DateTime CreatedAt
-    ) : ReadDto(Id);
+    ) : ReadDto(id)
+    {
+        // CONSTRUCTOR VACÍO ADAPTADO PARA AUTOMAPPER
+        public SavingsAccountReadDto() : this(
+            Guid.Empty,          // id
+            string.Empty,        // AccountNumber
+            Guid.Empty,          // ClientId
+            string.Empty,        // ClientFullName
+            string.Empty,        // Identification
+            0m,                  // Balance
+            string.Empty,        // Type
+            string.Empty,        // Status
+            DateTime.MinValue    // CreatedAt
+        )
+        {
+        }
+    }
 }

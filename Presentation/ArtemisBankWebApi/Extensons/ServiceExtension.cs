@@ -15,8 +15,8 @@ namespace RealEstateApi.Extensions
                 options.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Version = "v1",
-                    Title = "Real Estate API",
-                    Description = "API RESTful para la distribución de propiedades y agentes (Uso exclusivo de Desarrolladores).",
+                    Title = "ArtemisBankApi",
+                    Description = "API RESTful para la funcionalidad de comercios y Administradores (Uso exclusivo de Administradores y Comercios).",
                     Contact = new OpenApiContact
                     {
                         Name = "Soporte Técnico",

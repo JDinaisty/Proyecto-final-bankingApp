@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace ArtemisBank.WebApi.Controllers.v1
 {
     [ApiController]
-    [Route("api/commerce")]
+    [Route("api/v{version:apiVersion}/commerce")]
     [Authorize(Roles = "Administrador")] // Seguridad requerida
     [ApiVersion("1.0")]
     public class CommerceController : ControllerBase
@@ -31,7 +31,7 @@ namespace ArtemisBank.WebApi.Controllers.v1
             return Ok(result);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id}", Name = "GetCommerceById")]
         public async Task<IActionResult> GetById(string id)
         {
             var result = await _mediator.Send(new GetCommerceByIdQuery { Id = id });
@@ -45,7 +45,8 @@ namespace ArtemisBank.WebApi.Controllers.v1
             var response = await _mediator.Send(command);
             if (response.HasError) return Conflict(new { Message = response.Error });
 
-            return CreatedAtAction(nameof(GetById), new { id = response.Data.Id }, response.Data);
+            // Usamos CreatedAtRoute para apuntar correctamente al endpoint versionado
+            return CreatedAtRoute("GetCommerceById", new { version = "1.0", id = response.Data.Id }, response.Data);
         }
 
         [HttpPut("{id}")]

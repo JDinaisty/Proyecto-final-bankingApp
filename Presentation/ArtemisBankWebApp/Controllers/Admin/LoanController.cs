@@ -67,7 +67,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
                 }
                 else
                 {
-                    loans = loans.Where(l => l.ClientId.ToString().ToLower() == searchClient.Id.ToString().ToLower()).ToList();
+                    loans = loans.Where(l => l.ClientId.ToString().ToLower() == searchClient.id.ToString().ToLower()).ToList();
                     if (!loans.Any())
                         ViewBag.Error = "Este cliente no tiene préstamos registrados.";
                 }
@@ -84,7 +84,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
             foreach (var vm in viewModels)
             {
                 // Asignamos el nombre
-                var clientObj = allClients.FirstOrDefault(c => c.Id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
+                var clientObj = allClients.FirstOrDefault(c => c.id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
                 vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
 
                 // NUEVO: Filtramos y contamos las cuotas exactas de este préstamo
@@ -156,7 +156,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
             var allClients = activeClients.Data.Concat(inactiveClients.Data).ToList();
 
-            var clientObj = allClients.FirstOrDefault(c => c.Id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
+            var clientObj = allClients.FirstOrDefault(c => c.id .ToString().ToLower() == vm.ClientId.ToString().ToLower());
             vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
 
             // NUEVO: Buscamos las cuotas directamente con el repositorio
@@ -221,7 +221,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             ViewBag.AverageSystemDebt = activeClients.Data.Any() ? totalSystemDebt / activeClients.Data.Count : 0;
 
-            var eligible = activeClients.Data.Where(c => !loans.Any(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo")).ToList();
+            var eligible = activeClients.Data.Where(c => !loans.Any(l => l.ClientId.ToString().ToLower() == c.id.ToString().ToLower() && l.Status == "Activo")).ToList();
 
             if (!string.IsNullOrEmpty(identification))
             {
@@ -230,12 +230,12 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             ViewBag.EligibleClients = eligible.Select(c => new
             {
-                Id = c.Id,
+                id = c.id,
                 Identification = c.Identification ?? "N/A",
                 FullName = $"{c.FirstName} {c.LastName}",
                 Email = c.Email,
-                TotalDebt = loans.Where(l => l.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && l.Status == "Activo").Sum(l => l.PendingAmount) +
-                            cards.Where(card => card.ClientId.ToString().ToLower() == c.Id.ToString().ToLower() && card.Status == "Activa").Sum(card => card.CurrentDebt)
+                TotalDebt = loans.Where(l => l.ClientId.ToString().ToLower() == c.id.ToString().ToLower() && l.Status == "Activo").Sum(l => l.PendingAmount) +
+                            cards.Where(card => card.ClientId.ToString().ToLower() == c.id.ToString().ToLower() && card.Status == "Activa").Sum(card => card.CurrentDebt)
             }).ToList();
 
             ViewBag.SearchId = identification;

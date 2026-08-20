@@ -5,7 +5,8 @@ using MailKit.Net.Smtp;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MimeKit;
-
+using System;
+using System.Threading.Tasks;
 
 namespace Shared.ExternalServices
 {
@@ -30,7 +31,6 @@ namespace Shared.ExternalServices
                 {
                     Sender = MailboxAddress.Parse(_mailSettings.EmailFrom),
                     Subject = emailRequestDto.Subject,
-
                 };
                 foreach (var toItem in emailRequestDto.ToRange ?? [])
                 {
@@ -49,7 +49,6 @@ namespace Shared.ExternalServices
                 await smtpClient.AuthenticateAsync(_mailSettings.SmtpUser, _mailSettings.SmtpPass);
                 await smtpClient.SendAsync(email);
                 await smtpClient.DisconnectAsync(true);
-
             }
             catch (Exception ex)
             {
@@ -57,80 +56,71 @@ namespace Shared.ExternalServices
             }
         }
 
-
-        //Diseña base de los link, lo ideal seria solo en boron pero solo por las dudas manda el link tambien
+        // Diseño para MVC (Web App - Links)
         public string HtmlBodyCreateDefault(string userName, string confirmationLink)
         {
-
-            string htmlBody = $@"
+            return $@"
             <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
-                <div style='text-align: center; margin-bottom: 20px;'>
-                    <h2 style='color: #0d6efd; margin: 0;'>RealStateApp</h2>
-                </div>
-    
+                <div style='text-align: center; margin-bottom: 20px;'><h2 style='color: #0d6efd; margin: 0;'>ArtemisBank Pro</h2></div>
                 <h3 style='color: #333333;'>¡Hola, {userName}!</h3>
-                <p style='color: #555555; font-size: 16px; line-height: 1.5;'>
-                    Tu cuenta ha sido creada exitosamente. Para activarla y comenzar a interactuar con tus amigos, por favor haz clic en el siguiente botón:
-                </p>
-    
-                <!-- CONTENEDOR DEL BOTÓN -->
+                <p style='color: #555555; font-size: 16px;'>Tu cuenta ha sido creada exitosamente. Para activarla, por favor haz clic en el siguiente botón:</p>
                 <div style='text-align: center; margin: 35px 0;'>
-                    <a href='{confirmationLink}' 
-                       style='background-color: #0d6efd; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; display: inline-block; font-size: 16px; font-weight: bold;'>
-                       Activar mi cuenta
-                    </a>
+                    <a href='{confirmationLink}' style='background-color: #0d6efd; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;'>Activar mi cuenta</a>
                 </div>
-    
-                <p style='color: #777777; font-size: 14px; line-height: 1.5;'>
-                    Si el botón no funciona, copia y pega el siguiente enlace en tu navegador:<br>
-                    <a href='{confirmationLink}' style='color: #0d6efd; word-break: break-all;'>{confirmationLink}</a>
-                </p>
-    
+                <p style='color: #777777; font-size: 14px;'>Si el botón no funciona, copia y pega este enlace: <a href='{confirmationLink}'>{confirmationLink}</a></p>
                 <hr style='border: none; border-top: 1px solid #eeeeee; margin: 20px 0;'>
-                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>
-                    Este enlace expirará en 24 horas.<br>
-                    Si no solicitaste este registro, puedes ignorar este correo.
-                </p>
+                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Este enlace expirará en 24 horas.</p>
             </div>";
-
-            return htmlBody;
         }
 
         public string HtmlBodyResetDefault(string userName, string resetLink)
         {
-            string htmlBody = $@"
+            return $@"
             <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
-                <div style='text-align: center; margin-bottom: 20px;'>
-                    <h2 style='color: #0d6efd; margin: 0;'>RealStateApp</h2>
-                </div>
-    
+                <div style='text-align: center; margin-bottom: 20px;'><h2 style='color: #0d6efd; margin: 0;'>ArtemisBank Pro</h2></div>
                 <h3 style='color: #333333;'>¡Hola, {userName}!</h3>
-                <p style='color: #555555; font-size: 16px; line-height: 1.5;'>
-                    Hemos recibido una solicitud para restablecer la contraseña de tu cuenta en LinkUp Pro. Haz clic en el botón de abajo para crear una nueva contraseña:
-                </p>
-    
-                <!-- CONTENEDOR DEL BOTÓN -->
+                <p style='color: #555555; font-size: 16px;'>Haz clic en el botón de abajo para restablecer tu contraseña:</p>
                 <div style='text-align: center; margin: 35px 0;'>
-                    <a href='{resetLink}' 
-                       style='background-color: #0d6efd; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; display: inline-block; font-size: 16px; font-weight: bold;'>
-                       Restablecer contraseña
-                    </a>
+                    <a href='{resetLink}' style='background-color: #0d6efd; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;'>Restablecer contraseña</a>
                 </div>
-    
-                <p style='color: #777777; font-size: 14px; line-height: 1.5;'>
-                    Si el botón no funciona, copia y pega el siguiente enlace en tu navegador:<br>
-                    <a href='{resetLink}' style='color: #0d6efd; word-break: break-all;'>{resetLink}</a>
-                </p>
-    
+                <p style='color: #777777; font-size: 14px;'>Si el botón no funciona, copia y pega este enlace: <a href='{resetLink}'>{resetLink}</a></p>
                 <hr style='border: none; border-top: 1px solid #eeeeee; margin: 20px 0;'>
-                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>
-                    Por motivos de seguridad, este enlace expirará en <strong>1 hora</strong>.<br>
-                    Si no solicitaste restablecer tu contraseña, puedes ignorar este correo con tranquilidad. Tu cuenta sigue estando segura.
-                </p>
+                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Este enlace expirará en 1 hora.</p>
             </div>";
+        }
 
-            return htmlBody;
+        // =========================================================
+        // NUEVOS DISEÑOS EXCLUSIVOS PARA API (Envían Token crudo)
+        // =========================================================
+
+        public string HtmlBodyCreateForApi(string userName, string token)
+        {
+            return $@"
+            <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
+                <div style='text-align: center; margin-bottom: 20px;'><h2 style='color: #0d6efd; margin: 0;'>ArtemisBank Pro API</h2></div>
+                <h3 style='color: #333333;'>¡Hola, {userName}!</h3>
+                <p style='color: #555555; font-size: 16px;'>Usa el siguiente token de seguridad en la aplicación para verificar tu cuenta:</p>
+                <div style='text-align: center; margin: 35px 0; background-color: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px dashed #cccccc;'>
+                    <span style='font-family: monospace; font-size: 24px; font-weight: bold; color: #0d6efd; word-break: break-all;'>{token}</span>
+                </div>
+                <hr style='border: none; border-top: 1px solid #eeeeee; margin: 20px 0;'>
+                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Este token expirará en 24 horas.</p>
+            </div>";
+        }
+
+        public string HtmlBodyResetForApi(string userName, string token)
+        {
+            return $@"
+            <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;'>
+                <div style='text-align: center; margin-bottom: 20px;'><h2 style='color: #0d6efd; margin: 0;'>ArtemisBank Pro API</h2></div>
+                <h3 style='color: #333333;'>¡Hola, {userName}!</h3>
+                <p style='color: #555555; font-size: 16px;'>Se solicitó un restablecimiento de contraseña. Usa este token de seguridad para cambiarla:</p>
+                <div style='text-align: center; margin: 35px 0; background-color: #fff3cd; padding: 20px; border-radius: 8px; border: 1px dashed #ffc107;'>
+                    <span style='font-family: monospace; font-size: 24px; font-weight: bold; color: #856404; word-break: break-all;'>{token}</span>
+                </div>
+                <hr style='border: none; border-top: 1px solid #eeeeee; margin: 20px 0;'>
+                <p style='color: #aaaaaa; font-size: 12px; text-align: center;'>Este token expirará en 1 hora.</p>
+            </div>";
         }
     }
 }
-

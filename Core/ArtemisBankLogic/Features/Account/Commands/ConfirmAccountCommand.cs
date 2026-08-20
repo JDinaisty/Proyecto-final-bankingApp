@@ -6,6 +6,7 @@ namespace Core.Application.Features.Account.Commands.ConfirmAccount
 {
     public class ConfirmAccountCommand : IRequest<ResponseDto>
     {
+        public string userName { get; set; } = string.Empty;
         public string Token { get; set; } = string.Empty;
     }
 
@@ -19,7 +20,7 @@ namespace Core.Application.Features.Account.Commands.ConfirmAccount
             // NOTA: ConfrimAccountAsync de tu servicio actual pide UserId y Token.
             // Si en la API solo envías el Token, deberás extraer el UserId aquí o pasarlo como "dummy" temporal
             // Ejemplo asumiendo que tu servicio fue ajustado o lo extraes:
-            return await _userStatusService.ConfrimAccountAsync("UserId_Placeholder", request.Token);
+            return await _userStatusService.ConfrimAccountAsync(request.userName, request.Token);
         }
     }
 }

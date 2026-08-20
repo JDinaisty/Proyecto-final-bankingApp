@@ -37,7 +37,7 @@ namespace Core.Application.Features.Users.Commands.CreateUser
                 Role = request.Role,
                 InitialAmount = request.InitialAmount
             };
-            return await _userService.CreateUserAsync(vm);
+            return await _userService.CreateUserAsync(vm, "api");
         }
     }
 }

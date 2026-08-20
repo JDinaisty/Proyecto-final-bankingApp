@@ -1,0 +1,1414 @@
+2026-08-20 07:38:52.616 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 07:38:54.832 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 07:38:55.248 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 07:38:56.271 -04:00 [INF] Executed DbCommand (79ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:38:56.348 -04:00 [WRN] Role 70e4072c-4fa1-484c-ace4-ac01a4d7e834 validation failed: DuplicateRoleName.
+2026-08-20 07:38:56.362 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:38:56.368 -04:00 [WRN] Role 870280a3-f4a9-4aac-b9cb-00a6402f697d validation failed: DuplicateRoleName.
+2026-08-20 07:38:56.375 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:38:56.380 -04:00 [WRN] Role edf23b95-4d02-4910-bb11-6cc4a2f13da4 validation failed: DuplicateRoleName.
+2026-08-20 07:38:56.383 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:38:56.388 -04:00 [WRN] Role 45ef2372-40c8-4f22-a784-2be79abcbeb4 validation failed: DuplicateRoleName.
+2026-08-20 07:38:56.413 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:38:56.510 -04:00 [INF] Executed DbCommand (7ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 07:38:56.558 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:38:56.599 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__user_Id_0='20224b79-48b7-4ab6-84dd-f5f1e96ed7ed' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 07:38:56.607 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:38:56.616 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 07:38:56.635 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 07:38:56.689 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 07:38:56.712 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:38:57.337 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 07:38:57.341 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 07:38:57.438 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 07:38:57.442 -04:00 [INF] Hosting environment: Development
+2026-08-20 07:38:57.444 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 07:38:58.197 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 07:38:58.197 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 07:38:58.268 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 91.3079ms
+2026-08-20 07:38:58.418 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 243.6333ms
+2026-08-20 07:38:58.472 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 07:38:58.911 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 439.199ms
+2026-08-20 07:41:37.189 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/index.html - null null
+2026-08-20 07:41:37.584 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/index.html - 200 null text/html;charset=utf-8 394.6639ms
+2026-08-20 07:41:37.664 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 07:41:37.671 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 07:41:37.682 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 18.8206ms
+2026-08-20 07:41:37.748 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 77.3773ms
+2026-08-20 07:41:37.796 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 07:41:37.854 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 58.268ms
+2026-08-20 07:42:01.089 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 07:42:02.052 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 07:42:02.484 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 07:42:03.868 -04:00 [INF] Executed DbCommand (93ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:42:04.001 -04:00 [WRN] Role a6985931-24e1-48b9-b565-109908d7c899 validation failed: DuplicateRoleName.
+2026-08-20 07:42:04.016 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:42:04.024 -04:00 [WRN] Role d1cfb10a-7d1a-4fac-8fec-414349039e82 validation failed: DuplicateRoleName.
+2026-08-20 07:42:04.029 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:42:04.035 -04:00 [WRN] Role 75545c7a-6a90-4d2f-a097-697858280ca8 validation failed: DuplicateRoleName.
+2026-08-20 07:42:04.041 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 07:42:04.046 -04:00 [WRN] Role d7248958-b092-4f15-987e-0260d6e861ea validation failed: DuplicateRoleName.
+2026-08-20 07:42:04.078 -04:00 [INF] Executed DbCommand (14ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:42:04.301 -04:00 [INF] Executed DbCommand (16ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 07:42:04.405 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:42:04.488 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__user_Id_0='41d98ff7-ce2e-4308-bd07-45e992a4bf97' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 07:42:04.498 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:42:04.509 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 07:42:04.532 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 07:42:04.591 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 07:42:04.618 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 07:42:05.276 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 07:42:05.282 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 07:42:05.403 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 07:42:05.407 -04:00 [INF] Hosting environment: Development
+2026-08-20 07:42:05.413 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 07:42:06.313 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 07:42:06.313 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 07:42:06.363 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 73.9682ms
+2026-08-20 07:42:06.500 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 213.8163ms
+2026-08-20 07:42:06.592 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 07:42:06.997 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 405.1893ms
+2026-08-20 08:04:00.561 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 08:04:02.167 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 08:04:03.231 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 08:04:05.290 -04:00 [INF] Executed DbCommand (139ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:04:05.492 -04:00 [WRN] Role 7e8f10e0-b25a-412d-ae84-388c8aa32618 validation failed: DuplicateRoleName.
+2026-08-20 08:04:05.517 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:04:05.523 -04:00 [WRN] Role 99ba9b73-3aca-4d28-9483-aa85fa6d2c28 validation failed: DuplicateRoleName.
+2026-08-20 08:04:05.529 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:04:05.535 -04:00 [WRN] Role 139f06c2-db09-4b84-b573-023a9251213d validation failed: DuplicateRoleName.
+2026-08-20 08:04:05.540 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:04:05.546 -04:00 [WRN] Role 8551a161-5161-43f9-9708-d365a1e0ac86 validation failed: DuplicateRoleName.
+2026-08-20 08:04:05.587 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:04:05.833 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:04:05.944 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:04:06.018 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__user_Id_0='08f455f9-2b11-4782-be6f-453aa0340f15' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 08:04:06.034 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:04:06.049 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:04:06.089 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 08:04:06.197 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 08:04:06.231 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:04:07.069 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 08:04:07.072 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 08:04:07.245 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 08:04:07.247 -04:00 [INF] Hosting environment: Development
+2026-08-20 08:04:07.250 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 08:04:07.570 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 08:04:07.570 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 08:04:07.663 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 121.7501ms
+2026-08-20 08:04:07.718 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 179.6632ms
+2026-08-20 08:04:07.768 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 08:04:08.127 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 358.8102ms
+2026-08-20 08:05:24.840 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 52
+2026-08-20 08:05:25.117 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 08:05:25.198 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 08:05:25.244 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 08:05:25.471 -04:00 [INF] Executed DbCommand (25ms) [Parameters=[@__normalizedEmail_0='ADMIN' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:05:25.485 -04:00 [INF] Executed DbCommand (7ms) [Parameters=[@__normalizedUserName_0='ADMIN' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:05:25.711 -04:00 [INF] Executed DbCommand (12ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:05:25.811 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 08:05:25.838 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 623.7307ms
+2026-08-20 08:05:25.844 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 08:05:25.855 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 739.1724 ms
+2026-08-20 08:05:25.878 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 1076.4959ms
+2026-08-20 08:09:13.232 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 08:09:14.856 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 08:09:15.835 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 08:09:17.704 -04:00 [INF] Executed DbCommand (117ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:09:17.849 -04:00 [WRN] Role c9326c41-c219-4475-81df-3f78d170e2e6 validation failed: DuplicateRoleName.
+2026-08-20 08:09:17.865 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:09:17.871 -04:00 [WRN] Role fdf898c9-b002-4ce9-9ddd-50273ca8fa6a validation failed: DuplicateRoleName.
+2026-08-20 08:09:17.875 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:09:17.879 -04:00 [WRN] Role 24f5f6fb-40d3-4b1b-9cf6-3a5cc96c9584 validation failed: DuplicateRoleName.
+2026-08-20 08:09:17.882 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:09:17.888 -04:00 [WRN] Role a593f831-912d-4f66-a7a2-9f2217d20084 validation failed: DuplicateRoleName.
+2026-08-20 08:09:17.921 -04:00 [INF] Executed DbCommand (12ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:09:18.131 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:09:18.249 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:09:18.322 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__user_Id_0='f82580c7-197e-4f08-9769-10f04608bfb3' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 08:09:18.332 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:09:18.354 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:09:18.383 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 08:09:18.471 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 08:09:18.503 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:09:19.287 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 08:09:19.290 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 08:09:19.467 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 08:09:19.470 -04:00 [INF] Hosting environment: Development
+2026-08-20 08:09:19.473 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 08:09:19.774 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 08:09:19.774 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 08:09:19.833 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 86.5996ms
+2026-08-20 08:09:19.909 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 164.0081ms
+2026-08-20 08:09:19.962 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 08:09:20.342 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 380.4997ms
+2026-08-20 08:44:58.216 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 08:45:01.366 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 08:45:02.352 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 08:45:04.382 -04:00 [INF] Executed DbCommand (105ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:45:04.568 -04:00 [WRN] Role 0dce4e0d-bbed-4c84-8e57-bd5547167da7 validation failed: DuplicateRoleName.
+2026-08-20 08:45:04.585 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:45:04.592 -04:00 [WRN] Role 96243c4d-26ec-4de2-8226-d4b00abe9f2e validation failed: DuplicateRoleName.
+2026-08-20 08:45:04.599 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:45:04.606 -04:00 [WRN] Role c9dda70e-15c8-4ae3-9737-c5c0d8b5406c validation failed: DuplicateRoleName.
+2026-08-20 08:45:04.614 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 08:45:04.621 -04:00 [WRN] Role 8683f134-255a-4499-90b1-c06902d38a69 validation failed: DuplicateRoleName.
+2026-08-20 08:45:04.664 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:45:04.861 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:45:04.949 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:45:05.006 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__user_Id_0='435eda73-dab7-414a-961a-e7f5ae398929' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 08:45:05.015 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:45:05.023 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:45:05.053 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 08:45:05.144 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 08:45:05.181 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:45:06.115 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 08:45:06.119 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 08:45:06.377 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 08:45:06.379 -04:00 [INF] Hosting environment: Development
+2026-08-20 08:45:06.381 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 08:45:06.655 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 08:45:06.655 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 08:45:06.712 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 70.1399ms
+2026-08-20 08:45:06.789 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 158.6893ms
+2026-08-20 08:45:06.832 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 08:45:07.211 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 378.9235ms
+2026-08-20 08:46:13.192 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 52
+2026-08-20 08:46:13.527 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 08:46:13.570 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 08:46:13.605 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 08:46:13.883 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedEmail_0='ADMIN' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:46:13.896 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedUserName_0='ADMIN' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:46:14.193 -04:00 [INF] Executed DbCommand (17ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:14.295 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 08:46:14.315 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 733.3065ms
+2026-08-20 08:46:14.320 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 08:46:14.327 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 800.8992 ms
+2026-08-20 08:46:14.342 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 1150.1967ms
+2026-08-20 08:46:28.694 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/api/v1/commerce - null null
+2026-08-20 08:46:28.813 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.CommerceController.GetAll (ArtemisBankWebApi)'
+2026-08-20 08:46:28.830 -04:00 [INF] Route matched with {action = "GetAll", controller = "Commerce"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll(Core.Application.Features.Commerces.Queries.GetAllCommerces.GetAllCommercesQuery) on controller ArtemisBank.WebApi.Controllers.v1.CommerceController (ArtemisBankWebApi).
+2026-08-20 08:46:29.695 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 08:46:29.748 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+2026-08-20 08:46:29.817 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+2026-08-20 08:46:29.838 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__userId_0='062b7b94-ab69-47b2-a7bd-e9dfe2fb91b4' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.861 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='60481042-269c-4809-810a-cb3e369dcc44' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.873 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='673d5da9-01e6-4f0a-a82c-99f0dad34eac' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.884 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='79ee0dad-864f-4417-a9e5-5f4bce517534' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.890 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='9f4fcbaa-de73-4430-bb41-254153c9ec2b' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.910 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__userId_0='a1a96c7d-594b-495a-8b09-e5b05f7b3ee2' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.921 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a36a6d0c-25fb-4b7f-8f5f-324b45708538' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.930 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.937 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='ac66e712-03e2-4f50-bf36-1c91aa86ce9a' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.947 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.953 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='c4824c61-ce4a-4fc7-9ceb-e509f861ce0f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.961 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='e870c085-a106-46bf-bab5-1f8cf5701111' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.967 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='f9f0daba-f656-4495-aca2-8e8b22a03282' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:46:29.973 -04:00 [INF] Executing OkObjectResult, writing value of type 'ArtemisBankLogic.DTOs.General.ResponseDto`1[[System.Collections.Generic.IReadOnlyList`1[[ArtemisBankLogic.DTOs.Commerce.CommerceDto, ArtemisBankLogic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 08:46:30.004 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.CommerceController.GetAll (ArtemisBankWebApi) in 1170.6395ms
+2026-08-20 08:46:30.012 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.CommerceController.GetAll (ArtemisBankWebApi)'
+2026-08-20 08:46:30.016 -04:00 [INF] HTTP GET /api/v1/commerce responded 200 in 1203.6864 ms
+2026-08-20 08:46:30.024 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/api/v1/commerce - 200 null application/json; charset=utf-8 1330.3349ms
+2026-08-20 08:48:11.084 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/commerce - application/json 150
+2026-08-20 08:48:11.100 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.CommerceController.Create (ArtemisBankWebApi)'
+2026-08-20 08:48:11.109 -04:00 [INF] Route matched with {action = "Create", controller = "Commerce"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Core.Application.Features.Commerces.Commands.CreateCommerce.CreateCommerceCommand) on controller ArtemisBank.WebApi.Controllers.v1.CommerceController (ArtemisBankWebApi).
+2026-08-20 08:48:11.309 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+2026-08-20 08:48:11.719 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?' (DbType = DateTime2), @p3='?' (Size = 500), @p4='?' (Size = 100), @p5='?' (DbType = Boolean), @p6='?' (Size = 150), @p7='?' (Size = 20), @p8='?' (Size = 20), @p9='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Commerces] ([Id], [ApplicationUserId], [CreatedAt], [Description], [Email], [IsActive], [Name], [PhoneNumber], [RNC], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2026-08-20 08:48:11.752 -04:00 [INF] Executing CreatedAtRouteResult, writing value of type 'ArtemisBankLogic.DTOs.Commerce.CommerceDto'.
+2026-08-20 08:48:11.797 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.CommerceController.Create (ArtemisBankWebApi) in 682.6203ms
+2026-08-20 08:48:11.802 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.CommerceController.Create (ArtemisBankWebApi)'
+2026-08-20 08:48:11.804 -04:00 [INF] HTTP POST /api/v1/commerce responded 201 in 704.1054 ms
+2026-08-20 08:48:11.809 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/commerce - 201 null application/json; charset=utf-8 753.2726ms
+2026-08-20 08:48:31.687 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/api/v1/commerce/cdee30f6-ade4-4785-3e7a-08defeb94afe - null null
+2026-08-20 08:48:31.701 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.CommerceController.GetById (ArtemisBankWebApi)'
+2026-08-20 08:48:31.710 -04:00 [INF] Route matched with {action = "GetById", controller = "Commerce"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.String) on controller ArtemisBank.WebApi.Controllers.v1.CommerceController (ArtemisBankWebApi).
+2026-08-20 08:48:31.808 -04:00 [INF] Executed DbCommand (13ms) [Parameters=[@__id_0='?' (Size = 36) (DbType = AnsiString)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+WHERE CONVERT(varchar(36), [c].[Id]) = @__id_0
+2026-08-20 08:48:31.829 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+2026-08-20 08:48:31.853 -04:00 [INF] Executed DbCommand (12ms) [Parameters=[@__userId_0='062b7b94-ab69-47b2-a7bd-e9dfe2fb91b4' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.867 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='60481042-269c-4809-810a-cb3e369dcc44' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.883 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='673d5da9-01e6-4f0a-a82c-99f0dad34eac' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.894 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__userId_0='79ee0dad-864f-4417-a9e5-5f4bce517534' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.903 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='9f4fcbaa-de73-4430-bb41-254153c9ec2b' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.911 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a1a96c7d-594b-495a-8b09-e5b05f7b3ee2' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.919 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a36a6d0c-25fb-4b7f-8f5f-324b45708538' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.930 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.939 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='ac66e712-03e2-4f50-bf36-1c91aa86ce9a' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.949 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.959 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='c4824c61-ce4a-4fc7-9ceb-e509f861ce0f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.967 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='e870c085-a106-46bf-bab5-1f8cf5701111' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.976 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='f9f0daba-f656-4495-aca2-8e8b22a03282' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:48:31.984 -04:00 [INF] Executing OkObjectResult, writing value of type 'ArtemisBankLogic.DTOs.Commerce.CommerceDto'.
+2026-08-20 08:48:31.989 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.CommerceController.GetById (ArtemisBankWebApi) in 275.6981ms
+2026-08-20 08:48:31.995 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.CommerceController.GetById (ArtemisBankWebApi)'
+2026-08-20 08:48:31.999 -04:00 [INF] HTTP GET /api/v1/commerce/cdee30f6-ade4-4785-3e7a-08defeb94afe responded 200 in 298.4085 ms
+2026-08-20 08:48:32.007 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/api/v1/commerce/cdee30f6-ade4-4785-3e7a-08defeb94afe - 200 null application/json; charset=utf-8 320.2589ms
+2026-08-20 08:49:34.455 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/users/commerce/cdee30f6-ade4-4785-3e7a-08defeb94afe - application/json 297
+2026-08-20 08:49:34.478 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.UsersController.CreateCommerceUser (ArtemisBankWebApi)'
+2026-08-20 08:49:34.491 -04:00 [INF] Route matched with {action = "CreateCommerceUser", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateCommerceUser(System.String, Core.Application.Features.Users.Commands.CreateCommerceUser.CreateCommerceUserCommand) on controller ArtemisBank.WebApi.Controllers.v1.UsersController (ArtemisBankWebApi).
+2026-08-20 08:49:34.553 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+2026-08-20 08:49:34.580 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:49:34.593 -04:00 [INF] Executed DbCommand (7ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:49:34.755 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:49:34.764 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:49:34.863 -04:00 [INF] Executed DbCommand (17ms) [Parameters=[@p0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p1='0', @p2='ec640c6c-d362-42f8-83f4-2195b99b27e9' (Size = 4000), @p3='2026-08-20T12:49:34.6018316Z', @p4='ComercioB1234@gmail.com' (Size = 256), @p5='False', @p6='ComercioB' (Nullable = false) (Size = 4000), @p7='1456874598884' (Nullable = false) (Size = 4000), @p8='False', @p9='B' (Nullable = false) (Size = 4000), @p10='True', @p11=NULL (DbType = DateTimeOffset), @p12='COMERCIOB1234@GMAIL.COM' (Size = 256), @p13='COMERCIOB' (Size = 256), @p14='AQAAAAIAAYagAAAAELRmPoer+Gzrt3OxRSaCri7Hv881MNZZZLzm/95e32wDxtAqkOus9cCOuXoubwUafw==' (Size = 4000), @p15=NULL (Size = 4000), @p16='False', @p17='Comercio' (Nullable = false) (Size = 4000), @p18='C6PIMRZXBDCOG5TQY3T5QKVI7UHPMLH6' (Size = 4000), @p19='False', @p20='ComercioB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Identity].[Users] ([Id], [AccessFailedCount], [ConcurrencyStamp], [CreatedAt], [Email], [EmailConfirmed], [FirstName], [Identification], [IsActiveAccount], [LastName], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [Role], [SecurityStamp], [TwoFactorEnabled], [UserName])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20);
+2026-08-20 08:49:34.888 -04:00 [INF] Executed DbCommand (7ms) [Parameters=[@__normalizedRoleName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 08:49:34.901 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__p_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450), @__p_1='7be12c2e-4ad8-48e0-99e9-19f9409c2468' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 08:49:34.918 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedRoleName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 08:49:34.948 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:49:34.960 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 08:49:35.078 -04:00 [INF] Executed DbCommand (20ms) [Parameters=[@p0='7be12c2e-4ad8-48e0-99e9-19f9409c2468' (Nullable = false) (Size = 450), @p1='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p22='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p2='0', @p3='85a98604-d179-43f0-a1f9-08dcf3452a52' (Size = 4000), @p23='ec640c6c-d362-42f8-83f4-2195b99b27e9' (Size = 4000), @p4='2026-08-20T12:49:34.6018316Z', @p5='ComercioB1234@gmail.com' (Size = 256), @p6='False', @p7='ComercioB' (Nullable = false) (Size = 4000), @p8='1456874598884' (Nullable = false) (Size = 4000), @p9='False', @p10='B' (Nullable = false) (Size = 4000), @p11='True', @p12=NULL (DbType = DateTimeOffset), @p13='COMERCIOB1234@GMAIL.COM' (Size = 256), @p14='COMERCIOB' (Size = 256), @p15='AQAAAAIAAYagAAAAELRmPoer+Gzrt3OxRSaCri7Hv881MNZZZLzm/95e32wDxtAqkOus9cCOuXoubwUafw==' (Size = 4000), @p16=NULL (Size = 4000), @p17='False', @p18='Comercio' (Nullable = false) (Size = 4000), @p19='C6PIMRZXBDCOG5TQY3T5QKVI7UHPMLH6' (Size = 4000), @p20='False', @p21='ComercioB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [Identity].[UserRoles] ([RoleId], [UserId])
+VALUES (@p0, @p1);
+UPDATE [Identity].[Users] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [CreatedAt] = @p4, [Email] = @p5, [EmailConfirmed] = @p6, [FirstName] = @p7, [Identification] = @p8, [IsActiveAccount] = @p9, [LastName] = @p10, [LockoutEnabled] = @p11, [LockoutEnd] = @p12, [NormalizedEmail] = @p13, [NormalizedUserName] = @p14, [PasswordHash] = @p15, [PhoneNumber] = @p16, [PhoneNumberConfirmed] = @p17, [Role] = @p18, [SecurityStamp] = @p19, [TwoFactorEnabled] = @p20, [UserName] = @p21
+OUTPUT 1
+WHERE [Id] = @p22 AND [ConcurrencyStamp] = @p23;
+2026-08-20 08:49:40.142 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+2026-08-20 08:49:40.165 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='062b7b94-ab69-47b2-a7bd-e9dfe2fb91b4' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.180 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.197 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__userId_0='60481042-269c-4809-810a-cb3e369dcc44' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.211 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='673d5da9-01e6-4f0a-a82c-99f0dad34eac' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.222 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='79ee0dad-864f-4417-a9e5-5f4bce517534' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.232 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='9f4fcbaa-de73-4430-bb41-254153c9ec2b' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.242 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a1a96c7d-594b-495a-8b09-e5b05f7b3ee2' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.253 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='a36a6d0c-25fb-4b7f-8f5f-324b45708538' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.262 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.272 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='ac66e712-03e2-4f50-bf36-1c91aa86ce9a' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.282 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.292 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='c4824c61-ce4a-4fc7-9ceb-e509f861ce0f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.301 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='e870c085-a106-46bf-bab5-1f8cf5701111' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.311 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__userId_0='f9f0daba-f656-4495-aca2-8e8b22a03282' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.394 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[AccountNumber], [s].[Balance], [s].[ClientId], [s].[CreatedAt], [s].[IsActive], [s].[Status], [s].[Type], [s].[UpdatedAt]
+FROM [SavingsAccounts] AS [s]
+2026-08-20 08:49:40.424 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [l].[Id], [l].[AdminUserId], [l].[AnnualInterestRate], [l].[CapitalAmount], [l].[ClientId], [l].[CreatedAt], [l].[IsActive], [l].[LoanNumber], [l].[PendingAmount], [l].[Status], [l].[TermInMonths], [l].[UpdatedAt]
+FROM [Loans] AS [l]
+2026-08-20 08:49:40.522 -04:00 [INF] Executed DbCommand (13ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 9), @p2='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Boolean), @p6='?' (Size = 20), @p7='?' (Size = 20), @p8='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [SavingsAccounts] ([Id], [AccountNumber], [Balance], [ClientId], [CreatedAt], [IsActive], [Status], [Type], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+2026-08-20 08:49:40.647 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p2='?' (Size = 100), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Boolean), @p6='?' (Size = 100), @p7='?' (DbType = Guid), @p8='?' (Size = 20), @p9='?' (DbType = DateTime2), @p10='?' (Size = 20), @p11='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Transactions] ([Id], [Amount], [Beneficiary], [CashierId], [CreatedAt], [IsActive], [Origin], [SavingsAccountId], [Status], [TransactionDate], [TransactionType], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2026-08-20 08:49:40.657 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+2026-08-20 08:49:40.665 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='062b7b94-ab69-47b2-a7bd-e9dfe2fb91b4' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.673 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.681 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='60481042-269c-4809-810a-cb3e369dcc44' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.688 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='673d5da9-01e6-4f0a-a82c-99f0dad34eac' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.696 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='79ee0dad-864f-4417-a9e5-5f4bce517534' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.703 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='9f4fcbaa-de73-4430-bb41-254153c9ec2b' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.711 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a1a96c7d-594b-495a-8b09-e5b05f7b3ee2' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.725 -04:00 [INF] Executed DbCommand (7ms) [Parameters=[@__userId_0='a36a6d0c-25fb-4b7f-8f5f-324b45708538' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.730 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.736 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='ac66e712-03e2-4f50-bf36-1c91aa86ce9a' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.743 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.748 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='c4824c61-ce4a-4fc7-9ceb-e509f861ce0f' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.754 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='e870c085-a106-46bf-bab5-1f8cf5701111' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.758 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='f9f0daba-f656-4495-aca2-8e8b22a03282' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 08:49:40.784 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-08-20 08:49:40.809 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Commerces] SET [ApplicationUserId] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-08-20 08:49:40.820 -04:00 [INF] Executing CreatedAtRouteResult, writing value of type 'ArtemisBankLogic.ViewModels.UserVM.UserViewModel'.
+2026-08-20 08:49:40.836 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.UsersController.CreateCommerceUser (ArtemisBankWebApi) in 6338.3436ms
+2026-08-20 08:49:40.841 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.UsersController.CreateCommerceUser (ArtemisBankWebApi)'
+2026-08-20 08:49:40.844 -04:00 [INF] HTTP POST /api/v1/users/commerce/cdee30f6-ade4-4785-3e7a-08defeb94afe responded 201 in 6366.2262 ms
+2026-08-20 08:49:40.851 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/users/commerce/cdee30f6-ade4-4785-3e7a-08defeb94afe - 201 null application/json; charset=utf-8 6396.0217ms
+2026-08-20 08:53:17.915 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/confirm - application/json 369
+2026-08-20 08:53:17.933 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.ConfirmAccountAsync (ArtemisBankWebApi)'
+2026-08-20 08:53:17.948 -04:00 [INF] Route matched with {action = "ConfirmAccount", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ConfirmAccountAsync(ArtemisBankLogic.DTOs.Api.ConfirmAccountRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 08:53:18.003 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='UserId_Placeholder' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[Id] = @__p_0
+2026-08-20 08:53:18.026 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__normalizedUserName_0='USERID_PLACEHOLDER' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 08:53:18.039 -04:00 [INF] Executing BadRequestObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 08:53:18.047 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.ConfirmAccountAsync (ArtemisBankWebApi) in 94.083ms
+2026-08-20 08:53:18.068 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.ConfirmAccountAsync (ArtemisBankWebApi)'
+2026-08-20 08:53:18.072 -04:00 [INF] HTTP POST /api/v1/account/confirm responded 400 in 139.5934 ms
+2026-08-20 08:53:18.081 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/confirm - 400 null application/json; charset=utf-8 165.6105ms
+2026-08-20 09:01:11.525 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 09:01:13.292 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 09:01:14.308 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 09:01:16.415 -04:00 [INF] Executed DbCommand (127ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:01:16.683 -04:00 [WRN] Role a44403ba-cfbe-446f-ac14-15de2f767c86 validation failed: DuplicateRoleName.
+2026-08-20 09:01:16.697 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:01:16.702 -04:00 [WRN] Role c877b390-8bd1-43ca-992e-c2bdd073d51e validation failed: DuplicateRoleName.
+2026-08-20 09:01:16.707 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:01:16.711 -04:00 [WRN] Role b7c3bd6e-2cd7-40e8-b2e7-8f9ad0612fcf validation failed: DuplicateRoleName.
+2026-08-20 09:01:16.715 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:01:16.720 -04:00 [WRN] Role a2f9584d-e398-49ff-979d-16dbc2497ea9 validation failed: DuplicateRoleName.
+2026-08-20 09:01:16.751 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:01:16.988 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:01:17.156 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:01:17.208 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__user_Id_0='a740cbf7-bc90-4ae7-8cc6-37cec09c8c55' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 09:01:17.216 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:01:17.224 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:01:17.249 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 09:01:17.321 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 09:01:17.362 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:01:18.408 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 09:01:18.411 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 09:01:18.714 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 09:01:18.716 -04:00 [INF] Hosting environment: Development
+2026-08-20 09:01:18.717 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 09:01:19.276 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 09:01:19.276 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 09:01:19.342 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 78.2747ms
+2026-08-20 09:01:19.430 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 181.7919ms
+2026-08-20 09:01:19.477 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 09:01:19.834 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 357.8625ms
+2026-08-20 09:01:37.487 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 52
+2026-08-20 09:01:37.725 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:01:37.774 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:01:37.830 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 09:01:38.024 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__normalizedEmail_0='ADMIN' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:01:38.041 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__normalizedUserName_0='ADMIN' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:01:38.306 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@__userId_0='b3cc35bd-62f5-47fb-b90c-92c749a0e273' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 09:01:38.395 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:01:38.419 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 629.6013ms
+2026-08-20 09:01:38.425 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:01:38.433 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 708.1720 ms
+2026-08-20 09:01:38.452 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 965.1794ms
+2026-08-20 09:02:39.867 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/confirm - application/json 396
+2026-08-20 09:02:39.988 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.ConfirmAccountAsync (ArtemisBankWebApi)'
+2026-08-20 09:02:40.000 -04:00 [INF] Route matched with {action = "ConfirmAccount", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ConfirmAccountAsync(ArtemisBankLogic.DTOs.Api.ConfirmAccountRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:02:40.111 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__p_0='ComercioB' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[Id] = @__p_0
+2026-08-20 09:02:40.132 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:02:40.157 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:02:40.177 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:02:40.438 -04:00 [INF] Executed DbCommand (19ms) [Parameters=[@p20='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p0='0', @p1='a56c5c71-fe01-4623-a799-6d62a5b42ea1' (Size = 4000), @p21='85a98604-d179-43f0-a1f9-08dcf3452a52' (Size = 4000), @p2='2026-08-20T12:49:34.6018316', @p3='ComercioB1234@gmail.com' (Size = 256), @p4='True', @p5='ComercioB' (Nullable = false) (Size = 4000), @p6='1456874598884' (Nullable = false) (Size = 4000), @p7='False', @p8='B' (Nullable = false) (Size = 4000), @p9='True', @p10=NULL (DbType = DateTimeOffset), @p11='COMERCIOB1234@GMAIL.COM' (Size = 256), @p12='COMERCIOB' (Size = 256), @p13='AQAAAAIAAYagAAAAELRmPoer+Gzrt3OxRSaCri7Hv881MNZZZLzm/95e32wDxtAqkOus9cCOuXoubwUafw==' (Size = 4000), @p14=NULL (Size = 4000), @p15='False', @p16='Comercio' (Nullable = false) (Size = 4000), @p17='C6PIMRZXBDCOG5TQY3T5QKVI7UHPMLH6' (Size = 4000), @p18='False', @p19='ComercioB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Identity].[Users] SET [AccessFailedCount] = @p0, [ConcurrencyStamp] = @p1, [CreatedAt] = @p2, [Email] = @p3, [EmailConfirmed] = @p4, [FirstName] = @p5, [Identification] = @p6, [IsActiveAccount] = @p7, [LastName] = @p8, [LockoutEnabled] = @p9, [LockoutEnd] = @p10, [NormalizedEmail] = @p11, [NormalizedUserName] = @p12, [PasswordHash] = @p13, [PhoneNumber] = @p14, [PhoneNumberConfirmed] = @p15, [Role] = @p16, [SecurityStamp] = @p17, [TwoFactorEnabled] = @p18, [UserName] = @p19
+OUTPUT 1
+WHERE [Id] = @p20 AND [ConcurrencyStamp] = @p21;
+2026-08-20 09:02:40.477 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:02:40.487 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:02:40.501 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p20='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p0='0', @p1='80f2568a-98d9-4e54-84a8-522b0bf39350' (Size = 4000), @p21='a56c5c71-fe01-4623-a799-6d62a5b42ea1' (Size = 4000), @p2='2026-08-20T12:49:34.6018316', @p3='ComercioB1234@gmail.com' (Size = 256), @p4='True', @p5='ComercioB' (Nullable = false) (Size = 4000), @p6='1456874598884' (Nullable = false) (Size = 4000), @p7='True', @p8='B' (Nullable = false) (Size = 4000), @p9='True', @p10=NULL (DbType = DateTimeOffset), @p11='COMERCIOB1234@GMAIL.COM' (Size = 256), @p12='COMERCIOB' (Size = 256), @p13='AQAAAAIAAYagAAAAELRmPoer+Gzrt3OxRSaCri7Hv881MNZZZLzm/95e32wDxtAqkOus9cCOuXoubwUafw==' (Size = 4000), @p14=NULL (Size = 4000), @p15='False', @p16='Comercio' (Nullable = false) (Size = 4000), @p17='C6PIMRZXBDCOG5TQY3T5QKVI7UHPMLH6' (Size = 4000), @p18='False', @p19='ComercioB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Identity].[Users] SET [AccessFailedCount] = @p0, [ConcurrencyStamp] = @p1, [CreatedAt] = @p2, [Email] = @p3, [EmailConfirmed] = @p4, [FirstName] = @p5, [Identification] = @p6, [IsActiveAccount] = @p7, [LastName] = @p8, [LockoutEnabled] = @p9, [LockoutEnd] = @p10, [NormalizedEmail] = @p11, [NormalizedUserName] = @p12, [PasswordHash] = @p13, [PhoneNumber] = @p14, [PhoneNumberConfirmed] = @p15, [Role] = @p16, [SecurityStamp] = @p17, [TwoFactorEnabled] = @p18, [UserName] = @p19
+OUTPUT 1
+WHERE [Id] = @p20 AND [ConcurrencyStamp] = @p21;
+2026-08-20 09:02:40.518 -04:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2026-08-20 09:02:40.522 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.ConfirmAccountAsync (ArtemisBankWebApi) in 517.1562ms
+2026-08-20 09:02:40.526 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.ConfirmAccountAsync (ArtemisBankWebApi)'
+2026-08-20 09:02:40.529 -04:00 [INF] HTTP POST /api/v1/account/confirm responded 204 in 541.0353 ms
+2026-08-20 09:02:40.538 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/confirm - 204 null null 671.0201ms
+2026-08-20 09:04:14.291 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 59
+2026-08-20 09:04:14.311 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:04:14.313 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:04:14.333 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__normalizedEmail_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:04:14.348 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:04:14.535 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__userId_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 09:04:14.541 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:04:14.545 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 228.5713ms
+2026-08-20 09:04:14.548 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:04:14.552 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 241.3039 ms
+2026-08-20 09:04:14.556 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 265.4511ms
+2026-08-20 09:04:32.566 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/get-reset-token - application/json 29
+2026-08-20 09:04:32.574 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.GetResetTokenAsync (ArtemisBankWebApi)'
+2026-08-20 09:04:32.587 -04:00 [INF] Route matched with {action = "GetResetToken", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetResetTokenAsync(ArtemisBankLogic.DTOs.Api.ForgotPasswordRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:04:32.616 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:04:36.055 -04:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2026-08-20 09:04:36.058 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.GetResetTokenAsync (ArtemisBankWebApi) in 3466.046ms
+2026-08-20 09:04:36.062 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.GetResetTokenAsync (ArtemisBankWebApi)'
+2026-08-20 09:04:36.066 -04:00 [INF] HTTP POST /api/v1/account/get-reset-token responded 204 in 3492.1345 ms
+2026-08-20 09:04:36.071 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/get-reset-token - 204 null null 3505.431ms
+2026-08-20 09:07:21.346 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/reset-password - application/json 429
+2026-08-20 09:07:21.363 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.ResetPasswordAsync (ArtemisBankWebApi)'
+2026-08-20 09:07:21.376 -04:00 [INF] Route matched with {action = "ResetPassword", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ResetPasswordAsync(ArtemisBankLogic.DTOs.Api.ResetPasswordRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:07:21.430 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__p_0='ComercioB' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[Id] = @__p_0
+2026-08-20 09:07:21.450 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:07:21.659 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:07:21.685 -04:00 [INF] Executed DbCommand (12ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:07:21.717 -04:00 [INF] Executed DbCommand (15ms) [Parameters=[@p20='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p0='0', @p1='ef1eb148-835f-4f54-ae72-4e80ca7c9a57' (Size = 4000), @p21='80f2568a-98d9-4e54-84a8-522b0bf39350' (Size = 4000), @p2='2026-08-20T12:49:34.6018316', @p3='ComercioB1234@gmail.com' (Size = 256), @p4='True', @p5='ComercioB' (Nullable = false) (Size = 4000), @p6='1456874598884' (Nullable = false) (Size = 4000), @p7='True', @p8='B' (Nullable = false) (Size = 4000), @p9='True', @p10=NULL (DbType = DateTimeOffset), @p11='COMERCIOB1234@GMAIL.COM' (Size = 256), @p12='COMERCIOB' (Size = 256), @p13='AQAAAAIAAYagAAAAEB3r7kM6hDJu6bN/86qCobBZiMyAG6rX1b3VvLwCT337TFaDOsFoJPo3oDWZyhosBg==' (Size = 4000), @p14=NULL (Size = 4000), @p15='False', @p16='Comercio' (Nullable = false) (Size = 4000), @p17='422PGCDODMZZAY6UPFCHUS6S5GN56IFA' (Size = 4000), @p18='False', @p19='ComercioB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Identity].[Users] SET [AccessFailedCount] = @p0, [ConcurrencyStamp] = @p1, [CreatedAt] = @p2, [Email] = @p3, [EmailConfirmed] = @p4, [FirstName] = @p5, [Identification] = @p6, [IsActiveAccount] = @p7, [LastName] = @p8, [LockoutEnabled] = @p9, [LockoutEnd] = @p10, [NormalizedEmail] = @p11, [NormalizedUserName] = @p12, [PasswordHash] = @p13, [PhoneNumber] = @p14, [PhoneNumberConfirmed] = @p15, [Role] = @p16, [SecurityStamp] = @p17, [TwoFactorEnabled] = @p18, [UserName] = @p19
+OUTPUT 1
+WHERE [Id] = @p20 AND [ConcurrencyStamp] = @p21;
+2026-08-20 09:07:21.732 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:07:21.741 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIOB1234@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:07:21.751 -04:00 [INF] Executed DbCommand (4ms) [Parameters=[@p20='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Nullable = false) (Size = 450), @p0='0', @p1='3ca53047-3bb0-4faf-9114-1663e0ef8e22' (Size = 4000), @p21='ef1eb148-835f-4f54-ae72-4e80ca7c9a57' (Size = 4000), @p2='2026-08-20T12:49:34.6018316', @p3='ComercioB1234@gmail.com' (Size = 256), @p4='True', @p5='ComercioB' (Nullable = false) (Size = 4000), @p6='1456874598884' (Nullable = false) (Size = 4000), @p7='True', @p8='B' (Nullable = false) (Size = 4000), @p9='True', @p10=NULL (DbType = DateTimeOffset), @p11='COMERCIOB1234@GMAIL.COM' (Size = 256), @p12='COMERCIOB' (Size = 256), @p13='AQAAAAIAAYagAAAAEB3r7kM6hDJu6bN/86qCobBZiMyAG6rX1b3VvLwCT337TFaDOsFoJPo3oDWZyhosBg==' (Size = 4000), @p14=NULL (Size = 4000), @p15='False', @p16='Comercio' (Nullable = false) (Size = 4000), @p17='422PGCDODMZZAY6UPFCHUS6S5GN56IFA' (Size = 4000), @p18='False', @p19='ComercioB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Identity].[Users] SET [AccessFailedCount] = @p0, [ConcurrencyStamp] = @p1, [CreatedAt] = @p2, [Email] = @p3, [EmailConfirmed] = @p4, [FirstName] = @p5, [Identification] = @p6, [IsActiveAccount] = @p7, [LastName] = @p8, [LockoutEnabled] = @p9, [LockoutEnd] = @p10, [NormalizedEmail] = @p11, [NormalizedUserName] = @p12, [PasswordHash] = @p13, [PhoneNumber] = @p14, [PhoneNumberConfirmed] = @p15, [Role] = @p16, [SecurityStamp] = @p17, [TwoFactorEnabled] = @p18, [UserName] = @p19
+OUTPUT 1
+WHERE [Id] = @p20 AND [ConcurrencyStamp] = @p21;
+2026-08-20 09:07:21.761 -04:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2026-08-20 09:07:21.766 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.ResetPasswordAsync (ArtemisBankWebApi) in 382.5403ms
+2026-08-20 09:07:21.772 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.ResetPasswordAsync (ArtemisBankWebApi)'
+2026-08-20 09:07:21.776 -04:00 [INF] HTTP POST /api/v1/account/reset-password responded 204 in 412.9817 ms
+2026-08-20 09:07:21.784 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/reset-password - 204 null null 443.6807ms
+2026-08-20 09:07:26.474 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 59
+2026-08-20 09:07:26.482 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:07:26.486 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:07:26.509 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:07:26.516 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:07:26.721 -04:00 [INF] Executing UnauthorizedObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:07:26.729 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 238.2157ms
+2026-08-20 09:07:26.735 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:07:26.737 -04:00 [INF] HTTP POST /api/v1/account/login responded 401 in 254.7153 ms
+2026-08-20 09:07:26.744 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 401 null application/json; charset=utf-8 269.2372ms
+2026-08-20 09:07:34.095 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 58
+2026-08-20 09:07:34.100 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:07:34.102 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:07:34.108 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:07:34.115 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:07:34.313 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__userId_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 09:07:34.326 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:07:34.331 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 226.0628ms
+2026-08-20 09:07:34.338 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:07:34.343 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 242.7630 ms
+2026-08-20 09:07:34.352 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 257.0938ms
+2026-08-20 09:22:21.462 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 09:22:22.388 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 09:22:22.759 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 09:22:23.773 -04:00 [INF] Executed DbCommand (90ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:22:23.979 -04:00 [WRN] Role e05ec1ae-b4e5-4677-9fb9-b7eff3e329a4 validation failed: DuplicateRoleName.
+2026-08-20 09:22:24.007 -04:00 [INF] Executed DbCommand (13ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:22:24.013 -04:00 [WRN] Role f57e319b-67ab-4315-beb4-c02d0cd59f5c validation failed: DuplicateRoleName.
+2026-08-20 09:22:24.020 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:22:24.025 -04:00 [WRN] Role 259b8d98-d63c-4eee-897e-66a562d5d669 validation failed: DuplicateRoleName.
+2026-08-20 09:22:24.029 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:22:24.033 -04:00 [WRN] Role f9ef0fba-f1f3-46d9-9388-9092faec15f1 validation failed: DuplicateRoleName.
+2026-08-20 09:22:24.061 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:22:24.266 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:22:24.395 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:22:24.488 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__user_Id_0='19b03400-6f40-4591-bbc4-a64d518a8906' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 09:22:24.500 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:22:24.511 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:22:24.539 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 09:22:24.623 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 09:22:24.661 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:22:25.560 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 09:22:25.563 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 09:22:25.759 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 09:22:25.763 -04:00 [INF] Hosting environment: Development
+2026-08-20 09:22:25.767 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 09:22:26.364 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 09:22:26.364 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 09:22:26.422 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 73.4974ms
+2026-08-20 09:22:26.500 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 162.5655ms
+2026-08-20 09:22:26.547 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 09:22:27.011 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 464.1801ms
+2026-08-20 09:23:08.790 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 58
+2026-08-20 09:23:09.148 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:23:09.193 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:23:09.226 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 09:23:09.462 -04:00 [INF] Executed DbCommand (21ms) [Parameters=[@__normalizedEmail_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:23:09.481 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:23:09.781 -04:00 [INF] Executed DbCommand (13ms) [Parameters=[@__userId_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 09:23:09.857 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:23:09.889 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 681.442ms
+2026-08-20 09:23:09.896 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:23:09.910 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 760.0812 ms
+2026-08-20 09:23:09.939 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 1176.7699ms
+2026-08-20 09:24:03.239 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - application/json 150
+2026-08-20 09:24:03.348 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:24:03.366 -04:00 [INF] Route matched with {action = "ProcessPayment", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ProcessPayment(System.Guid, Core.Application.DTOs.HermesPay.PaymentProcessWriteDto) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:24:03.429 -04:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-08-20 09:24:03.502 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi) in 130.7223ms
+2026-08-20 09:24:03.506 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:24:03.510 -04:00 [INF] HTTP POST /api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE responded 400 in 161.5226 ms
+2026-08-20 09:24:03.515 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - 400 null application/problem+json; charset=utf-8 306.1886ms
+2026-08-20 09:25:18.524 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - application/json 125
+2026-08-20 09:25:18.595 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:25:18.599 -04:00 [INF] Route matched with {action = "ProcessPayment", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ProcessPayment(System.Guid, Core.Application.DTOs.HermesPay.PaymentProcessWriteDto) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:25:19.022 -04:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2026-08-20 09:25:19.033 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi) in 424.6682ms
+2026-08-20 09:25:19.041 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:25:19.044 -04:00 [INF] HTTP POST /api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE responded 403 in 449.4015 ms
+2026-08-20 09:25:19.053 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - 403 null application/problem+json; charset=utf-8 529.5971ms
+2026-08-20 09:27:51.160 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/41cd1d4f-49e2-4631-8e20-5d1e90659e06 - application/json 125
+2026-08-20 09:27:51.182 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:27:51.188 -04:00 [INF] Route matched with {action = "ProcessPayment", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ProcessPayment(System.Guid, Core.Application.DTOs.HermesPay.PaymentProcessWriteDto) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:27:51.341 -04:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2026-08-20 09:27:51.347 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi) in 153.0104ms
+2026-08-20 09:27:51.355 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:27:51.360 -04:00 [INF] HTTP POST /api/v1/pay/process-payment/41cd1d4f-49e2-4631-8e20-5d1e90659e06 responded 403 in 177.5271 ms
+2026-08-20 09:27:51.370 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/41cd1d4f-49e2-4631-8e20-5d1e90659e06 - 403 null application/problem+json; charset=utf-8 210.6648ms
+2026-08-20 09:28:05.442 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/41cd1d4f-49e2-4631-8e20-5d1e90659e06 - application/json 125
+2026-08-20 09:28:05.449 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:28:05.451 -04:00 [INF] Route matched with {action = "ProcessPayment", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ProcessPayment(System.Guid, Core.Application.DTOs.HermesPay.PaymentProcessWriteDto) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:29:51.548 -04:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2026-08-20 09:29:51.554 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi) in 106099.994ms
+2026-08-20 09:29:51.571 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:29:51.575 -04:00 [INF] HTTP POST /api/v1/pay/process-payment/41cd1d4f-49e2-4631-8e20-5d1e90659e06 responded 403 in 106126.3955 ms
+2026-08-20 09:29:52.823 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/41cd1d4f-49e2-4631-8e20-5d1e90659e06 - 403 null application/problem+json; charset=utf-8 107381.319ms
+2026-08-20 09:31:04.872 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/api/v1/pay/get-transactions/41cd1d4f-49e2-4631-8e20-5d1e90659e06?page=1&pageSize=20 - null null
+2026-08-20 09:31:04.890 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.GetTransactions (ArtemisBankWebApi)'
+2026-08-20 09:31:04.900 -04:00 [INF] Route matched with {action = "GetTransactions", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetTransactions(System.Guid, Int32, Int32) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:31:05.337 -04:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2026-08-20 09:31:05.338 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 09:31:05.342 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.GetTransactions (ArtemisBankWebApi) in 438.9843ms
+2026-08-20 09:31:05.352 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.GetTransactions (ArtemisBankWebApi)'
+2026-08-20 09:31:05.354 -04:00 [INF] HTTP GET /api/v1/pay/get-transactions/41cd1d4f-49e2-4631-8e20-5d1e90659e06 responded 403 in 464.3020 ms
+2026-08-20 09:31:05.357 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/api/v1/pay/get-transactions/41cd1d4f-49e2-4631-8e20-5d1e90659e06?page=1&pageSize=20 - 403 null application/problem+json; charset=utf-8 485.4814ms
+2026-08-20 09:45:27.374 -04:00 [INF] Iniciando la Web API de Artemis Bank Pro...
+2026-08-20 09:45:29.270 -04:00 [INF] User profile is available. Using 'C:\Users\sabie\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-20 09:45:30.064 -04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 09:45:31.536 -04:00 [INF] Executed DbCommand (89ms) [Parameters=[@__normalizedName_0='ADMINISTRADOR' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:45:31.670 -04:00 [WRN] Role c73aa1dc-7642-4056-9065-54bf35caa3ac validation failed: DuplicateRoleName.
+2026-08-20 09:45:31.684 -04:00 [INF] Executed DbCommand (3ms) [Parameters=[@__normalizedName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:45:31.688 -04:00 [WRN] Role 6df73ebd-281e-44a3-a050-658df18774bd validation failed: DuplicateRoleName.
+2026-08-20 09:45:31.692 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='COMERCIO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:45:31.695 -04:00 [WRN] Role 8ba45749-ffbe-4d26-9fee-62c3073e04d0 validation failed: DuplicateRoleName.
+2026-08-20 09:45:31.701 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedName_0
+2026-08-20 09:45:31.704 -04:00 [WRN] Role 1d208f42-7adc-4599-9f67-43163e06e79e validation failed: DuplicateRoleName.
+2026-08-20 09:45:31.741 -04:00 [INF] Executed DbCommand (14ms) [Parameters=[@__normalizedEmail_0='SABIELMENDEZ5@GMAIL.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:45:31.919 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedUserName_0='CLIENTE' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:45:31.995 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='CLIENTE@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:45:32.048 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__user_Id_0='f6509d3b-bc64-4b5c-b705-d77a6ecf5755' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN NOT EXISTS (
+        SELECT 1
+        FROM [Identity].[Users] AS [u]
+        WHERE [u].[Id] = @__user_Id_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-08-20 09:45:32.056 -04:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='ADMIN@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:45:32.101 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:45:32.124 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedRoleName_0='CAJERO' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [r].[Id], [r].[ConcurrencyStamp], [r].[Name], [r].[NormalizedName]
+FROM [Identity].[Roles] AS [r]
+WHERE [r].[NormalizedName] = @__normalizedRoleName_0
+2026-08-20 09:45:32.195 -04:00 [INF] Executed DbCommand (9ms) [Parameters=[@__p_0='a5b90ebd-d94e-4319-8c31-1a6d36e79b7f' (Size = 450), @__p_1='3fb2421c-62ca-466c-b07c-e145c3b3b7f7' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[RoleId]
+FROM [Identity].[UserRoles] AS [u]
+WHERE [u].[UserId] = @__p_0 AND [u].[RoleId] = @__p_1
+2026-08-20 09:45:32.224 -04:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='COMERCIO@ARTEMIS.COM' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:45:32.984 -04:00 [INF] Now listening on: https://localhost:7150
+2026-08-20 09:45:32.987 -04:00 [INF] Now listening on: http://localhost:5084
+2026-08-20 09:45:33.184 -04:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-20 09:45:33.187 -04:00 [INF] Hosting environment: Development
+2026-08-20 09:45:33.191 -04:00 [INF] Content root path: C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApi
+2026-08-20 09:45:33.907 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-20 09:45:33.907 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/_vs/browserLink - null null
+2026-08-20 09:45:33.969 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_framework/aspnetcore-browser-refresh.js - 200 14939 application/javascript; charset=utf-8 86.8254ms
+2026-08-20 09:45:34.051 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/_vs/browserLink - 200 null text/javascript; charset=UTF-8 171.0302ms
+2026-08-20 09:45:34.105 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - null null
+2026-08-20 09:45:34.456 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 351.3447ms
+2026-08-20 09:46:48.727 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/account/login - application/json 58
+2026-08-20 09:46:48.972 -04:00 [INF] Executing endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:46:49.036 -04:00 [INF] Route matched with {action = "Authenticate", controller = "Account"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AuthenticateAsync(ArtemisBankLogic.DTOs.Api.AuthenticationRequest) on controller ArtemisBank.WebApi.Controllers.v1.AccountController (ArtemisBankWebApi).
+2026-08-20 09:46:49.061 -04:00 [WRN] You do not have a valid license key for the Lucky Penny software MediatR. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 09:46:49.265 -04:00 [INF] Executed DbCommand (19ms) [Parameters=[@__normalizedEmail_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedEmail] = @__normalizedEmail_0
+2026-08-20 09:46:49.278 -04:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='COMERCIOB' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AccessFailedCount], [u].[ConcurrencyStamp], [u].[CreatedAt], [u].[Email], [u].[EmailConfirmed], [u].[FirstName], [u].[Identification], [u].[IsActiveAccount], [u].[LastName], [u].[LockoutEnabled], [u].[LockoutEnd], [u].[NormalizedEmail], [u].[NormalizedUserName], [u].[PasswordHash], [u].[PhoneNumber], [u].[PhoneNumberConfirmed], [u].[Role], [u].[SecurityStamp], [u].[TwoFactorEnabled], [u].[UserName]
+FROM [Identity].[Users] AS [u]
+WHERE [u].[NormalizedUserName] = @__normalizedUserName_0
+2026-08-20 09:46:49.506 -04:00 [INF] Executed DbCommand (10ms) [Parameters=[@__userId_0='41cd1d4f-49e2-4631-8e20-5d1e90659e06' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Name]
+FROM [Identity].[UserRoles] AS [u]
+INNER JOIN [Identity].[Roles] AS [r] ON [u].[RoleId] = [r].[Id]
+WHERE [u].[UserId] = @__userId_0
+2026-08-20 09:46:49.570 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType9`1[[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:46:49.590 -04:00 [INF] Executed action ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi) in 542.0738ms
+2026-08-20 09:46:49.594 -04:00 [INF] Executed endpoint 'ArtemisBank.WebApi.Controllers.v1.AccountController.AuthenticateAsync (ArtemisBankWebApi)'
+2026-08-20 09:46:49.602 -04:00 [INF] HTTP POST /api/v1/account/login responded 200 in 632.8540 ms
+2026-08-20 09:46:49.617 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/account/login - 200 null application/json; charset=utf-8 915.8214ms
+2026-08-20 09:48:59.662 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - application/json 125
+2026-08-20 09:48:59.784 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:48:59.799 -04:00 [INF] Route matched with {action = "ProcessPayment", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ProcessPayment(System.Guid, Core.Application.DTOs.HermesPay.PaymentProcessWriteDto) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:49:00.228 -04:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+2026-08-20 09:49:00.262 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[AccountNumber], [s].[Balance], [s].[ClientId], [s].[CreatedAt], [s].[IsActive], [s].[Status], [s].[Type], [s].[UpdatedAt]
+FROM [SavingsAccounts] AS [s]
+2026-08-20 09:49:00.297 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[CVCHash], [c].[CardNumber], [c].[ClientId], [c].[CreatedAt], [c].[CreditLimit], [c].[CurrentDebt], [c].[ExpirationDate], [c].[IsActive], [c].[Status], [c].[UpdatedAt]
+FROM [CreditCards] AS [c]
+2026-08-20 09:49:00.315 -04:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2026-08-20 09:49:00.360 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi) in 555.8419ms
+2026-08-20 09:49:00.365 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:49:00.368 -04:00 [INF] HTTP POST /api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE responded 400 in 584.3487 ms
+2026-08-20 09:49:00.375 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - 400 null application/problem+json; charset=utf-8 741.2753ms
+2026-08-20 09:52:26.848 -04:00 [INF] Request starting HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - application/json 125
+2026-08-20 09:52:26.874 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:52:26.878 -04:00 [INF] Route matched with {action = "ProcessPayment", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] ProcessPayment(System.Guid, Core.Application.DTOs.HermesPay.PaymentProcessWriteDto) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:52:26.993 -04:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+2026-08-20 09:52:27.007 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[AccountNumber], [s].[Balance], [s].[ClientId], [s].[CreatedAt], [s].[IsActive], [s].[Status], [s].[Type], [s].[UpdatedAt]
+FROM [SavingsAccounts] AS [s]
+2026-08-20 09:52:27.024 -04:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[CVCHash], [c].[CardNumber], [c].[ClientId], [c].[CreatedAt], [c].[CreditLimit], [c].[CurrentDebt], [c].[ExpirationDate], [c].[IsActive], [c].[Status], [c].[UpdatedAt]
+FROM [CreditCards] AS [c]
+2026-08-20 09:52:27.080 -04:00 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[CVCHash], [c].[CardNumber], [c].[ClientId], [c].[CreatedAt], [c].[CreditLimit], [c].[CurrentDebt], [c].[ExpirationDate], [c].[IsActive], [c].[Status], [c].[UpdatedAt]
+FROM [CreditCards] AS [c]
+WHERE [c].[Id] = @__p_0
+2026-08-20 09:52:27.430 -04:00 [INF] Executed DbCommand (31ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [CreditCards] SET [CurrentDebt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-08-20 09:52:27.484 -04:00 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [s].[Id], [s].[AccountNumber], [s].[Balance], [s].[ClientId], [s].[CreatedAt], [s].[IsActive], [s].[Status], [s].[Type], [s].[UpdatedAt]
+FROM [SavingsAccounts] AS [s]
+WHERE [s].[Id] = @__p_0
+2026-08-20 09:52:27.549 -04:00 [INF] Executed DbCommand (16ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [SavingsAccounts] SET [Balance] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-08-20 09:52:27.750 -04:00 [INF] Executed DbCommand (31ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p2='?' (Size = 100), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Boolean), @p6='?' (Size = 100), @p7='?' (DbType = Guid), @p8='?' (Size = 20), @p9='?' (DbType = DateTime2), @p10='?' (Size = 20), @p11='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Transactions] ([Id], [Amount], [Beneficiary], [CashierId], [CreatedAt], [IsActive], [Origin], [SavingsAccountId], [Status], [TransactionDate], [TransactionType], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+2026-08-20 09:52:27.840 -04:00 [INF] Executed DbCommand (32ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p2='?' (Size = 150), @p3='?' (DbType = DateTime2), @p4='?' (DbType = Guid), @p5='?' (DbType = DateTime2), @p6='?' (DbType = Boolean), @p7='?' (Size = 20), @p8='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Consumptions] ([Id], [Amount], [CommerceName], [CreatedAt], [CreditCardId], [Date], [IsActive], [Status], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+2026-08-20 09:52:34.352 -04:00 [INF] Pago procesado exitosamente vía Hermes Pay. Comercio: ComercioB, Monto: RD$100
+2026-08-20 09:52:34.373 -04:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2026-08-20 09:52:34.376 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi) in 7495.048ms
+2026-08-20 09:52:34.380 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.ProcessPayment (ArtemisBankWebApi)'
+2026-08-20 09:52:34.383 -04:00 [INF] HTTP POST /api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE responded 204 in 7508.2711 ms
+2026-08-20 09:52:34.386 -04:00 [INF] Request finished HTTP/2 POST https://localhost:7150/api/v1/pay/process-payment/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE - 204 null null 7572.915ms
+2026-08-20 09:52:55.087 -04:00 [INF] Request starting HTTP/2 GET https://localhost:7150/api/v1/pay/get-transactions/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE?page=1&pageSize=20 - null null
+2026-08-20 09:52:55.110 -04:00 [INF] Executing endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.GetTransactions (ArtemisBankWebApi)'
+2026-08-20 09:52:55.119 -04:00 [INF] Route matched with {action = "GetTransactions", controller = "HermesPay"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetTransactions(System.Guid, Int32, Int32) on controller ArtemisBankWebApi.Controllers.v1.HermesPayController (ArtemisBankWebApi).
+2026-08-20 09:52:55.172 -04:00 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ApplicationUserId], [c].[CreatedAt], [c].[Description], [c].[Email], [c].[IsActive], [c].[Name], [c].[PhoneNumber], [c].[RNC], [c].[UpdatedAt]
+FROM [Commerces] AS [c]
+2026-08-20 09:52:55.182 -04:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[AccountNumber], [s].[Balance], [s].[ClientId], [s].[CreatedAt], [s].[IsActive], [s].[Status], [s].[Type], [s].[UpdatedAt]
+FROM [SavingsAccounts] AS [s]
+2026-08-20 09:52:55.216 -04:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[Id], [t].[Amount], [t].[Beneficiary], [t].[CashierId], [t].[CreatedAt], [t].[IsActive], [t].[Origin], [t].[SavingsAccountId], [t].[Status], [t].[TransactionDate], [t].[TransactionType], [t].[UpdatedAt]
+FROM [Transactions] AS [t]
+2026-08-20 09:52:55.238 -04:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`7[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Collections.Generic.List`1[[Core.Application.DTOs.HermesPay.CommerceTransactionReadDto, ArtemisBankLogic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-20 09:52:55.281 -04:00 [INF] Executed action ArtemisBankWebApi.Controllers.v1.HermesPayController.GetTransactions (ArtemisBankWebApi) in 158.4267ms
+2026-08-20 09:52:55.289 -04:00 [INF] Executed endpoint 'ArtemisBankWebApi.Controllers.v1.HermesPayController.GetTransactions (ArtemisBankWebApi)'
+2026-08-20 09:52:55.294 -04:00 [INF] HTTP GET /api/v1/pay/get-transactions/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE responded 200 in 183.4312 ms
+2026-08-20 09:52:55.298 -04:00 [INF] Request finished HTTP/2 GET https://localhost:7150/api/v1/pay/get-transactions/CDEE30F6-ADE4-4785-3E7A-08DEFEB94AFE?page=1&pageSize=20 - 200 null application/json; charset=utf-8 211.7441ms

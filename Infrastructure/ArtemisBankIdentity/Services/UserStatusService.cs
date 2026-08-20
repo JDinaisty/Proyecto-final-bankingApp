@@ -5,7 +5,9 @@ using Core.Application.Interfaces.Identiti;
 using Identity.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
+using System;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Identity.Services
 {
@@ -23,19 +25,30 @@ namespace Identity.Services
             _emailService = emailService;
         }
 
-        public async Task<ResponseDto> ConfrimAccountAsync(string userId, string token)
+        public async Task<ResponseDto> ConfrimAccountAsync(string userIdOrUserName, string token)
         {
             ResponseDto responseDto = new() { HasError = false };
 
-            var user = await _userManager.FindByIdAsync(userId);
+            // Soporta buscar por ID o por UserName
+            var user = await _userManager.FindByIdAsync(userIdOrUserName) ?? await _userManager.FindByNameAsync(userIdOrUserName);
             if (user == null)
             {
-                responseDto.Error = "Error al autenticar, usuario ya autenticado o inexistente";
+                responseDto.Error = "Usuario inexistente o ID inválido.";
                 responseDto.HasError = true;
                 return responseDto;
             }
 
-            token = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(token));
+            try
+            {
+                token = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(token));
+            }
+            catch
+            {
+                responseDto.Error = "El token tiene un formato inválido.";
+                responseDto.HasError = true;
+                return responseDto;
+            }
+
             var result = await _userManager.ConfirmEmailAsync(user, token);
 
             if (result.Succeeded)
@@ -45,7 +58,7 @@ namespace Identity.Services
 
                 if (!result.Succeeded)
                 {
-                    responseDto.Error = $"Error al activar la cuenta";
+                    responseDto.Error = $"Error al activar la cuenta.";
                     responseDto.HasError = true;
                     return responseDto;
                 }
@@ -56,7 +69,7 @@ namespace Identity.Services
             }
             else
             {
-                responseDto.Error = "Ocurrió un error al confirmar";
+                responseDto.Error = "Token expirado o inválido.";
                 responseDto.HasError = true;
                 return responseDto;
             }
@@ -100,37 +113,41 @@ namespace Identity.Services
         {
             ApplicationUser user = await _userManager.FindByNameAsync(userName);
 
-            // Regla de Seguridad contra enumeración de usuarios
-            if (user == null || user.EmailConfirmed)
-            {
-                return;
-            }
+            if (user == null || user.EmailConfirmed) return;
 
-            string verificationUri = await GetVerificationEmailUriAsync(user, origin);
+            string verificationData = await GetVerificationDataAsync(user, origin);
 
             var emailRequest = new EmailRequestDto()
             {
                 To = user.Email,
-                Subject = "Email verification",
-                HtmlBody = _emailService.HtmlBodyCreateDefault(user.UserName, verificationUri)
+                Subject = "Verificación de Cuenta",
+                HtmlBody = origin.ToLower() == "api"
+                           ? _emailService.HtmlBodyCreateForApi(user.UserName, verificationData)
+                           : _emailService.HtmlBodyCreateDefault(user.UserName, verificationData)
             };
 
             await _emailService.SendAsync(emailRequest);
         }
 
         #region Private Methods
-        private async Task<string> GetVerificationEmailUriAsync(ApplicationUser user, string origin)
+        private async Task<string> GetVerificationDataAsync(ApplicationUser user, string origin)
         {
             var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
             token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
-            var route = "Account/ActivateAccount";
-            var completeUrl = new Uri(string.Concat($"{origin}/", route));
-
-            var verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(completeUrl.ToString(), "userId", user.Id);
-            verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(verificationUri, "token", token);
-
-            return verificationUri;
+            // Si el origen es "api", devolvemos solo el token. Si no, armamos la URL para la webapp.
+            if (origin.ToLower() == "api")
+            {
+                return token;
+            }
+            else
+            {
+                var route = "Account/ActivateAccount";
+                var completeUrl = new Uri(string.Concat($"{origin}/", route));
+                var verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(completeUrl.ToString(), "userId", user.Id);
+                verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(verificationUri, "token", token);
+                return verificationUri;
+            }
         }
         #endregion
     }

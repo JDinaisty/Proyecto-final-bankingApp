@@ -55,7 +55,7 @@ namespace ArtemisBankLogic.Services.Admin
 
                 foreach (var dto in dtos)
                 {
-                    dto.HasAssociatedUser = commerceUsers?.Any(u => u.Id == Guid.Parse(dto.Id)) ?? false;
+                    dto.HasAssociatedUser = commerceUsers?.Any(u => u.id == Guid.Parse(dto.Id)) ?? false;
                 }
 
                 return new ResponseDto<IReadOnlyList<CommerceDto>> { HasError = false, Data = dtos };
@@ -79,7 +79,7 @@ namespace ArtemisBankLogic.Services.Admin
 
                 // Buscar usuario asociado
                 var allUsersResponse = await _userQueriesService.GetAllAsync(null);
-                var associatedUser = allUsersResponse.Data?.FirstOrDefault(u => u.Role == "Comercio" && u.Id.ToString() == id);
+                var associatedUser = allUsersResponse.Data?.FirstOrDefault(u => u.Role == "Comercio" && u.id.ToString() == id);
 
                 dto.AssociatedUser = associatedUser;
                 dto.HasAssociatedUser = associatedUser != null;
@@ -132,7 +132,7 @@ namespace ArtemisBankLogic.Services.Admin
             try
             {
                 var allCommerces = await _commerceReadRepo.GetAllAsync();
-                var commerce = allCommerces.FirstOrDefault(c => c.Id.ToString() == id);
+                var commerce = allCommerces.FirstOrDefault(c => c.Id.ToString() == id.ToLower());
 
                 if (commerce == null)
                     return new ResponseDto { HasError = true, Error = "El comercio indicado no existe." };
@@ -175,11 +175,11 @@ namespace ArtemisBankLogic.Services.Admin
                 if (!status)
                 {
                     var allUsersResponse = await _userQueriesService.GetAllAsync(null);
-                    var associatedUser = allUsersResponse.Data?.FirstOrDefault(u => u.Role == "Comercio" && u.Id.ToString() == id);
+                    var associatedUser = allUsersResponse.Data?.FirstOrDefault(u => u.Role == "Comercio" && u.id.ToString() == id);
 
                     if (associatedUser != null && associatedUser.IsActive)
                     {
-                        await _userStatusService.DesactivateAsync(associatedUser.Id);
+                        await _userStatusService.DesactivateAsync(associatedUser.id);
                     }
                 }
                 // Si es true (Reactivar), los usuarios NO deben activarse automáticamente, lo cual ya se cumple al no hacer nada aquí.

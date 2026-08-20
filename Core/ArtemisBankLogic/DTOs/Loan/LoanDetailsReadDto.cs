@@ -3,7 +3,7 @@
 namespace ArtemisBankLogic.DTOs.Loan
 {
     public record LoanDetailsReadDto(
-        Guid Id,
+        Guid id,
         string LoanNumber,
         Guid ClientId,
         string ClientFullName,
@@ -16,5 +16,25 @@ namespace ArtemisBankLogic.DTOs.Loan
         string ClientPaymentStatus,
         DateTime CreatedAt,
         IEnumerable<AmortizationQuotaReadDto> Amortization
-    ) : ReadDto(Id);
+    ) : ReadDto(id)
+    {
+        // Constructor de 0 argumentos exigido obligatoriamente por AutoMapper
+        public LoanDetailsReadDto() : this(
+            Guid.Empty,
+            string.Empty,
+            Guid.Empty,
+            string.Empty,
+            0,
+            0,
+            0,
+            0,
+            0,
+            string.Empty,
+            string.Empty,
+            DateTime.MinValue,
+            Enumerable.Empty<AmortizationQuotaReadDto>()
+        )
+        {
+        }
+    }
 }

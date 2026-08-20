@@ -69,7 +69,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
             // 4. Crear un listado anónimo/ViewModel para la vista con lo que requiere la tabla
             var clientsToView = activeClients.Select(c => new
             {
-                Id = c.Id,
+                Id = c.id,
                 Identification = c.Identification,
                 FirstName = c.FirstName,
                 LastName = c.LastName,
@@ -200,7 +200,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             var clientsToView = activeClients.Select(c => new
             {
-                Id = c.Id,
+                Id = c.id,
                 Identification = c.Identification,
                 FirstName = c.FirstName,
                 LastName = c.LastName,

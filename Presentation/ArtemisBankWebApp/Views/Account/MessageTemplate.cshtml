@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Notificación del Sistema";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    bool hasError = ViewBag.Error ?? false;
+    string message = ViewBag.Message ?? ViewBag.ErrorMessage ?? "Operación completada.";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card card-shadow border-0 text-center p-5">
+            <div class="card-body">
+
+                @if (hasError)
+                {
+                    <i class="bi bi-x-circle-fill text-danger mb-3" style="font-size: 5rem;"></i>
+                    <h2 class="fw-bold text-dark mb-3">Error en la Solicitud</h2>
+                }
+                else
+                {
+                    <i class="bi bi-check-circle-fill text-success mb-3" style="font-size: 5rem;"></i>
+                    <h2 class="fw-bold text-dark mb-3">Operación Exitosa</h2>
+                }
+
+                <div class="alert @(hasError ? "alert-danger" : "alert-light") border shadow-sm mb-4 p-4 text-center" role="alert">
+                    <p class="mb-0 fs-5 text-dark">@message</p>
+                </div>
+
+                <div class="d-grid gap-2 col-8 mx-auto mt-4">
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg fw-bold shadow-sm">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Ir al Inicio de Sesión
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

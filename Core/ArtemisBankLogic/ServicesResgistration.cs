@@ -7,6 +7,7 @@ using ArtemisBankLogic.Services.Admin;
 using ArtemisBankLogic.Services.Client;
 using Core.Application.Interfaces.Services;
 using FluentValidation;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -40,7 +41,12 @@ namespace Application
             // Ideal para tableros que solo consultan datos agregados y no guardan cambios.
             services.AddTransient<IDashboardService, DashboardService>();
             services.AddTransient<ICommerceService, CommerceService>();
-
+            services.AddMediatR(cfg =>
+            {
+                cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+                // Aquí registramos el Behavior de validación para interceptar las peticiones
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ArtemisBankLogic.Behaviors.ValidationBehavior<,>));
+            });
             return services;
         }
     }

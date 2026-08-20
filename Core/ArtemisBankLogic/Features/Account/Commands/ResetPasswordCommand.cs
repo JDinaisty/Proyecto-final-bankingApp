@@ -7,7 +7,7 @@ namespace Core.Application.Features.Account.Commands.ResetPassword
 {
     public class ResetPasswordCommand : IRequest<ResponseDto>
     {
-        public string UserId { get; set; } = string.Empty;
+        public string UserName { get; set; } = string.Empty;
         public string Token { get; set; } = string.Empty;
         public string Password { get; set; } = string.Empty;
         public string ConfirmPassword { get; set; } = string.Empty;
@@ -25,7 +25,7 @@ namespace Core.Application.Features.Account.Commands.ResetPassword
 
             var dto = new ResetPasswordRequestDto
             {
-                UserId = request.UserId,
+                UserId = request.UserName,
                 token = request.Token,
                 NewPassword = request.Password
             };

@@ -3,7 +3,7 @@
 namespace ArtemisBankLogic.DTOs.Loan
 {
     public record AmortizationQuotaReadDto(
-        Guid Id,
+        Guid id,
         int InstallmentNumber,
         DateTime DueDate,
         decimal InstallmentAmount,
@@ -12,5 +12,5 @@ namespace ArtemisBankLogic.DTOs.Loan
         decimal PendingInstallmentAmount,
         string PaymentStatus,
         bool IsLate
-    ) : ReadDto(Id);
+    ) : ReadDto(id);
 }

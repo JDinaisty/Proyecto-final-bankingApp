@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 namespace ArtemisBank.WebApi.Controllers.v1
 {
     [ApiController]
-    [Route("api/users")]
+    [Route("api/v{version:apiVersion}/users")]
     [Authorize(Roles = "Administrador")] // Seguridad requerida
     [ApiVersion("1.0")]
     public class UsersController : ControllerBase
@@ -40,11 +40,11 @@ namespace ArtemisBank.WebApi.Controllers.v1
             return Ok(users);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id}", Name = "GetUserById")]
         public async Task<IActionResult> GetById(string id)
         {
             var user = await _mediator.Send(new GetUserByIdQuery { Id = id });
-            if (user == null) return NotFound();
+            if (user == null || user.Data == null) return NotFound();
             return Ok(user);
         }
 
@@ -55,11 +55,11 @@ namespace ArtemisBank.WebApi.Controllers.v1
             if (response.HasError)
                 return Conflict(new { Message = response.Error });
 
-            return CreatedAtAction(nameof(GetById), new { id = response.Data.Id }, response.Data);
+            return CreatedAtRoute("GetUserById", new { version = "1.0", id = response.Data.Id }, response.Data);
         }
 
         [HttpPost("commerce/{commerceId}")]
-        public async Task<IActionResult> CreateCommerceUser(int commerceId, [FromBody] CreateCommerceUserCommand command)
+        public async Task<IActionResult> CreateCommerceUser(string commerceId, [FromBody] CreateCommerceUserCommand command)
         {
             command.CommerceId = commerceId;
             var response = await _mediator.Send(command);
@@ -70,7 +70,7 @@ namespace ArtemisBank.WebApi.Controllers.v1
                 return Conflict(new { Message = response.Error });
             }
 
-            return CreatedAtAction(nameof(GetById), new { id = response.Data.Id }, response.Data);
+            return CreatedAtRoute("GetUserById", new { version = "1.0", id = response.Data.Id }, response.Data);
         }
 
         [HttpPut("{id}")]

@@ -270,6 +270,10 @@ namespace ArtemisBankPersistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AdminUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("AnnualInterestRate")
                         .HasColumnType("decimal(5, 4)");
 

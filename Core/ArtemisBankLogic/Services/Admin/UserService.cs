@@ -59,11 +59,12 @@ namespace ArtemisBankLogic.Services.Admin
                     return new ResponseDto<IReadOnlyList<UserViewModel>> { HasError = true, Error = response.Error };
                 }
 
-                var users = response.Data?.Where(u => u.Role != "Comercio").ToList() ?? new List<UserReadDto>();
+                var users = response.Data ?? new List<UserReadDto>();
 
+                // CORRECCIÓN: Permitir filtrar comercios o mostrarlos correctamente según el rol requerido
                 if (!string.IsNullOrEmpty(roleFilter) && roleFilter != "Todos")
                 {
-                    users = users.Where(u => u.Role == roleFilter).ToList();
+                    users = users.Where(u => u.Role.Equals(roleFilter, StringComparison.OrdinalIgnoreCase)).ToList();
                 }
 
                 var vms = _mapper.Map<IReadOnlyList<UserViewModel>>(users.OrderByDescending(u => u.CreatedAt));
@@ -102,25 +103,35 @@ namespace ArtemisBankLogic.Services.Admin
             }
         }
 
-        public async Task<ResponseDto<UserViewModel>> CreateUserAsync(UserSaveViewModel vm)
+        public async Task<ResponseDto<UserViewModel>> CreateUserAsync(UserSaveViewModel vm, string origin)
         {
             try
             {
-                var writeDto = _mapper.Map<UserWriteDto>(vm);
+                // 1. VALIDAR ROL PERMITIDO (Evita roles inexistentes)
+                var validRoles = new[] { "Administrador", "Cajero", "Cliente", "Comercio" };
+                if( string.IsNullOrEmpty(vm.Role) || !validRoles.Contains(vm.Role, StringComparer.OrdinalIgnoreCase))
+                {
+                    return new ResponseDto<UserViewModel> { HasError = true, Error = "El rol especificado no es válido." };
+                }
 
-                var response = await _userManagementService.RegisterUserAsync(writeDto, "https://localhost");
+                var writeDto = _mapper.Map<UserWriteDto>(vm);
+                var response = await _userManagementService.RegisterUserAsync(writeDto, origin);
 
                 if (response.HasError)
                 {
                     return new ResponseDto<UserViewModel> { HasError = true, Error = response.Error };
                 }
 
-                if (vm.Role == "Cliente")
+                // 1. Validamos que el rol sea "Cliente" O "Comercio" ignorando mayúsculas/minúsculas
+                if (vm.Role.Equals("Cliente", StringComparison.OrdinalIgnoreCase) ||
+                    vm.Role.Equals("Comercio", StringComparison.OrdinalIgnoreCase))
                 {
                     var createdUsersResponse = await _userQueriesService.GetAllAsync(null);
-                    var newClient = createdUsersResponse.Data?.FirstOrDefault(u => u.UserName == vm.UserName);
 
-                    if (newClient != null)
+                    // Buscamos el nuevo usuario creado (ya sea Cliente o Comercio)
+                    var newUser = createdUsersResponse.Data?.FirstOrDefault(u => u.UserName.Equals(vm.UserName, StringComparison.OrdinalIgnoreCase));
+
+                    if (newUser != null)
                     {
                         decimal initialAmount = vm.InitialAmount ?? 0m;
 
@@ -131,7 +142,7 @@ namespace ArtemisBankLogic.Services.Admin
                             Balance = initialAmount,
                             Type = "Principal",
                             Status = "Activa",
-                            ClientId = newClient.Id,
+                            ClientId = newUser.id,
                             CreatedAt = DateTime.UtcNow,
                             IsActive = true
                         };
@@ -158,7 +169,13 @@ namespace ArtemisBankLogic.Services.Admin
                     }
                 }
 
-                return new ResponseDto<UserViewModel> { HasError = false };
+
+                // Devolver el objeto creado para el CreatedAtRoute
+                var allCreated = await _userQueriesService.GetAllAsync(null);
+                var createdUser = allCreated.Data?.FirstOrDefault(u => u.UserName == vm.UserName);
+                var userVm = _mapper.Map<UserViewModel>(createdUser);
+
+                return new ResponseDto<UserViewModel> { HasError = false, Data = userVm };
             }
             catch (Exception ex)
             {
@@ -172,7 +189,6 @@ namespace ArtemisBankLogic.Services.Admin
             try
             {
                 var updateDto = _mapper.Map<UserUpdateWriteDto>(vm);
-
                 var response = await _userManagementService.UpdateUserAsync(updateDto, "https://localhost");
 
                 if (response.HasError)
@@ -182,7 +198,7 @@ namespace ArtemisBankLogic.Services.Admin
 
                 decimal additionalAmount = vm.AdditionalAmount ?? 0m;
 
-                if (vm.Role == "Cliente" && additionalAmount > 0 && Guid.TryParse(id, out Guid clientGuidId))
+                if (vm.Role.Equals("Cliente", StringComparison.OrdinalIgnoreCase) && additionalAmount > 0 && Guid.TryParse(id, out Guid clientGuidId))
                 {
                     var allSavings = await _savingsReadRepo.GetAllAsync();
                     var principalAccount = allSavings.FirstOrDefault(a => a.ClientId == clientGuidId && a.Type == "Principal" && a.Status == "Activa");
@@ -208,7 +224,10 @@ namespace ArtemisBankLogic.Services.Admin
                     }
                 }
 
-                return new ResponseDto<UserViewModel> { HasError = false };
+                var userResponse = await _userQueriesService.GetByIdAsync(Guid.Parse(id));
+                var userVm = _mapper.Map<UserViewModel>(userResponse.Data);
+
+                return new ResponseDto<UserViewModel> { HasError = false, Data = userVm };
             }
             catch (Exception ex)
             {
@@ -231,6 +250,7 @@ namespace ArtemisBankLogic.Services.Admin
 
                 ResponseDto statusResponse;
 
+                // CORRECCIÓN: Uso de IsActive para conmutar estado correctamente en Identity
                 if (userResponse.Data.IsActive)
                 {
                     statusResponse = await _userStatusService.DesactivateAsync(guidId);

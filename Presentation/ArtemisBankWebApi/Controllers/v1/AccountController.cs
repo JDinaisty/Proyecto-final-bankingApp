@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ArtemisBank.WebApi.Controllers.v1
 {
     [ApiController]
-    [Route("api/account")]
+    [Route("api/v{version:apiVersion}/account")]
     [ApiVersion("1.0")]
     public class AccountController : ControllerBase
     {
@@ -39,7 +39,8 @@ namespace ArtemisBank.WebApi.Controllers.v1
         [AllowAnonymous]
         public async Task<IActionResult> ConfirmAccountAsync([FromBody] ConfirmAccountRequest request)
         {
-            var command = new ConfirmAccountCommand { Token = request.Token };
+            // Solo le pasamos el token crudo
+            var command = new ConfirmAccountCommand { userName = request.userName, Token = request.Token };
             var response = await _mediator.Send(command);
 
             if (response.HasError)
@@ -55,7 +56,8 @@ namespace ArtemisBank.WebApi.Controllers.v1
             var command = new ForgotPasswordCommand
             {
                 UserName = request.UserName,
-                Origin = Request.Headers["origin"].ToString() ?? "https://localhost"
+                // Le pasamos "api" para que el servicio envíe el correo en formato Token y no Link
+                Origin = "api"
             };
             var response = await _mediator.Send(command);
 
@@ -71,7 +73,7 @@ namespace ArtemisBank.WebApi.Controllers.v1
         {
             var command = new ResetPasswordCommand
             {
-                UserId = request.UserId,
+                UserName = request.UserName, // Puede ser el UserName según actualizamos en CredentialRecoveryService
                 Token = request.Token,
                 Password = request.Password,
                 ConfirmPassword = request.ConfirmPassword

@@ -2,19 +2,18 @@
 using Application.DTOs.User;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
-using AutoMapper; // Inyectamos AutoMapper
+using AutoMapper;
 using Core.Application.Interfaces.Identiti;
-using Domain.ValueObjects;
 using Identity.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
+using System;
+using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Identity.Services
 {
-    /// <summary>
-    /// Servicio responsable de las operaciones CRUD de escritura sobre las cuentas de usuario.
-    /// </summary>
     public class UserManagementService : IUserManagementService
     {
         private readonly UserManager<ApplicationUser> _userManager;
@@ -52,10 +51,10 @@ namespace Identity.Services
 
             user.EmailConfirmed = false;
 
-            if (saveDto.Role == "Administrador" || saveDto.Role == "Desarrollador")
+            if (saveDto.Role == "Administrador" || saveDto.Role == "Cajero")
             {
                 user.IsActiveAccount = true;
-                user.EmailConfirmed = true; // Para que no necesite correo de activación
+                user.EmailConfirmed = true;
             }
             else
             {
@@ -67,16 +66,17 @@ namespace Identity.Services
             {
                 await _userManager.AddToRoleAsync(user, saveDto.Role);
 
-                // Solo enviamos correo si NO es admin/desarrollador (porque no requieren correo de activación)
-                if (saveDto.Role != "Administrador" && saveDto.Role != "Desarrollador")
+                if (saveDto.Role != "Administrador" && saveDto.Role != "Cajero")
                 {
-                    string verificationUri = await GetVerificationEmailUriAsync(user, origin);
+                    string verificationData = await GetVerificationDataAsync(user, origin);
 
                     await _emailService.SendAsync(new EmailRequestDto()
                     {
                         To = saveDto.Email,
-                        Subject = "Email verification",
-                        HtmlBody = _emailService.HtmlBodyCreateDefault(user.UserName, verificationUri)
+                        Subject = "Verificar Cuenta",
+                        HtmlBody = origin.ToLower() == "api"
+                                   ? _emailService.HtmlBodyCreateForApi(user.UserName, verificationData)
+                                   : _emailService.HtmlBodyCreateDefault(user.UserName, verificationData)
                     });
                 }
 
@@ -94,8 +94,8 @@ namespace Identity.Services
         public async Task<ResponseDto> UpdateUserAsync(UserUpdateWriteDto saveDto, string origin)
         {
             ResponseDto responseDto = new() { HasError = false };
-
             var user = await _userManager.FindByNameAsync(saveDto.UserName);
+
             if (user == null)
             {
                 responseDto.HasError = true;
@@ -106,10 +106,7 @@ namespace Identity.Services
             _mapper.Map(saveDto, user);
 
             var result = await _userManager.UpdateAsync(user);
-            if (result.Succeeded)
-            {
-                return responseDto;
-            }
+            if (result.Succeeded) return responseDto;
             else
             {
                 responseDto.HasError = true;
@@ -135,18 +132,23 @@ namespace Identity.Services
         }
 
         #region Private Methods
-        private async Task<string> GetVerificationEmailUriAsync(ApplicationUser user, string origin)
+        private async Task<string> GetVerificationDataAsync(ApplicationUser user, string origin)
         {
             var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
             token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
-            var route = "Account/ActivateAccount";
-            var completeUrl = new Uri(string.Concat($"{origin}/", route));
-
-            var verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(completeUrl.ToString(), "userId", user.Id);
-            verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(verificationUri, "token", token);
-
-            return verificationUri;
+            if (origin.ToLower() == "api")
+            {
+                return token;
+            }
+            else
+            {
+                var route = "Account/ActivateAccount";
+                var completeUrl = new Uri(string.Concat($"{origin}/", route));
+                var verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(completeUrl.ToString(), "userId", user.Id);
+                verificationUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(verificationUri, "token", token);
+                return verificationUri;
+            }
         }
         #endregion
     }

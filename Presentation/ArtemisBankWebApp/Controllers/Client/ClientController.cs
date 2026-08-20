@@ -42,9 +42,9 @@ namespace ArtemisBankWebApp.Controllers.Client
             var allLoans = await _loanReadRepo.GetAllAsync();
 
             ViewBag.ClientName = $"{currentUser.FirstName} {currentUser.LastName}";
-            ViewBag.MyAccounts = allAccounts.Where(a => a.ClientId == currentUser.Id && a.Status == "Activa").ToList();
-            ViewBag.MyCards = allCards.Where(c => c.ClientId == currentUser.Id && c.Status == "Activa").ToList();
-            ViewBag.MyLoans = allLoans.Where(l => l.ClientId == currentUser.Id && l.Status == "Activo").ToList();
+            ViewBag.MyAccounts = allAccounts.Where(a => a.ClientId == currentUser.id && a.Status == "Activa").ToList();
+            ViewBag.MyCards = allCards.Where(c => c.ClientId == currentUser.id && c.Status == "Activa").ToList();
+            ViewBag.MyLoans = allLoans.Where(l => l.ClientId == currentUser.id && l.Status == "Activo").ToList();
 
             return View();
         }

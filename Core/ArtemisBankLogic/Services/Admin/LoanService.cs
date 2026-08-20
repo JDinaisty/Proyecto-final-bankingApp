@@ -7,6 +7,9 @@ using ArtemisBankLogic.Interfaces.Services.Admin;
 using ArtemisBankLogic.ViewModels.LoanVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services.Admin
 {
@@ -117,7 +120,7 @@ namespace ArtemisBankLogic.Services.Admin
             };
 
             decimal pendingCapital = vm.CapitalAmount;
-            DateTime nextDueDate = DateTime.Today.AddMonths(1);
+            DateTime nextDueDate = DateTime.UtcNow.Date.AddDays(1);
 
             for (int i = 1; i <= n; i++)
             {
@@ -150,7 +153,6 @@ namespace ArtemisBankLogic.Services.Admin
                 nextDueDate = nextDueDate.AddMonths(1);
             }
 
-            // Uso del Transaction Processor
             await _transactionProcessor.CreateLoanAsync(newLoan);
             await _transactionProcessor.UpdateSavingsAccountBalanceAsync(mainAccount.Id, vm.CapitalAmount, isCredit: true);
 
@@ -197,13 +199,22 @@ namespace ArtemisBankLogic.Services.Admin
         {
             var response = new ResponseDto { HasError = false };
 
-            var allLoans = await _loanReadRepo.GetAllAsync();
-            var loan = allLoans.FirstOrDefault(l => l.Id == loanId);
+            var loansWithQuotas = await _loanReadRepo.GetAllAsync(l => l.Id == loanId, "AmortizationQuotas");
+            var loan = loansWithQuotas.FirstOrDefault();
 
             if (loan == null)
             {
                 response.HasError = true;
-                response.Error = "El préstamo seleccionado no existe.";
+                response.Error = "NOT_FOUND";
+                return response;
+            }
+
+            var loanQuotas = loan.AmortizationQuotas.OrderBy(q => q.InstallmentNumber).ToList();
+
+            if (loan == null)
+            {
+                response.HasError = true;
+                response.Error = "NOT_FOUND";
                 return response;
             }
 
@@ -221,18 +232,21 @@ namespace ArtemisBankLogic.Services.Admin
                 return response;
             }
 
-            var allQuotas = await _quotaReadRepo.GetAllAsync();
-            loan.AmortizationQuotas = allQuotas.Where(q => q.LoanId == loanId).ToList();
+            if (!loanQuotas.Any())
+            {
+                response.HasError = true;
+                response.Error = "El préstamo no tiene cuotas de amortización registradas.";
+                return response;
+            }
 
-            var futurePendingQuotas = loan.AmortizationQuotas
-                .Where(q => q.PaymentStatus == "Pendiente" && q.DueDate > DateTime.Today)
-                .OrderBy(q => q.InstallmentNumber)
+            var futurePendingQuotas = loanQuotas
+                .Where(q => q.PaymentStatus.Equals("Pendiente", StringComparison.OrdinalIgnoreCase))
                 .ToList();
 
             if (!futurePendingQuotas.Any())
             {
                 response.HasError = true;
-                response.Error = "No existen cuotas futuras pendientes para recalcular.";
+                response.Error = "No existen cuotas pendientes para recalcular.";
                 return response;
             }
 
@@ -258,7 +272,6 @@ namespace ArtemisBankLogic.Services.Admin
                     newMonthlyInstallment = capitalForMonth + interestForMonth;
                 }
 
-                // Uso del Transaction Processor
                 await _transactionProcessor.UpdateAmortizationQuotaAsync(quota.Id, q =>
                 {
                     q.InstallmentAmount = newMonthlyInstallment;
@@ -271,10 +284,9 @@ namespace ArtemisBankLogic.Services.Admin
                 newTotalPendingAmount += newMonthlyInstallment;
             }
 
-            var untouchedQuotas = loan.AmortizationQuotas.Except(futurePendingQuotas).ToList();
+            var untouchedQuotas = loanQuotas.Except(futurePendingQuotas).ToList();
             decimal newPendingAmount = untouchedQuotas.Sum(q => q.PendingInstallmentAmount) + newTotalPendingAmount;
 
-            // Uso del Transaction Processor
             await _transactionProcessor.UpdateLoanInterestRateAsync(loan.Id, newRate, newPendingAmount);
 
             try

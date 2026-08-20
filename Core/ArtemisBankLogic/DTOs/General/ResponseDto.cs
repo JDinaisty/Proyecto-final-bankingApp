@@ -16,5 +16,6 @@
     public class ResponseDto<T> : ResponseDto
     {
         public T? Data { get; set; }
+        public object FirstName { get; internal set; }
     }
 }
