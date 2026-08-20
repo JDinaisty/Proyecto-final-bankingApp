@@ -1,15 +1,16 @@
-﻿using Moq;
-using System.Linq.Expressions;
-using System.Runtime.CompilerServices;
-using ArtemisBankLogic.Services;
-using ArtemisBankLogic.ViewModels.CashierTransactionVM;
-using Application.Interfaces.Generics;
-using Core.Domain.Entities;
-using Core.Application.Interfaces.Identity;
+﻿using Application.Interfaces.Generics;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
-using Core.Application.DTOs.User;
 using ArtemisBankLogic.Interfaces.Services; // Necesario para ITransactionProcessingService
+using ArtemisBankLogic.Services;
+using ArtemisBankLogic.ViewModels.CashierTransactionVM;
+using Core.Application.DTOs.User;
+using Core.Application.Interfaces.Identity;
+using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
+using Moq;
+using System.Linq.Expressions;
+using System.Runtime.CompilerServices;
 
 namespace ArtemisBank.Tests.Services.Cashier
 {
@@ -19,6 +20,7 @@ namespace ArtemisBank.Tests.Services.Cashier
         private readonly Mock<IGenericReadRepository<CreditCard>> _mockCreditCardReadRepo;
         private readonly Mock<ITransactionProcessingService> _mockTransactionProcessor;
         private readonly Mock<IUserQueriesService> _mockUserQueriesService;
+        private readonly Mock<ILogger<CashierCreditCardPaymentService>> _mockLogger;
         private readonly Mock<IEmailService> _mockEmailService;
 
         private readonly CashierCreditCardPaymentService _service;
@@ -30,6 +32,7 @@ namespace ArtemisBank.Tests.Services.Cashier
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
             _mockUserQueriesService = new Mock<IUserQueriesService>();
             _mockEmailService = new Mock<IEmailService>();
+            _mockLogger = new Mock<ILogger<CashierCreditCardPaymentService>>();
 
             // CORRECCIÓN: El constructor del servicio real usa TransactionProcessingService 
             // en lugar de inyectar WriteRepos múltiples veces.
@@ -38,7 +41,8 @@ namespace ArtemisBank.Tests.Services.Cashier
                 _mockCreditCardReadRepo.Object,
                 _mockUserQueriesService.Object,
                 _mockEmailService.Object,
-                _mockTransactionProcessor.Object
+                _mockTransactionProcessor.Object,
+                _mockLogger.Object
             );
         }
 

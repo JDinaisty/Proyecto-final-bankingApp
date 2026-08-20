@@ -38,7 +38,7 @@
                             {
                                 <tr>
                                     <td class="text-center">
-                                        <input type="radio" asp-for="ClientId" value="@client.Id" class="form-check-input" required>
+                                        <input type="radio" asp-for="ClientId" value="@client.id" class="form-check-input" required>
                                     </td>
                                     <td>@client.Identification</td>
                                     <td>@client.FullName</td>
@@ -67,7 +67,7 @@
                 <label asp-for="InitialBalance" class="form-label fw-bold"></label>
                 <div class="input-group">
                     <span class="input-group-text">RD$</span>
-                    <input asp-for="InitialBalance" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                    <input asp-for="InitialBalance" type="number" step="0.01" min="0.00" class="form-control" placeholder="0.00" />
                 </div>
                 <span asp-validation-for="InitialBalance" class="text-danger"></span>
                 <small class="text-muted">Si el balance es mayor a RD$ 0.00, se registrará una transacción de tipo CRÉDITO.</small>

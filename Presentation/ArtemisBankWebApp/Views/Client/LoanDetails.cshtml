@@ -1,0 +1,52 @@
+﻿@model Core.Domain.Entities.Loan
+@{
+    ViewData["Title"] = "Tabla de Amortización";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Préstamo N° <span class="font-monospace">@Model?.LoanNumber</span></h2>
+        <a asp-action="Index" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Volver atrás</a>
+    </div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Capital Aprobado:</strong> RD$ @Model?.CapitalAmount.ToString("N2")</div>
+                <div class="col-md-4"><strong>Deuda Pendiente:</strong> <span class="text-danger fw-bold">RD$ @Model?.PendingAmount.ToString("N2")</span></div>
+                <div class="col-md-4"><strong>Tasa Anual:</strong> @Model?.AnnualInterestRate%</div>
+            </div>
+            <hr />
+            <table class="table table-bordered table-striped align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>N° Cuota</th>
+                        <th>Vencimiento</th>
+                        <th>Valor Cuota</th>
+                        <th>Capital</th>
+                        <th>Interés</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.AmortizationQuotas != null)
+                    {
+                        foreach (var q in Model.AmortizationQuotas.OrderBy(q => q.InstallmentNumber))
+                        {
+                            <tr>
+                                <td>@q.InstallmentNumber</td>
+                                <td>@q.DueDate.ToString("dd/MM/yyyy")</td>
+                                <td>RD$ @q.InstallmentAmount.ToString("N2")</td>
+                                <td>RD$ @q.CapitalAmount.ToString("N2")</td>
+                                <td>RD$ @q.InterestAmount.ToString("N2")</td>
+                                <td>
+                                    <span class="badge @(q.PaymentStatus == "Pagada" ? "bg-success" : "bg-warning text-dark")">
+                                        @q.PaymentStatus
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

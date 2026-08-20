@@ -8,6 +8,7 @@ using ArtemisBankLogic.ViewModels.ClientTransactionVM;
 using Core.Application.DTOs.User;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -27,6 +28,7 @@ namespace ArtemisBank.Tests.Services.Client
         private readonly Mock<IUserQueriesService> _mockUserQueriesService;
         private readonly Mock<IEmailService> _mockEmailService;
         private readonly Mock<ITransactionProcessingService> _mockTransactionProcessor;
+        private readonly Mock<ILogger<ClientTransactionService>> _mockLogger;
 
         private readonly ClientTransactionService _service;
 
@@ -40,6 +42,8 @@ namespace ArtemisBank.Tests.Services.Client
             _mockUserQueriesService = new Mock<IUserQueriesService>();
             _mockEmailService = new Mock<IEmailService>();
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
+            _mockLogger = new Mock<ILogger<ClientTransactionService>>();
+
 
             // CORRECCIÓN: Firma exacta de 8 argumentos del constructor real de ClientTransactionService
             _service = new ClientTransactionService(
@@ -50,7 +54,8 @@ namespace ArtemisBank.Tests.Services.Client
                 _mockBeneficiaryReadRepo.Object,
                 _mockUserQueriesService.Object,
                 _mockEmailService.Object,
-                _mockTransactionProcessor.Object
+                _mockTransactionProcessor.Object,
+                _mockLogger.Object
             );
         }
 

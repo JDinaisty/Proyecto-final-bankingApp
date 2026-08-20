@@ -82,7 +82,7 @@ namespace ArtemisBankLogic.Services.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener las cuentas de ahorro.");
+                _logger.LogError(ex, "Error al obtener el listado de cuentas de ahorro.");
                 return new ResponseDto<IReadOnlyList<SavingsAccountViewModel>> { HasError = true, Error = "Error interno al consultar las cuentas." };
             }
         }
@@ -115,150 +115,141 @@ namespace ArtemisBankLogic.Services.Admin
 
         public async Task<ResponseDto> AssignSecondaryAccountAsync(SavingsAccountSaveViewModel vm, string adminUserName)
         {
-            var response = new ResponseDto { HasError = false };
-
-            var clientR = await _userQueriesService.GetByIdAsync(vm.ClientId);
-            var client = clientR.Data;
-            if (client == null || !client.IsActive)
+            try
             {
-                response.HasError = true;
-                response.Error = "Solo se puede asignar cuentas de ahorro a clientes activos.";
-                return response;
-            }
+                var response = new ResponseDto { HasError = false };
 
-            var allSavings = await _savingsReadRepo.GetAllAsync();
-            var hasActivePrincipal = allSavings.Any(s => s.ClientId == vm.ClientId && s.Type == "Principal" && s.Status == "Activa");
+                var clientR = await _userQueriesService.GetByIdAsync(vm.ClientId);
+                var client = clientR.Data;
+                if (client == null || !client.IsActive)
+                {
+                    return new ResponseDto { HasError = true, Error = "Solo se puede asignar cuentas de ahorro a clientes activos." };
+                }
 
-            if (!hasActivePrincipal)
-            {
-                response.HasError = true;
-                response.Error = "El cliente debe tener una cuenta de ahorro principal activa antes de asignarle una cuenta secundaria.";
-                return response;
-            }
+                var allSavings = await _savingsReadRepo.GetAllAsync();
+                var hasActivePrincipal = allSavings.Any(s => s.ClientId == vm.ClientId && s.Type == "Principal" && s.Status == "Activa");
 
-            var newAccount = new SavingsAccount
-            {
-                Id = Guid.NewGuid(),
-                AccountNumber = await GenerateUnique9DigitNumberAsync(),
-                Balance = vm.InitialBalance,
-                Type = "Secundaria",
-                Status = "Activa",
-                ClientId = vm.ClientId,
-                CreatedAt = DateTime.UtcNow,
-                IsActive = true
-            };
+                if (!hasActivePrincipal)
+                {
+                    return new ResponseDto { HasError = true, Error = "El cliente debe tener una cuenta de ahorro principal activa antes de asignarle una cuenta secundaria." };
+                }
 
-            await _transactionProcessor.CreateSavingsAccountAsync(newAccount);
-
-            if (vm.InitialBalance > 0)
-            {
-                var initialTx = new Transaction
+                var newAccount = new SavingsAccount
                 {
                     Id = Guid.NewGuid(),
-                    TransactionDate = DateTime.UtcNow,
-                    Amount = vm.InitialBalance,
-                    TransactionType = "CRÉDITO",
-                    Origin = "APERTURA DE CUENTA",
-                    Beneficiary = newAccount.AccountNumber,
-                    Status = "APROBADA",
-                    SavingsAccountId = newAccount.Id,
+                    AccountNumber = await GenerateUnique9DigitNumberAsync(),
+                    Balance = vm.InitialBalance,
+                    Type = "Secundaria",
+                    Status = "Activa",
+                    ClientId = vm.ClientId,
                     CreatedAt = DateTime.UtcNow,
                     IsActive = true
                 };
-                await _transactionProcessor.CreateTransactionAsync(initialTx);
-            }
 
-            response.Error = "Cuenta secundaria asignada correctamente.";
-            return response;
+                await _transactionProcessor.CreateSavingsAccountAsync(newAccount);
+
+                if (vm.InitialBalance > 0)
+                {
+                    var initialTx = new Transaction
+                    {
+                        Id = Guid.NewGuid(),
+                        TransactionDate = DateTime.UtcNow,
+                        Amount = vm.InitialBalance,
+                        TransactionType = "CRÉDITO",
+                        Origin = "APERTURA DE CUENTA",
+                        Beneficiary = newAccount.AccountNumber,
+                        Status = "APROBADA",
+                        SavingsAccountId = newAccount.Id,
+                        CreatedAt = DateTime.UtcNow,
+                        IsActive = true
+                    };
+                    await _transactionProcessor.CreateTransactionAsync(initialTx);
+                }
+
+                _logger.LogInformation("Asignación de producto financiero. Cuenta secundaria {AccountNumber} asignada al cliente {ClientId} con balance inicial {Balance}. Admin: {AdminUser}",
+                    newAccount.AccountNumber, vm.ClientId, vm.InitialBalance, adminUserName);
+
+                response.Error = "Cuenta secundaria asignada correctamente.";
+                return response;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error al intentar asignar cuenta secundaria al cliente {ClientId}", vm.ClientId);
+                return new ResponseDto { HasError = true, Error = "Ocurrió un error inesperado al procesar la creación de la cuenta." };
+            }
         }
 
         public async Task<ResponseDto> CancelAccountAsync(Guid accountId)
         {
-            var response = new ResponseDto { HasError = false };
-
-            var allSavings = await _savingsReadRepo.GetAllAsync();
-            var accountToCancel = allSavings.FirstOrDefault(a => a.Id == accountId);
-
-            if (accountToCancel == null)
+            try
             {
-                response.HasError = true;
-                response.Error = "La cuenta seleccionada no existe.";
-                return response;
-            }
+                var response = new ResponseDto { HasError = false };
 
-            if (accountToCancel.Status == "Cancelada")
-            {
-                response.HasError = true;
-                response.Error = "La cuenta seleccionada ya se encuentra cancelada.";
-                return response;
-            }
+                var allSavings = await _savingsReadRepo.GetAllAsync();
+                var accountToCancel = allSavings.FirstOrDefault(a => a.Id == accountId);
 
-            if (accountToCancel.Type == "Principal")
-            {
-                response.HasError = true;
-                response.Error = "Las cuentas principales no pueden ser canceladas.";
-                return response;
-            }
+                if (accountToCancel == null) return new ResponseDto { HasError = true, Error = "La cuenta seleccionada no existe." };
+                if (accountToCancel.Status == "Cancelada") return new ResponseDto { HasError = true, Error = "La cuenta seleccionada ya se encuentra cancelada." };
+                if (accountToCancel.Type == "Principal") return new ResponseDto { HasError = true, Error = "Las cuentas principales no pueden ser canceladas." };
 
-            var principalAccount = allSavings.FirstOrDefault(s => s.ClientId == accountToCancel.ClientId && s.Type == "Principal" && s.Status == "Activa");
+                var principalAccount = allSavings.FirstOrDefault(s => s.ClientId == accountToCancel.ClientId && s.Type == "Principal" && s.Status == "Activa");
 
-            if (principalAccount == null)
-            {
-                response.HasError = true;
-                response.Error = "No es posible cancelar la cuenta porque el cliente no tiene una cuenta principal activa para recibir los fondos.";
-                return response;
-            }
-
-            if (accountToCancel.Balance > 0)
-            {
-                decimal transferAmount = accountToCancel.Balance;
-
-                var debitTx = new Transaction
+                if (principalAccount == null)
                 {
-                    Id = Guid.NewGuid(),
-                    TransactionDate = DateTime.UtcNow,
-                    Amount = transferAmount,
-                    TransactionType = "DÉBITO",
-                    Origin = accountToCancel.AccountNumber,
-                    Beneficiary = principalAccount.AccountNumber,
-                    Status = "APROBADA",
-                    SavingsAccountId = accountToCancel.Id,
-                    CreatedAt = DateTime.UtcNow,
-                    IsActive = true
-                };
+                    return new ResponseDto { HasError = true, Error = "No es posible cancelar la cuenta porque el cliente no tiene una cuenta principal activa para recibir los fondos." };
+                }
 
-                var creditTx = new Transaction
+                if (accountToCancel.Balance > 0)
                 {
-                    Id = Guid.NewGuid(),
-                    TransactionDate = DateTime.UtcNow,
-                    Amount = transferAmount,
-                    TransactionType = "CRÉDITO",
-                    Origin = accountToCancel.AccountNumber,
-                    Beneficiary = principalAccount.AccountNumber,
-                    Status = "APROBADA",
-                    SavingsAccountId = principalAccount.Id,
-                    CreatedAt = DateTime.UtcNow,
-                    IsActive = true
-                };
+                    decimal transferAmount = accountToCancel.Balance;
 
-                await _transactionProcessor.CreateTransactionAsync(debitTx);
-                await _transactionProcessor.CreateTransactionAsync(creditTx);
+                    var debitTx = new Transaction
+                    {
+                        Id = Guid.NewGuid(),
+                        TransactionDate = DateTime.UtcNow,
+                        Amount = transferAmount,
+                        TransactionType = "DÉBITO",
+                        Origin = accountToCancel.AccountNumber,
+                        Beneficiary = principalAccount.AccountNumber,
+                        Status = "APROBADA",
+                        SavingsAccountId = accountToCancel.Id,
+                        CreatedAt = DateTime.UtcNow,
+                        IsActive = true
+                    };
+                    var creditTx = new Transaction
+                    {
+                        Id = Guid.NewGuid(),
+                        TransactionDate = DateTime.UtcNow,
+                        Amount = transferAmount,
+                        TransactionType = "CRÉDITO",
+                        Origin = accountToCancel.AccountNumber,
+                        Beneficiary = principalAccount.AccountNumber,
+                        Status = "APROBADA",
+                        SavingsAccountId = principalAccount.Id,
+                        CreatedAt = DateTime.UtcNow,
+                        IsActive = true
+                    };
 
-                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(principalAccount.Id, transferAmount, isCredit: true);
+                    await _transactionProcessor.CreateTransactionAsync(debitTx);
+                    await _transactionProcessor.CreateTransactionAsync(creditTx);
+
+                    await _transactionProcessor.UpdateSavingsAccountBalanceAsync(principalAccount.Id, transferAmount, isCredit: true);
+                }
+
+                await _transactionProcessor.UpdateSavingsAccountBalanceAsync(accountToCancel.Id, accountToCancel.Balance, isCredit: false);
+                await _transactionProcessor.CancelSavingsAccountAsync(accountToCancel.Id);
+
+                _logger.LogInformation("Cancelación de producto financiero. Cuenta de ahorro secundaria {AccountNumber} (ID: {AccountId}) cancelada exitosamente para el cliente {ClientId}.",
+                    accountToCancel.AccountNumber, accountToCancel.Id, accountToCancel.ClientId);
+
+                response.Error = "Cuenta cancelada exitosamente.";
+                return response;
             }
-
-            // Para llevar el balance a 0 y cambiar el estado (usamos el mismo método modificando isCredit=false por el total del balance para que llegue a 0)
-            await _transactionProcessor.UpdateSavingsAccountBalanceAsync(accountToCancel.Id, accountToCancel.Balance, isCredit: false);
-
-            // Ya que el processor de transacciones es genérico, para cambiar el estado agregaremos un método específico o mantenemos un repo directo. 
-            // Para mantenerlo estricto: la cancelación final debe hacerse vía un IGenericWriteRepo<SavingsAccount> si el TransactionProcessor no tiene un método `CancelAccount`
-            // Por brevedad, si puedes inyectarlo, úsalo, o agrega `CancelSavingsAccountAsync(Guid id)` al ITransactionProcessingService.
-
-            // Asumiendo que has añadido al ITransactionProcessingService:
-            await _transactionProcessor.CancelSavingsAccountAsync(accountToCancel.Id);
-
-            response.Error = "Cuenta cancelada exitosamente.";
-            return response;
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error crítico al intentar cancelar la cuenta de ahorro {AccountId}.", accountId);
+                return new ResponseDto { HasError = true, Error = "Error interno al intentar cancelar la cuenta." };
+            }
         }
 
         private async Task<string> GenerateUnique9DigitNumberAsync()

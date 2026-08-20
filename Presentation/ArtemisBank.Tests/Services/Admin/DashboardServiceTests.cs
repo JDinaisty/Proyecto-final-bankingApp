@@ -1,15 +1,16 @@
-﻿using Xunit;
+﻿using Application.Interfaces.Generics;
+using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Services.Admin;
+using Core.Application.DTOs.User;
+using Core.Application.Interfaces.Identity;
+using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
-using ArtemisBankLogic.Services.Admin;
-using Application.Interfaces.Generics;
-using Core.Domain.Entities;
-using Core.Application.Interfaces.Identity;
-using Core.Application.DTOs.User;
-using ArtemisBankLogic.DTOs.General;
+using Xunit;
 
 namespace ArtemisBank.Tests.Services.Admin
 {
@@ -20,6 +21,7 @@ namespace ArtemisBank.Tests.Services.Admin
         private readonly Mock<IGenericReadRepository<SavingsAccount>> _mockSavingsRepo;
         private readonly Mock<IGenericReadRepository<Loan>> _mockLoanRepo;
         private readonly Mock<IGenericReadRepository<CreditCard>> _mockCreditCardRepo;
+        private readonly Mock<ILogger<DashboardService>> _mockLogger;
 
         private readonly DashboardService _service;
 
@@ -30,13 +32,15 @@ namespace ArtemisBank.Tests.Services.Admin
             _mockSavingsRepo = new Mock<IGenericReadRepository<SavingsAccount>>();
             _mockLoanRepo = new Mock<IGenericReadRepository<Loan>>();
             _mockCreditCardRepo = new Mock<IGenericReadRepository<CreditCard>>();
+            _mockLogger = new Mock<ILogger<DashboardService>>();
 
             _service = new DashboardService(
                 _mockTransactionRepo.Object,
                 _mockUserQueriesService.Object,
                 _mockSavingsRepo.Object,
                 _mockLoanRepo.Object,
-                _mockCreditCardRepo.Object
+                _mockCreditCardRepo.Object,
+                _mockLogger.Object
             );
         }
 

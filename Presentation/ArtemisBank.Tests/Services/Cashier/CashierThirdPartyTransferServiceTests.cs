@@ -8,6 +8,7 @@ using ArtemisBankLogic.ViewModels.CashierTransactionVM;
 using Core.Application.DTOs.User;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -23,6 +24,7 @@ namespace ArtemisBank.Tests.Services.Cashier
         private readonly Mock<ITransactionProcessingService> _mockTransactionProcessor;
         private readonly Mock<IUserQueriesService> _mockUserQueriesService;
         private readonly Mock<IEmailService> _mockEmailService;
+        private readonly Mock<ILogger<CashierThirdPartyTransferService>> _mockLogger;
 
         private readonly CashierThirdPartyTransferService _service;
 
@@ -32,13 +34,15 @@ namespace ArtemisBank.Tests.Services.Cashier
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
             _mockUserQueriesService = new Mock<IUserQueriesService>();
             _mockEmailService = new Mock<IEmailService>();
+            _mockLogger = new Mock<ILogger<CashierThirdPartyTransferService>>();
 
             // Ajustado al constructor real de 4 argumentos de CashierThirdPartyTransferService
             _service = new CashierThirdPartyTransferService(
                 _mockSavingsReadRepo.Object,
                 _mockUserQueriesService.Object,
                 _mockEmailService.Object,
-                _mockTransactionProcessor.Object
+                _mockTransactionProcessor.Object,
+                _mockLogger.Object
             );
         }
 

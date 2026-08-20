@@ -160,11 +160,11 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Cancel(Guid id)
+        public async Task<IActionResult> Cancel(Guid cardId)
         {
             try
             {
-                var response = await _creditCardService.CancelAsync(id);
+                var response = await _creditCardService.CancelAsync(cardId);
                 if (response.HasError)
                 {
                     TempData["ErrorMessage"] = response.Error;

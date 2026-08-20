@@ -11,7 +11,7 @@
 
         <div class="mb-3">
             <label asp-for="AnnualInterestRate"></label>
-            <input asp-for="AnnualInterestRate" type="number" step="0.01" class="form-control" />
+            <input asp-for="AnnualInterestRate" type="number" step="0.01" min="0.01" class="form-control" />
             <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
         </div>
 

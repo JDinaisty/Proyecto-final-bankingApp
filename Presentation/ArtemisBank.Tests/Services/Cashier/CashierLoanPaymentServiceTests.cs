@@ -1,19 +1,20 @@
-﻿using Xunit;
+﻿using Application.DTOs;
+using Application.Interfaces.Generics;
+using Application.Interfaces.Services;
+using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.Services;
+using ArtemisBankLogic.ViewModels.LoanVM;
+using Core.Application.DTOs.User;
+using Core.Application.Interfaces.Identity;
+using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
-using ArtemisBankLogic.Services;
-using Application.Interfaces.Generics;
-using Core.Domain.Entities;
-using Core.Application.Interfaces.Identity;
-using Application.Interfaces.Services;
-using ArtemisBankLogic.ViewModels.LoanVM;
-using ArtemisBankLogic.DTOs.General;
-using Core.Application.DTOs.User;
-using Application.DTOs;
-using ArtemisBankLogic.Interfaces.Services;
+using Xunit;
 
 namespace ArtemisBank.Tests.Services.Cashier
 {
@@ -25,6 +26,7 @@ namespace ArtemisBank.Tests.Services.Cashier
         private readonly Mock<IEmailService> _mockEmailService;
         private readonly Mock<ITransactionProcessingService> _mockTransactionProcessor;
         private readonly CashierLoanPaymentService _service;
+        private readonly Mock<ILogger<CashierLoanPaymentService>> _mockLogger;
 
         public CashierLoanPaymentServiceTests()
         {
@@ -33,13 +35,15 @@ namespace ArtemisBank.Tests.Services.Cashier
             _mockUserQueriesService = new Mock<IUserQueriesService>();
             _mockEmailService = new Mock<IEmailService>();
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
+            _mockLogger = new Mock<ILogger<CashierLoanPaymentService>>();
 
             _service = new CashierLoanPaymentService(
                 _mockSavingsReadRepo.Object,
                 _mockLoanReadRepo.Object,
                 _mockUserQueriesService.Object,
                 _mockEmailService.Object,
-                _mockTransactionProcessor.Object
+                _mockTransactionProcessor.Object,
+                _mockLogger.Object
             );
         }
 

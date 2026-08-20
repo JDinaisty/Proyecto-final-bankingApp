@@ -60,7 +60,7 @@ namespace ArtemisBankWebApp.Controllers.Client
             }
 
             TempData["SuccessMessage"] = "Avance de efectivo realizado exitosamente.";
-            return RedirectToAction("Index", "Home"); // Redirige al Home del Cliente
+            return RedirectToAction("Index", "Client"); // Redirige al Home del Cliente
         }
 
         private async Task LoadDropdownsAsync()

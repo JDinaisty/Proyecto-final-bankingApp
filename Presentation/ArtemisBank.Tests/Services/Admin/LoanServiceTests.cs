@@ -1,19 +1,20 @@
-﻿using Xunit;
+﻿using Application.DTOs;
+using Application.Interfaces.Generics;
+using Application.Interfaces.Services;
+using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services;
+using ArtemisBankLogic.Services.Admin;
+using ArtemisBankLogic.ViewModels.LoanVM;
+using Core.Application.DTOs.User;
+using Core.Application.Interfaces.Identity;
+using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
-using ArtemisBankLogic.Services.Admin;
-using ArtemisBankLogic.ViewModels.LoanVM;
-using Application.Interfaces.Generics;
-using Core.Domain.Entities;
-using Core.Application.Interfaces.Identity;
-using Application.Interfaces.Services;
-using ArtemisBankLogic.DTOs.General;
-using Core.Application.DTOs.User;
-using Application.DTOs;
-using ArtemisBankLogic.Interfaces.Services;
+using Xunit;
 
 namespace ArtemisBank.Tests.Services.Admin
 {
@@ -27,6 +28,7 @@ namespace ArtemisBank.Tests.Services.Admin
         private readonly Mock<IUserQueriesService> _mockUserQueriesService;
         private readonly Mock<IEmailService> _mockEmailService;
         private readonly Mock<ITransactionProcessingService> _mockTransactionProcessor;
+        private readonly Mock<ILogger<LoanService>> _mockLogger;
 
         private readonly LoanService _service;
 
@@ -40,6 +42,7 @@ namespace ArtemisBank.Tests.Services.Admin
             _mockUserQueriesService = new Mock<IUserQueriesService>();
             _mockEmailService = new Mock<IEmailService>();
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
+            _mockLogger = new Mock<ILogger<LoanService>>();
 
             // CORRECCIÓN: Firma exacta de 8 argumentos del constructor real de LoanService
             _service = new LoanService(
@@ -50,7 +53,8 @@ namespace ArtemisBank.Tests.Services.Admin
                 _mockQuotaWriteRepo.Object,
                 _mockUserQueriesService.Object,
                 _mockEmailService.Object,
-                _mockTransactionProcessor.Object
+                _mockTransactionProcessor.Object,
+                _mockLogger.Object
             );
         }
 

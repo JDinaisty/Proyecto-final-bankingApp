@@ -212,7 +212,14 @@ namespace ArtemisBank.Tests.Services.Admin
         public async Task UpdateLimitAsync_ShouldUpdate_WhenValid()
         {
             var cardId = Guid.NewGuid();
-            var card = new CreditCard { Id = cardId, CreditLimit = 50000m, CurrentDebt = 10000m, Status = "Activa" };
+            var card = new CreditCard
+            {
+                Id = cardId,
+                CurrentDebt = 0, // No tiene deuda
+                Status = "Activa",
+                CardNumber = "1234567890123456", // <--- ¡ESTO ES VITAL!
+                ClientId = Guid.NewGuid()
+            };
             var vm = new CreditCardUpdateLimitViewModel { Id = cardId, CreditLimit = 70000m };
 
             _mockCardReadRepo.Setup(r => r.GetFirstOrDefaultAsync(It.IsAny<Expression<Func<CreditCard, bool>>>(), It.IsAny<string[]>()))
@@ -248,7 +255,14 @@ namespace ArtemisBank.Tests.Services.Admin
         public async Task CancelAsync_ShouldCancelCard_WhenNoDebt()
         {
             var cardId = Guid.NewGuid();
-            var card = new CreditCard { Id = cardId, CurrentDebt = 0m, Status = "Activa" };
+            var card = new CreditCard
+            {
+                Id = cardId,
+                CurrentDebt = 0, // No tiene deuda
+                Status = "Activa",
+                CardNumber = "1234567890123456", // <--- ¡ESTO ES VITAL!
+                ClientId = Guid.NewGuid()
+            };
 
             _mockCardReadRepo.Setup(r => r.GetFirstOrDefaultAsync(It.IsAny<Expression<Func<CreditCard, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(card);

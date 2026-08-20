@@ -1,10 +1,11 @@
 ﻿@{
     ViewData["Title"] = "Mi Banca - Inicio";
     var accounts = ViewBag.MyAccounts as List<Core.Domain.Entities.SavingsAccount>;
+    var cards = ViewBag.MyCards as List<Core.Domain.Entities.CreditCard>;
+    var loans = ViewBag.MyLoans as List<Core.Domain.Entities.Loan>;
 }
 
 <div class="container mt-4">
-    <!-- Mensajes de Éxito al hacer transferencias -->
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
@@ -45,20 +46,33 @@
         </div>
     </div>
 
-    <!-- Resumen de Cuentas (Solo para que no se vea vacío) -->
-    <h5 class="fw-bold mb-3">Mis Cuentas de Ahorro</h5>
-    <div class="row">
+    <!-- SECCIÓN 1: Cuentas de Ahorro -->
+    <h5 class="fw-bold mb-3"><i class="bi bi-wallet2 me-2"></i>Mis Cuentas de Ahorro</h5>
+    <div class="row mb-4">
         @if (accounts != null && accounts.Any())
         {
             foreach (var account in accounts)
             {
-                <div class="col-md-4 mb-4">
+                <div class="col-md-4 mb-3">
                     <div class="card shadow-sm border-0 bg-light rounded-4">
                         <div class="card-body p-4">
-                            <h6 class="text-muted text-uppercase fw-bold mb-1">Cuenta @account.Type</h6>
-                            <h4 class="mb-3">@account.AccountNumber</h4>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="text-muted text-uppercase fw-bold mb-0">Cuenta @account.Type</h6>
+                                @if (account.Type == "Principal")
+                                {
+                                    <span class="badge bg-primary">Principal</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Secundaria</span>
+                                }
+                            </div>
+                            <h4 class="mb-3 font-monospace">@account.AccountNumber</h4>
                             <p class="mb-0 text-muted small">Balance Disponible</p>
-                            <h3 class="text-success fw-bold mb-0">RD$ @account.Balance.ToString("N2")</h3>
+                            <h3 class="text-success fw-bold mb-3">RD$ @account.Balance.ToString("N2")</h3>
+                            <a asp-action="AccountDetails" asp-route-id="@account.Id" class="btn btn-outline-dark btn-sm w-100">
+                                <i class="bi bi-eye me-1"></i> Ver Movimientos
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -66,9 +80,60 @@
         }
         else
         {
-            <div class="col-12">
-                <div class="alert alert-light border">No tienes cuentas activas en este momento.</div>
-            </div>
+            <div class="col-12"><div class="alert alert-light border">No tienes cuentas de ahorro activas.</div></div>
         }
     </div>
+
+    <!-- SECCIÓN 2: Préstamos Activos (Solo se muestra si tiene préstamos)[cite: 35] -->
+    @if (loans != null && loans.Any())
+    {
+        <h5 class="fw-bold mb-3"><i class="bi bi-bank me-2"></i>Mis Préstamos Vigentes</h5>
+        <div class="row mb-4">
+            @foreach (var loan in loans)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm border-0 bg-light rounded-4">
+                        <div class="card-body p-4">
+                            <h6 class="text-muted text-uppercase fw-bold mb-1">Préstamo N° @loan.LoanNumber</h6>
+                            <h4 class="text-danger fw-bold mb-2">RD$ @loan.PendingAmount.ToString("N2")</h4>
+                            <p class="text-muted small mb-3">Capital Aprobado: RD$ @loan.CapitalAmount.ToString("N2") (@loan.TermInMonths meses)</p>
+                            <a asp-action="LoanDetails" asp-route-id="@loan.Id" class="btn btn-outline-dark btn-sm w-100">
+                                <i class="bi bi-table me-1"></i> Ver Tabla de Amortización
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- SECCIÓN 3: Tarjetas de Crédito Activas (Solo se muestra si tiene tarjetas)[cite: 35] -->
+    @if (cards != null && cards.Any())
+    {
+        <h5 class="fw-bold mb-3"><i class="bi bi-credit-card-2-front me-2"></i>Mis Tarjetas de Crédito</h5>
+        <div class="row mb-4">
+            @foreach (var card in cards)
+            {
+                var last4 = card.CardNumber.Substring(Math.Max(0, card.CardNumber.Length - 4));
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm border-0 text-white bg-dark rounded-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Artemis Bank</span>
+                                <span class="badge bg-light text-dark">Exp: @card.ExpirationDate</span>
+                            </div>
+                            <h4 class="font-monospace mb-3">**** **** **** @last4</h4>
+                            <div class="d-flex justify-content-between small mb-3">
+                                <div>Límite: RD$ @card.CreditLimit.ToString("N2")</div>
+                                <div class="text-warning">Deuda: RD$ @card.CurrentDebt.ToString("N2")</div>
+                            </div>
+                            <a asp-action="CardDetails" asp-route-id="@card.Id" class="btn btn-outline-light btn-sm w-100">
+                                <i class="bi bi-eye me-1"></i> Ver Consumos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 </div>

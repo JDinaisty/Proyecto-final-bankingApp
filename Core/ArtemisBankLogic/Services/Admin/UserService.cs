@@ -61,7 +61,6 @@ namespace ArtemisBankLogic.Services.Admin
 
                 var users = response.Data ?? new List<UserReadDto>();
 
-                // CORRECCIÓN: Permitir filtrar comercios o mostrarlos correctamente según el rol requerido
                 if (!string.IsNullOrEmpty(roleFilter) && roleFilter != "Todos")
                 {
                     users = users.Where(u => u.Role.Equals(roleFilter, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -72,7 +71,7 @@ namespace ArtemisBankLogic.Services.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener usuarios.");
+                _logger.LogError(ex, "Error al obtener usuarios con rol {RoleFilter}.", roleFilter);
                 return new ResponseDto<IReadOnlyList<UserViewModel>> { HasError = true, Error = "Ocurrió un error inesperado al obtener los usuarios." };
             }
         }
@@ -107,9 +106,8 @@ namespace ArtemisBankLogic.Services.Admin
         {
             try
             {
-                // 1. VALIDAR ROL PERMITIDO (Evita roles inexistentes)
                 var validRoles = new[] { "Administrador", "Cajero", "Cliente", "Comercio" };
-                if( string.IsNullOrEmpty(vm.Role) || !validRoles.Contains(vm.Role, StringComparer.OrdinalIgnoreCase))
+                if (string.IsNullOrEmpty(vm.Role) || !validRoles.Contains(vm.Role, StringComparer.OrdinalIgnoreCase))
                 {
                     return new ResponseDto<UserViewModel> { HasError = true, Error = "El rol especificado no es válido." };
                 }
@@ -122,19 +120,15 @@ namespace ArtemisBankLogic.Services.Admin
                     return new ResponseDto<UserViewModel> { HasError = true, Error = response.Error };
                 }
 
-                // 1. Validamos que el rol sea "Cliente" O "Comercio" ignorando mayúsculas/minúsculas
                 if (vm.Role.Equals("Cliente", StringComparison.OrdinalIgnoreCase) ||
                     vm.Role.Equals("Comercio", StringComparison.OrdinalIgnoreCase))
                 {
                     var createdUsersResponse = await _userQueriesService.GetAllAsync(null);
-
-                    // Buscamos el nuevo usuario creado (ya sea Cliente o Comercio)
                     var newUser = createdUsersResponse.Data?.FirstOrDefault(u => u.UserName.Equals(vm.UserName, StringComparison.OrdinalIgnoreCase));
 
                     if (newUser != null)
                     {
                         decimal initialAmount = vm.InitialAmount ?? 0m;
-
                         var newAccount = new SavingsAccount
                         {
                             Id = Guid.NewGuid(),
@@ -166,11 +160,15 @@ namespace ArtemisBankLogic.Services.Admin
                             };
                             await _transactionProcessor.CreateTransactionAsync(initialTx);
                         }
+
+                        _logger.LogInformation("Usuario y cuenta de ahorro principal creada exitosamente para {UserName} con Rol: {Role}.", vm.UserName, vm.Role);
                     }
                 }
+                else
+                {
+                    _logger.LogInformation("Usuario administrativo o de sistema creado exitosamente: {UserName} con Rol: {Role}.", vm.UserName, vm.Role);
+                }
 
-
-                // Devolver el objeto creado para el CreatedAtRoute
                 var allCreated = await _userQueriesService.GetAllAsync(null);
                 var createdUser = allCreated.Data?.FirstOrDefault(u => u.UserName == vm.UserName);
                 var userVm = _mapper.Map<UserViewModel>(createdUser);
@@ -179,7 +177,7 @@ namespace ArtemisBankLogic.Services.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al crear usuario.");
+                _logger.LogError(ex, "Error al crear el usuario {UserName} con Rol {Role}.", vm.UserName, vm.Role);
                 return new ResponseDto<UserViewModel> { HasError = true, Error = "Error interno al crear usuario." };
             }
         }
@@ -221,8 +219,12 @@ namespace ArtemisBankLogic.Services.Admin
                             IsActive = true
                         };
                         await _transactionProcessor.CreateTransactionAsync(creditTx);
+
+                        _logger.LogInformation("Monto adicional de {Amount} acreditado a la cuenta principal de cliente ID: {ClientId}.", additionalAmount, id);
                     }
                 }
+
+                _logger.LogInformation("Perfil del usuario {UserId} modificado correctamente.", id);
 
                 var userResponse = await _userQueriesService.GetByIdAsync(Guid.Parse(id));
                 var userVm = _mapper.Map<UserViewModel>(userResponse.Data);
@@ -231,7 +233,7 @@ namespace ArtemisBankLogic.Services.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al actualizar usuario.");
+                _logger.LogError(ex, "Error al intentar actualizar el usuario {UserId}.", id);
                 return new ResponseDto<UserViewModel> { HasError = true, Error = "Error interno al actualizar usuario." };
             }
         }
@@ -250,21 +252,22 @@ namespace ArtemisBankLogic.Services.Admin
 
                 ResponseDto statusResponse;
 
-                // CORRECCIÓN: Uso de IsActive para conmutar estado correctamente en Identity
                 if (userResponse.Data.IsActive)
                 {
                     statusResponse = await _userStatusService.DesactivateAsync(guidId);
+                    _logger.LogInformation("Usuario {UserId} desactivado correctamente.", guidId);
                 }
                 else
                 {
                     statusResponse = await _userStatusService.ActivateAsync(guidId);
+                    _logger.LogInformation("Usuario {UserId} activado correctamente.", guidId);
                 }
 
                 return statusResponse;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cambiar el estado del usuario.");
+                _logger.LogError(ex, "Error crítico al cambiar el estado del usuario {UserId}.", id);
                 return new ResponseDto { HasError = true, Error = "Error interno al modificar el estado del usuario." };
             }
         }

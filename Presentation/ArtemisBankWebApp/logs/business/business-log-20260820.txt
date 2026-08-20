@@ -1,0 +1,480 @@
+2026-08-20 14:13:47 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 14:13:49 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 14:13:51 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 26f17682-6f62-4c7e-bdc7-11464257bdf2 validation failed: DuplicateRoleName.
+2026-08-20 14:13:51 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 4b33988d-61e0-4aba-bee3-78b1b70cb1e4 validation failed: DuplicateRoleName.
+2026-08-20 14:13:51 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 160c44f9-a3e3-4d4f-a59a-a41a175339c8 validation failed: DuplicateRoleName.
+2026-08-20 14:13:51 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role d6fb63e0-1318-43d0-841d-671f05189539 validation failed: DuplicateRoleName.
+2026-08-20 14:13:55 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 14:14:20 [INF] [ArtemisBankLogic.Services.Admin.CreditCardService] Asignación de tarjeta de crédito completada. Tarjeta terminada en 3581 asignada al cliente "f9f0daba-f656-4495-aca2-8e8b22a03282". Límite: 1254. Admin: b3cc35bd-62f5-47fb-b90c-92c749a0e273
+2026-08-20 14:18:26 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 14:18:27 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 14:18:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 0938348c-d865-4244-b492-6c3f00ec5a15 validation failed: DuplicateRoleName.
+2026-08-20 14:18:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role f4097eb6-c98a-49f0-bdf9-c895a4452ceb validation failed: DuplicateRoleName.
+2026-08-20 14:18:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role af2cfe01-180f-47a9-8ced-93ceceb056f2 validation failed: DuplicateRoleName.
+2026-08-20 14:18:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role c6eafc57-2db5-44db-8837-812675193fb1 validation failed: DuplicateRoleName.
+2026-08-20 14:18:32 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 14:23:11 [INF] [ArtemisBankLogic.Services.Admin.UserService] Usuario "a1a96c7d-594b-495a-8b09-e5b05f7b3ee2" activado correctamente.
+2026-08-20 14:23:13 [INF] [ArtemisBankLogic.Services.Admin.UserService] Usuario "a1a96c7d-594b-495a-8b09-e5b05f7b3ee2" desactivado correctamente.
+2026-08-20 14:27:25 [INF] [ArtemisBankLogic.Services.Admin.UserService] Perfil del usuario 41cd1d4f-49e2-4631-8e20-5d1e90659e06 modificado correctamente.
+2026-08-20 14:28:35 [INF] [ArtemisBankLogic.Services.Admin.UserService] Perfil del usuario 41cd1d4f-49e2-4631-8e20-5d1e90659e06 modificado correctamente.
+2026-08-20 14:37:43 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+Microsoft.CSharp.RuntimeBinder.RuntimeBinderException: '<>f__AnonymousType1<System.Guid,string,string,string,decimal>' does not contain a definition for 'Id'
+   at CallSite.Target(Closure, CallSite, Object)
+   at System.Dynamic.UpdateDelegates.UpdateAndExecute1[T0,TRet](CallSite site, T0 arg0)
+   at AspNetCoreGeneratedDocument.Views_Loan_Create.<ExecuteAsync>b__45_1() in C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApp\Views\Loan\Create.cshtml:line 75
+   at Microsoft.AspNetCore.Razor.Runtime.TagHelpers.TagHelperExecutionContext.GetChildContentAsync(Boolean useCachedResult, HtmlEncoder encoder)
+   at Microsoft.AspNetCore.Mvc.TagHelpers.RenderAtEndOfFormTagHelper.ProcessAsync(TagHelperContext context, TagHelperOutput output)
+   at Microsoft.AspNetCore.Razor.Runtime.TagHelpers.TagHelperRunner.<RunAsync>g__Awaited|0_0(Task task, TagHelperExecutionContext executionContext, Int32 i, Int32 count)
+   at AspNetCoreGeneratedDocument.Views_Loan_Create.ExecuteAsync() in C:\Capetas de programacion\Programacion 3\Final\Presentation\ArtemisBankWebApp\Views\Loan\Create.cshtml:line 34
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 14:46:33 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Préstamo registrado en el sistema. ID Préstamo: "fc75afa9-e45e-460a-b079-fd4eddc21f78". Cliente: "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 14:46:33 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "762c932e-1ff2-4d15-b839-b73a1e98071a". Monto: 5000. Tipo de impacto: Crédito
+2026-08-20 14:46:33 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "4bb14367-716a-4b4e-92d2-c5c300da8d9d" - Tipo: CRÉDITO - Monto: 5000 - Estado: APROBADA
+2026-08-20 14:46:33 [INF] [ArtemisBankLogic.Services.Admin.LoanService] Creación de préstamo exitosa. Préstamo 299302573 asignado al cliente "f9f0daba-f656-4495-aca2-8e8b22a03282" por un monto de 5000. Admin: admin
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "c98192c9-69e1-477f-91ae-519f2f41e9b2" actualizada.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "4acda6f4-60fa-4671-b3f2-9238efd768be" actualizada.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "3ee7525f-35d2-4f5d-98cb-e94187d5a1ec" actualizada.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "ac6c8559-9e1d-4113-989e-8c2c60f882be" actualizada.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "cc059426-ead0-479b-ba0f-79fc0a0d05b6" actualizada.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "4f42d6a5-d892-4908-9140-e286c557e1ac" actualizada.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Tasa de interés actualizada en base de datos para el préstamo "fc75afa9-e45e-460a-b079-fd4eddc21f78". Nueva Tasa: 2%.
+2026-08-20 14:47:50 [INF] [ArtemisBankLogic.Services.Admin.LoanService] Tasa de interés del préstamo 299302573 actualizada a 2%. Nuevo saldo pendiente proyectado: 5029.20.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "c98192c9-69e1-477f-91ae-519f2f41e9b2" actualizada.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "4acda6f4-60fa-4671-b3f2-9238efd768be" actualizada.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "3ee7525f-35d2-4f5d-98cb-e94187d5a1ec" actualizada.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "ac6c8559-9e1d-4113-989e-8c2c60f882be" actualizada.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "cc059426-ead0-479b-ba0f-79fc0a0d05b6" actualizada.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "4f42d6a5-d892-4908-9140-e286c557e1ac" actualizada.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Tasa de interés actualizada en base de datos para el préstamo "fc75afa9-e45e-460a-b079-fd4eddc21f78". Nueva Tasa: 1%.
+2026-08-20 14:48:04 [INF] [ArtemisBankLogic.Services.Admin.LoanService] Tasa de interés del préstamo 299302573 actualizada a 1%. Nuevo saldo pendiente proyectado: 5014.60.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "c98192c9-69e1-477f-91ae-519f2f41e9b2" actualizada.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "4acda6f4-60fa-4671-b3f2-9238efd768be" actualizada.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "3ee7525f-35d2-4f5d-98cb-e94187d5a1ec" actualizada.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "ac6c8559-9e1d-4113-989e-8c2c60f882be" actualizada.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "cc059426-ead0-479b-ba0f-79fc0a0d05b6" actualizada.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuota de amortización "4f42d6a5-d892-4908-9140-e286c557e1ac" actualizada.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Tasa de interés actualizada en base de datos para el préstamo "fc75afa9-e45e-460a-b079-fd4eddc21f78". Nueva Tasa: 2%.
+2026-08-20 14:48:17 [INF] [ArtemisBankLogic.Services.Admin.LoanService] Tasa de interés del préstamo 299302573 actualizada a 2%. Nuevo saldo pendiente proyectado: 5029.20.
+2026-08-20 15:15:01 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 15:15:03 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 15:15:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 1ded1cb9-38ac-4084-a337-92982638249f validation failed: DuplicateRoleName.
+2026-08-20 15:15:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 92b24f56-1aa6-40ef-a4ae-292ebc6e803a validation failed: DuplicateRoleName.
+2026-08-20 15:15:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 5168362b-c131-4102-80d9-1fff4a516048 validation failed: DuplicateRoleName.
+2026-08-20 15:15:05 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 0be667b7-b7d3-4101-862c-5f167a72c54a validation failed: DuplicateRoleName.
+2026-08-20 15:15:08 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 15:21:01 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:01 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:04 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:06 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:08 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:10 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:14 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:21:35 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 15:21:37 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 15:21:38 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 58623379-b2b6-44a7-b332-a8ff75046059 validation failed: DuplicateRoleName.
+2026-08-20 15:21:39 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 5bf1d908-a49f-42f4-8d26-71295308a326 validation failed: DuplicateRoleName.
+2026-08-20 15:21:39 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role bee7599b-ed7e-4e38-b437-529a8506d59d validation failed: DuplicateRoleName.
+2026-08-20 15:21:39 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 88a353ee-9726-4540-95cf-6b1eed2add51 validation failed: DuplicateRoleName.
+2026-08-20 15:21:42 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 15:24:00 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 15:24:01 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 15:24:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 6f87f313-a56d-4d94-bd4e-c7dfe73368f8 validation failed: DuplicateRoleName.
+2026-08-20 15:24:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 8ca6e8c2-a84a-454b-86f0-0ff6ab953806 validation failed: DuplicateRoleName.
+2026-08-20 15:24:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role e5eed428-ad08-4296-af9e-b51dd944f4c9 validation failed: DuplicateRoleName.
+2026-08-20 15:24:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 6b5b33ef-fba2-4681-acff-9c9c0f12b54c validation failed: DuplicateRoleName.
+2026-08-20 15:24:07 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 15:26:45 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:26:45 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:26:50 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+System.MethodAccessException: Attempt by method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()' to access method 'AspNetCoreGeneratedDocument.Views_CreditCard_Index+<ExecuteAsync>d__28..ctor()' failed.
+   at AspNetCoreGeneratedDocument.Views_CreditCard_Index#1.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:27:00 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 15:27:01 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 15:27:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role b621ec04-0766-4a48-a67c-4cb489ccf952 validation failed: DuplicateRoleName.
+2026-08-20 15:27:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role d05cbbf1-43b6-449e-8f59-3dc017da3496 validation failed: DuplicateRoleName.
+2026-08-20 15:27:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role d37c3713-e0ad-42c4-aeab-f950e5cb33e8 validation failed: DuplicateRoleName.
+2026-08-20 15:27:03 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role fc5e4603-bf97-4b5d-9302-81c16f446349 validation failed: DuplicateRoleName.
+2026-08-20 15:27:06 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 15:30:26 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 15:30:27 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 15:30:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 762737cc-b5f5-4320-a5a9-8c1f2e8de482 validation failed: DuplicateRoleName.
+2026-08-20 15:30:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role f4ec9169-b92c-49b3-a8b8-43340d414645 validation failed: DuplicateRoleName.
+2026-08-20 15:30:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 11e02732-d7c9-4b35-b667-cc7eedbeb264 validation failed: DuplicateRoleName.
+2026-08-20 15:30:29 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role cff46f6d-94b5-4282-bed0-9585455faf15 validation failed: DuplicateRoleName.
+2026-08-20 15:30:32 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-08-20 15:30:45 [INF] [ArtemisBankLogic.Services.Admin.CreditCardService] Cancelación de producto financiero. Tarjeta de crédito terminada en 3581 cancelada exitosamente para el cliente "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 15:31:58 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "74406747-26cc-4083-9827-51a1f327b379" - Tipo: DÉBITO - Monto: 4000.00 - Estado: APROBADA
+2026-08-20 15:31:58 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "11e3fc20-1911-4d66-a775-8ceb71ddc75b" - Tipo: CRÉDITO - Monto: 4000.00 - Estado: APROBADA
+2026-08-20 15:31:58 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "762c932e-1ff2-4d15-b839-b73a1e98071a". Monto: 4000.00. Tipo de impacto: Crédito
+2026-08-20 15:31:58 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "bf657cec-d048-497c-4955-08defe2d7caf". Monto: 4000.00. Tipo de impacto: Débito
+2026-08-20 15:31:58 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Estado actualizado a 'Cancelada' para la cuenta de ahorro con ID: "bf657cec-d048-497c-4955-08defe2d7caf".
+2026-08-20 15:31:58 [INF] [ArtemisBankLogic.Services.Admin.SavingsAccountService] Cancelación de producto financiero. Cuenta de ahorro secundaria 628412101 (ID: "bf657cec-d048-497c-4955-08defe2d7caf") cancelada exitosamente para el cliente "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 15:32:55 [ERR] [Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware] An unhandled exception has occurred while executing the request.
+Microsoft.CSharp.RuntimeBinder.RuntimeBinderException: '<>f__AnonymousType1<System.Guid,string,string,string,decimal>' does not contain a definition for 'Id'
+   at CallSite.Target(Closure, CallSite, Object)
+   at System.Dynamic.UpdateDelegates.UpdateAndExecute1[T0,TRet](CallSite site, T0 arg0)
+   at AspNetCoreGeneratedDocument.Views_SavingsAccount_Create.<ExecuteAsync>b__30_1()
+   at Microsoft.AspNetCore.Razor.Runtime.TagHelpers.TagHelperExecutionContext.GetChildContentAsync(Boolean useCachedResult, HtmlEncoder encoder)
+   at Microsoft.AspNetCore.Mvc.TagHelpers.RenderAtEndOfFormTagHelper.ProcessAsync(TagHelperContext context, TagHelperOutput output)
+   at Microsoft.AspNetCore.Razor.Runtime.TagHelpers.TagHelperRunner.<RunAsync>g__Awaited|0_0(Task task, TagHelperExecutionContext executionContext, Int32 i, Int32 count)
+   at AspNetCoreGeneratedDocument.Views_SavingsAccount_Create.ExecuteAsync()
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageCoreAsync(IRazorPage page, ViewContext context)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderPageAsync(IRazorPage page, ViewContext context, Boolean invokeViewStarts)
+   at Microsoft.AspNetCore.Mvc.Razor.RazorView.RenderAsync(ViewContext context)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ViewContext viewContext, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewExecutor.ExecuteAsync(ActionContext actionContext, IView view, ViewDataDictionary viewData, ITempDataDictionary tempData, String contentType, Nullable`1 statusCode)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-08-20 15:34:37 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuenta de ahorro 721518918 (Tipo: Secundaria) creada para el cliente "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 15:34:37 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "f700db1c-1940-4625-80fd-50f7071654f7" - Tipo: CRÉDITO - Monto: 2 - Estado: APROBADA
+2026-08-20 15:34:37 [INF] [ArtemisBankLogic.Services.Admin.SavingsAccountService] Asignación de producto financiero. Cuenta secundaria 721518918 asignada al cliente "f9f0daba-f656-4495-aca2-8e8b22a03282" con balance inicial 2. Admin: admin
+2026-08-20 15:36:35 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Cuenta de ahorro 406239124 (Tipo: Secundaria) creada para el cliente "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 15:36:35 [INF] [ArtemisBankLogic.Services.Admin.SavingsAccountService] Asignación de producto financiero. Cuenta secundaria 406239124 asignada al cliente "f9f0daba-f656-4495-aca2-8e8b22a03282" con balance inicial 0. Admin: admin
+2026-08-20 15:37:20 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "ba6ce48b-79c1-4462-a331-5d3224f45691" - Tipo: DÉBITO - Monto: 5000.00 - Estado: APROBADA
+2026-08-20 15:37:20 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "65680027-b880-46c8-9f5b-ab777ded7069" - Tipo: CRÉDITO - Monto: 5000.00 - Estado: APROBADA
+2026-08-20 15:37:20 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "762c932e-1ff2-4d15-b839-b73a1e98071a". Monto: 5000.00. Tipo de impacto: Crédito
+2026-08-20 15:37:20 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "b5b30a5b-cd53-4df1-6fe6-08defe4245d5". Monto: 5000.00. Tipo de impacto: Débito
+2026-08-20 15:37:20 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Estado actualizado a 'Cancelada' para la cuenta de ahorro con ID: "b5b30a5b-cd53-4df1-6fe6-08defe4245d5".
+2026-08-20 15:37:20 [INF] [ArtemisBankLogic.Services.Admin.SavingsAccountService] Cancelación de producto financiero. Cuenta de ahorro secundaria 123385831 (ID: "b5b30a5b-cd53-4df1-6fe6-08defe4245d5") cancelada exitosamente para el cliente "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 15:47:30 [INF] [ArtemisBankLogic.Services.Client.BeneficiaryService] Beneficiario agregado exitosamente. Cuenta: 817724540 añadida por el cliente f9f0daba-f656-4495-aca2-8e8b22a03282.
+2026-08-20 15:47:30 [ERR] [ArtemisBankLogic.Services.Client.BeneficiaryService] Error interno al crear el beneficiario 817724540 para el cliente f9f0daba-f656-4495-aca2-8e8b22a03282.
+AutoMapper.AutoMapperMappingException: Missing type map configuration or unsupported mapping.
+
+Mapping types:
+Beneficiary -> BeneficiaryViewModel
+Core.Domain.Entities.Beneficiary -> ArtemisBankLogic.ViewModels.BeneficiaryVM.BeneficiaryViewModel
+   at lambda_method1682(Closure, Object, BeneficiaryViewModel, ResolutionContext)
+   at ArtemisBankLogic.Services.Client.BeneficiaryService.CreateAsync(BeneficiarySaveViewModel vm, String clientId) in C:\Capetas de programacion\Programacion 3\Final\Core\ArtemisBankLogic\Services\Client\BeneficiaryService.cs:line 100
+2026-08-20 15:48:09 [INF] [ArtemisBankLogic.Services.Client.BeneficiaryService] Beneficiario eliminado exitosamente. BeneficiarioId: "187135ee-6ef5-49e5-8404-2c0fcaf4209b" eliminado por el cliente f9f0daba-f656-4495-aca2-8e8b22a03282.
+2026-08-20 15:49:06 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "762c932e-1ff2-4d15-b839-b73a1e98071a". Monto: 20. Tipo de impacto: Débito
+2026-08-20 15:49:06 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "2542927b-2d57-4263-b269-6fda9dc7fa02". Monto: 20. Tipo de impacto: Crédito
+2026-08-20 15:49:06 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "e151144a-3c7e-4345-907e-9e9d57e97c25" - Tipo: DÉBITO - Monto: 20 - Estado: APROBADA
+2026-08-20 15:49:06 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "6815e52e-8fb1-4f50-a74f-7a1871a611b5" - Tipo: CRÉDITO - Monto: 20 - Estado: APROBADA
+2026-08-20 15:49:06 [INF] [ArtemisBankLogic.Services.Client.ClientTransactionService] Transferencia Express (o a Beneficiario) APROBADA. Origen: 281509282. Destino: 817724540. Monto: 20. Cliente: "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 15:51:32 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "31174ec4-e850-497e-b822-77a83dc00a83". Monto: 100. Tipo de impacto: Crédito
+2026-08-20 15:51:32 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Deuda de tarjeta de crédito "ec4a9e49-a07f-41c6-b08e-b5ab4bb0f9fd" actualizada. Monto impactado: 106.2500. Tipo de impacto: Consumo/Avance
+2026-08-20 15:51:32 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "886c8940-38c4-47d0-927a-992853f115ea" - Tipo: CRÉDITO - Monto: 100 - Estado: APROBADA
+2026-08-20 15:51:32 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Consumo registrado para la tarjeta "ec4a9e49-a07f-41c6-b08e-b5ab4bb0f9fd". Comercio: AVANCE. Monto: 106.2500. Estado: APROBADO.
+2026-08-20 15:51:32 [INF] [ArtemisBankLogic.Services.Client.CashAdvanceService] Avance de efectivo APROBADO. Cliente: f9f0daba-f656-4495-aca2-8e8b22a03282. Tarjeta: 5726. Cuenta Destino: 8918. Monto: 100. Total Cargado (con 6.25%): 106.2500.
+2026-08-20 15:56:22 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "31174ec4-e850-497e-b822-77a83dc00a83". Monto: 1. Tipo de impacto: Débito
+2026-08-20 15:56:22 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Balance actualizado para cuenta "d6f69b3b-d4a3-43ba-8889-b3b7b17a2e96". Monto: 1. Tipo de impacto: Crédito
+2026-08-20 15:56:23 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "c982da9f-341a-47db-8442-8099b6e262cb" - Tipo: DÉBITO - Monto: 1 - Estado: APROBADA
+2026-08-20 15:56:23 [INF] [ArtemisBankLogic.Services.TransactionProcessingService] Transacción registrada. ID: "1b3895c4-f8c1-42ab-a697-b0ea69e1dd35" - Tipo: CRÉDITO - Monto: 1 - Estado: APROBADA
+2026-08-20 15:56:23 [INF] [ArtemisBankLogic.Services.Client.ClientTransactionService] Transferencia Entre Cuentas Propias APROBADA. Origen: 721518918. Destino: 406239124. Monto: 1. Cliente: "f9f0daba-f656-4495-aca2-8e8b22a03282".
+2026-08-20 16:11:28 [INF] [] Iniciando la aplicación web Artemis Banking Pro...
+2026-08-20 16:11:31 [WRN] [Microsoft.EntityFrameworkCore.Model.Validation] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-08-20 16:11:33 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 9e88f0c4-fc18-4364-8678-b7f0817bd686 validation failed: DuplicateRoleName.
+2026-08-20 16:11:33 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 66a47582-7b8c-4ff9-b422-c543dbfa5c99 validation failed: DuplicateRoleName.
+2026-08-20 16:11:33 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 7f2a9630-f568-4127-a846-4a27b2921f84 validation failed: DuplicateRoleName.
+2026-08-20 16:11:33 [WRN] [Microsoft.AspNetCore.Identity.RoleManager] Role 57bd5f9c-129c-4f34-8b14-3f8c70768891 validation failed: DuplicateRoleName.
+2026-08-20 16:11:37 [WRN] [LuckyPennySoftware.AutoMapper.License] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.

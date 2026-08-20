@@ -21,7 +21,7 @@
                     <label asp-for="CreditLimit" class="form-label fw-bold"></label>
                     <div class="input-group input-group-lg">
                         <span class="input-group-text bg-light fw-bold text-secondary">RD$</span>
-                        <input asp-for="CreditLimit" type="number" step="0.01" class="form-control fw-bold text-primary" placeholder="0.00" />
+                        <input asp-for="CreditLimit" type="number" step="0.01" min="0.01" class="form-control fw-bold text-primary" placeholder="0.00" />
                     </div>
                     <span asp-validation-for="CreditLimit" class="text-danger small fw-bold"></span>
                     <div class="form-text text-muted mt-2">

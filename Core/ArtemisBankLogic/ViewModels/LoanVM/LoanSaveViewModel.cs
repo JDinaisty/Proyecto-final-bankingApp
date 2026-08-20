@@ -17,7 +17,7 @@ namespace ArtemisBankLogic.ViewModels.LoanVM
         public decimal CapitalAmount { get; set; }
 
         [Required(ErrorMessage = "La tasa de interés anual es requerida.")]
-        [Range(0, (double)decimal.MaxValue, ErrorMessage = "La tasa de interés anual no puede ser negativa.")]
+        [Range(0.01, 100.00, ErrorMessage = "La tasa de interés debe ser un porcentaje positivo entre 0.01% y 100%.")]
         [Display(Name = "Tasa de interés anual (%)")]
         public decimal AnnualInterestRate { get; set; }
 

@@ -47,20 +47,15 @@ namespace ArtemisBankLogic.Services.Admin
 
                 foreach (var card in cards.OrderByDescending(c => c.CreatedAt))
                 {
-                    // 1. Mapeo de Entidad -> DTO (Mapeamos la tarjeta individual de esta iteración)
                     var cardDto = _mapper.Map<CreditCardReadDto>(card);
-
-                    // Llenar datos del cliente desde Identity usando IUserQueriesService
                     var clientResponse = await _userQueriesService.GetByIdAsync(card.ClientId);
 
-                    // Si hay filtro por cédula y el cliente no coincide, omitimos esta tarjeta
                     if (!string.IsNullOrEmpty(identificationFilter) &&
                         (!clientResponse.HasError && clientResponse.Data?.Identification != identificationFilter))
                     {
                         continue;
                     }
 
-                    // 2. Mapeo de DTO -> ViewModel
                     var vm = _mapper.Map<CreditCardViewModel>(cardDto);
 
                     if (!clientResponse.HasError && clientResponse.Data != null)
@@ -121,14 +116,15 @@ namespace ArtemisBankLogic.Services.Admin
 
                 await _cardWriteRepo.CreateAsync(card);
 
-                _logger.LogInformation("Tarjeta de crédito terminada en {CardEnd} asignada al cliente {ClientId}. Límite: {Limit}. Admin: {AdminId}",
+                // Cumple con la regla: Nunca loguear tarjeta completa ni CVC (plano o hash)
+                _logger.LogInformation("Asignación de tarjeta de crédito completada. Tarjeta terminada en {CardEnd} asignada al cliente {ClientId}. Límite: {Limit}. Admin: {AdminId}",
                     card.CardNumber.Substring(12), clientGuid, card.CreditLimit, adminUserId);
 
                 return new ResponseDto<CreditCardSaveViewModel> { HasError = false, Data = vm };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al crear la tarjeta de crédito.");
+                _logger.LogError(ex, "Error crítico al intentar crear la tarjeta de crédito para el cliente {ClientId}.", vm.ClientId);
                 return new ResponseDto<CreditCardSaveViewModel> { HasError = true, Error = "Ocurrió un error inesperado al asignar la tarjeta." };
             }
         }
@@ -142,15 +138,6 @@ namespace ArtemisBankLogic.Services.Admin
                     return new ResponseDto<CreditCardDetailsReadDto> { HasError = true, Error = "Tarjeta no encontrada." };
 
                 var dto = _mapper.Map<CreditCardDetailsReadDto>(card);
-
-                // Mapear el nombre del cliente consultando Identity
-                var clientResponse = await _userQueriesService.GetByIdAsync(card.ClientId);
-                if (!clientResponse.HasError && clientResponse.Data != null)
-                {
-                    // En un escenario real, CreditCardDetailsReadDto podría tener una propiedad ClientFullName
-                    // dto.ClientFullName = $"{clientResponse.Data.FirstName} {clientResponse.Data.LastName}";
-                }
-
                 return new ResponseDto<CreditCardDetailsReadDto> { HasError = false, Data = dto };
             }
             catch (Exception ex)
@@ -180,7 +167,9 @@ namespace ArtemisBankLogic.Services.Admin
 
                 await _cardWriteRepo.UpdateAsync(card.Id, c => c.CreditLimit = vm.CreditLimit);
 
-                _logger.LogInformation("Límite de la tarjeta {Id} actualizado a {Limit}", card.Id, vm.CreditLimit);
+                _logger.LogInformation("Actualización de límite procesada. Límite de la tarjeta terminada en {CardEnd} actualizado a {Limit}",
+                    card.CardNumber.Substring(12), vm.CreditLimit);
+
                 return new ResponseDto { HasError = false };
             }
             catch (Exception ex)
@@ -202,7 +191,11 @@ namespace ArtemisBankLogic.Services.Admin
                     return new ResponseDto { HasError = true, Error = "Para cancelar esta tarjeta, el cliente debe saldar la totalidad de la deuda pendiente." };
 
                 await _cardWriteRepo.UpdateAsync(card.Id, c => c.Status = "Cancelada");
-                _logger.LogInformation("Tarjeta de crédito {Id} cancelada exitosamente.", card.Id);
+
+                // Regla: Cancelación de productos financieros
+                _logger.LogInformation("Cancelación de producto financiero. Tarjeta de crédito terminada en {CardEnd} cancelada exitosamente para el cliente {ClientId}.",
+                    card.CardNumber.Substring(12), card.ClientId);
+
                 return new ResponseDto { HasError = false };
             }
             catch (Exception ex)

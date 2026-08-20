@@ -1,0 +1,50 @@
+﻿@model Core.Domain.Entities.CreditCard
+@{
+    ViewData["Title"] = "Consumos de Tarjeta";
+    var last4 = Model?.CardNumber?.Substring(Math.Max(0, Model.CardNumber.Length - 4)) ?? "****";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Consumos de Tarjeta terminada en <span class="font-monospace">@last4</span></h2>
+        <a asp-action="Index" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Volver atrás</a>
+    </div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6"><strong>Límite de Crédito:</strong> RD$ @Model?.CreditLimit.ToString("N2")</div>
+                <div class="col-md-6"><strong>Deuda Actual:</strong> <span class="text-danger fw-bold">RD$ @Model?.CurrentDebt.ToString("N2")</span></div>
+            </div>
+            <hr />
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Comercio</th>
+                        <th class="text-end">Monto</th>
+                        <th class="text-center">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.Consumptions != null && Model.Consumptions.Any())
+                    {
+                        foreach (var c in Model.Consumptions.OrderByDescending(x => x.Date))
+                        {
+                            <tr>
+                                <td>@c.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td class="fw-bold">@c.CommerceName</td>
+                                <td class="text-end fw-bold">RD$ @c.Amount.ToString("N2")</td>
+                                <td class="text-center">
+                                    <span class="badge @(c.Status == "APROBADO" ? "bg-success" : "bg-danger")">@c.Status</span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="4" class="text-center text-muted">No hay consumos registrados en esta tarjeta.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

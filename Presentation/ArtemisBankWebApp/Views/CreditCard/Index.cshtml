@@ -5,181 +5,230 @@
     var cards = Model?.Data ?? new List<ArtemisBankLogic.ViewModels.CreditCardVM.CreditCardViewModel>();
 }
 
-<!-- Encabezado y Controles -->
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm gap-3">
-    <h2 class="h4 mb-0 text-primary fw-bold">
-        <i class="bi bi-credit-card-2-front-fill me-2"></i>Gestión de Tarjetas de Crédito
-    </h2>
+<div class="container mb-5">
+    <!-- Encabezado y Controles -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm gap-3">
+        <h2 class="h4 mb-0 text-primary fw-bold">
+            <i class="bi bi-credit-card-2-front-fill me-2"></i>Gestión de Tarjetas de Crédito
+        </h2>
 
-    <a asp-action="Create" class="btn btn-primary btn-sm fw-bold shadow-sm">
-        <i class="bi bi-plus-circle-fill me-1"></i> Asignar tarjeta de crédito
-    </a>
-</div>
-
-<!-- Barra de Búsqueda y Filtros -->
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-body bg-light rounded">
-        <form asp-action="Index" method="get" class="row g-3 align-items-end">
-            <!-- Filtro por Cédula -->
-            <div class="col-md-5 col-lg-4">
-                <label for="identification" class="form-label fw-bold text-secondary">Buscar por Cédula:</label>
-                <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-white"><i class="bi bi-card-heading"></i></span>
-                    <input type="text" id="identification" name="identification" class="form-control shadow-none"
-                           placeholder="Ej: 00100000000" value="@ViewBag.CurrentIdentification" />
-                </div>
-            </div>
-
-            <!-- Filtro por Estado -->
-            <div class="col-md-4 col-lg-3">
-                <label for="status" class="form-label fw-bold text-secondary">Filtrar por Estado:</label>
-                <select id="status" name="status" class="form-select form-select-sm shadow-none" onchange="this.form.submit()">
-                    <option value="Activa" selected="@(ViewBag.CurrentStatusFilter == "Activa")">Activas</option>
-                    <option value="Cancelada" selected="@(ViewBag.CurrentStatusFilter == "Cancelada")">Canceladas</option>
-                    <option value="Todas" selected="@(ViewBag.CurrentStatusFilter == "Todas")">Todas</option>
-                </select>
-            </div>
-
-            <!-- Botón de Búsqueda -->
-            <div class="col-md-3 col-lg-2 d-flex gap-2">
-                <button type="submit" class="btn btn-secondary btn-sm w-100 fw-bold">
-                    <i class="bi bi-search me-1"></i> Buscar
-                </button>
-                <a asp-action="Index" class="btn btn-outline-secondary btn-sm" title="Limpiar Filtros">
-                    <i class="bi bi-arrow-counterclockwise"></i>
-                </a>
-            </div>
-        </form>
+        <a asp-action="Create" class="btn btn-primary btn-sm fw-bold shadow-sm">
+            <i class="bi bi-plus-circle-fill me-1"></i> Asignar tarjeta de crédito
+        </a>
     </div>
-</div>
 
-<!-- Tabla de Tarjetas -->
-<div class="card shadow-sm border-0">
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="creditCardsTable" class="table table-hover table-striped align-middle">
-                <thead class="table-light text-secondary">
-                    <tr>
-                        <th>Número de tarjeta</th>
-                        <th>Cliente</th>
-                        <th class="text-end">Límite de crédito</th>
-                        <th class="text-end">Monto adeudado</th>
-                        <th class="text-center">Expiración</th>
-                        <th class="text-center">Estado</th>
-                        <th class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (cards.Any())
-                    {
-                        foreach (var card in cards)
+    <!-- Barra de Búsqueda y Filtros -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body bg-light rounded">
+            <!-- FORMULARIO 1: Búsqueda y Filtros (Cerrado Correctamente) -->
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-md-5 col-lg-4">
+                    <label for="identification" class="form-label fw-bold text-secondary">Buscar por Cédula:</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-white"><i class="bi bi-card-heading"></i></span>
+                        <input type="text" id="identification" name="identification" class="form-control shadow-none"
+                               placeholder="Ej: 00100000000" value="@ViewBag.CurrentIdentification" />
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-3">
+                    <label for="status" class="form-label fw-bold text-secondary">Filtrar por Estado:</label>
+                    <select id="status" name="status" class="form-select form-select-sm shadow-none" onchange="this.form.submit()">
+                        <option value="Activa" selected="@(ViewBag.CurrentStatusFilter == "Activa")">Activas</option>
+                        <option value="Cancelada" selected="@(ViewBag.CurrentStatusFilter == "Cancelada")">Canceladas</option>
+                        <option value="Todas" selected="@(ViewBag.CurrentStatusFilter == "Todas")">Todas</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 col-lg-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-secondary btn-sm w-100 fw-bold">
+                        <i class="bi bi-search me-1"></i> Buscar
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm" title="Limpiar Filtros">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
+            </form> <!-- ¡Cierre del Formulario de Búsqueda Obligatorio! -->
+        </div>
+    </div>
+
+    <!-- Tabla de Tarjetas -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="creditCardsTable" class="table table-hover table-striped align-middle">
+                    <thead class="table-light text-secondary">
+                        <tr>
+                            <th>Número de tarjeta</th>
+                            <th>Cliente</th>
+                            <th class="text-end">Límite de crédito</th>
+                            <th class="text-end">Monto adeudado</th>
+                            <th class="text-center">Expiración</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (cards.Any())
                         {
-                            <tr>
-                                <td class="fw-bold font-monospace">
-                                    <i class="bi bi-credit-card me-2 text-muted"></i>
-                                    @(string.IsNullOrEmpty(card.MaskedCardNumber) ? $"**** **** **** {card.LastFourDigits}" : card.MaskedCardNumber)
-                                </td>
-                                <td class="fw-semibold">@card.ClientFullName</td>
-                                <td class="text-end fw-bold text-success">
-                                    RD$ @card.CreditLimit.ToString("N2")
-                                </td>
-                                <td class="text-end fw-bold @(card.CurrentDebt > 0 ? "text-danger" : "text-secondary")">
-                                    RD$ @card.CurrentDebt.ToString("N2")
-                                </td>
-                                <td class="text-center">
-                                    <span class="badge bg-light text-dark border">@card.ExpirationDate</span>
-                                </td>
-                                <td class="text-center">
-                                    @if (card.Status == "Activa")
-                                    {
-                                        <span class="badge bg-success rounded-pill"><i class="bi bi-check-circle me-1"></i>Activa</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-danger rounded-pill"><i class="bi bi-x-circle me-1"></i>Cancelada</span>
-                                    }
-                                </td>
-                                <td class="text-center">
-                                    <div class="btn-group btn-group-sm" role="group">
-                                        <!-- Ver detalles -->
-                                        <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-outline-info" title="Ver consumos">
-                                            <i class="bi bi-eye-fill"></i> Detalles
-                                        </a>
-
-                                        <!-- Editar -->
+                            foreach (var card in cards)
+                            {
+                                <tr>
+                                    <td class="fw-bold font-monospace">
+                                        <i class="bi bi-credit-card me-2 text-muted"></i>
+                                        @(string.IsNullOrEmpty(card.MaskedCardNumber) ? $"**** **** **** {card.LastFourDigits}" : card.MaskedCardNumber)
+                                    </td>
+                                    <td class="fw-semibold">@card.ClientFullName</td>
+                                    <td class="text-end fw-bold text-success">
+                                        RD$ @card.CreditLimit.ToString("N2")
+                                    </td>
+                                    <td class="text-end fw-bold @(card.CurrentDebt > 0 ? "text-danger" : "text-secondary")">
+                                        RD$ @card.CurrentDebt.ToString("N2")
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border">@card.ExpirationDate</span>
+                                    </td>
+                                    <td class="text-center">
                                         @if (card.Status == "Activa")
                                         {
-                                            <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-outline-primary" title="Editar límite">
-                                                <i class="bi bi-pencil-square"></i> Editar
+                                            <span class="badge bg-success rounded-pill"><i class="bi bi-check-circle me-1"></i>Activa</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger rounded-pill"><i class="bi bi-x-circle me-1"></i>Cancelada</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-outline-info" title="Ver consumos">
+                                                <i class="bi bi-eye-fill"></i> Detalles
                                             </a>
 
-                                            <!-- Cancelar -->
-                                            <button type="button"
-                                                    class="btn btn-outline-danger"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#confirmCancelModal"
-                                                    data-cardid="@card.Id"
-                                                    data-lastfour="@card.LastFourDigits"
-                                                    data-debt="@card.CurrentDebt"
-                                                    title="Cancelar tarjeta">
-                                                <i class="bi bi-slash-circle-fill"></i> Cancelar
-                                            </button>
-                                        }
-                                    </div>
+                                            @if (card.Status == "Activa")
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-outline-primary" title="Editar límite">
+                                                    <i class="bi bi-pencil-square"></i> Editar
+                                                </a>
+
+                                                <!-- El Atributo data-cardid pasa el Guid limpio -->
+                                                <button type="button"
+                                                        class="btn btn-outline-danger"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#confirmCancelModal"
+                                                        data-cardid="@card.Id"
+                                                        data-lastfour="@card.LastFourDigits"
+                                                        data-debt="@card.CurrentDebt"
+                                                        title="Cancelar tarjeta">
+                                                    <i class="bi bi-slash-circle-fill"></i> Cancelar
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">
+                                    <i class="bi bi-folder-x fs-3 d-block mb-2"></i>
+                                    No se encontraron tarjetas de crédito registradas.
                                 </td>
                             </tr>
                         }
-                    }
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
 
 
+<!-- ========================================================== -->
+<!-- FORMULARIO 2: Modal de Confirmación de Cancelación          -->
+<!-- ========================================================== -->
+<div class="modal fade" id="confirmCancelModal" tabindex="-1" aria-labelledby="confirmCancelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white py-2">
+                <h5 class="modal-title h6" id="confirmCancelModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirmar Cancelación
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <form asp-action="Cancel" method="post">
+                <div class="modal-body">
+                    <!-- Input oculto para enviar el ID al controlador -->
+                    <input type="hidden" id="modalCardId" name="cardId" value="" />
+                    
+                    <p class="mb-2">¿Está seguro de que desea proceder con la cancelación de esta tarjeta de crédito?</p>
+                    
+                    <div class="bg-light p-2 rounded mb-3 border font-monospace small">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Terminación:</span>
+                            <span class="fw-bold" id="modalLastFour"></span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Balance Adeudado:</span>
+                            <span class="fw-bold" id="modalDebt"></span>
+                        </div>
+                    </div>
+
+                    <!-- Mensajes dinámicos controlados por JavaScript -->
+                    <div id="modalDebtWarning" class="alert alert-danger py-2 small mb-0 d-none">
+                        <i class="bi bi-x-circle-fill me-1"></i> <strong>Bloqueado:</strong> No puede cancelar esta tarjeta debido a deudas pendientes.
+                    </div>
+                    <div id="modalCleanInfo" class="alert alert-success py-2 small mb-0 d-none">
+                        <i class="bi bi-check-circle-fill me-1"></i> Tarjeta al día. Puede proceder de forma segura.
+                    </div>
+                </div>
+                
+                <div class="modal-footer py-1">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Volver atrás</button>
+                    <button type="submit" id="btnConfirmCancel" class="btn btn-sm btn-danger fw-bold">Confirmar y Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
-
-
-
-
-
     <script>
-        $(document).ready(function() {
-            $('#creditCardsTable').DataTable({
-                pageLength: 20,
-                lengthChange: false,
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
-                    search: "Buscar en tabla:"
-                },
-                ordering: false
-            });
-
-            // Lógica para preparar el modal de cancelación
+        document.addEventListener("DOMContentLoaded", function () {
             var confirmCancelModal = document.getElementById('confirmCancelModal');
+            
             if (confirmCancelModal) {
-                confirmCancelModal.addEventListener('show.bs.modal', function(event) {
+                confirmCancelModal.addEventListener('show.bs.modal', function (event) {
                     var button = event.relatedTarget;
+                    
                     var cardId = button.getAttribute('data-cardid');
                     var lastFour = button.getAttribute('data-lastfour');
-                    var debt = parseFloat(button.getAttribute('data-debt'));
+                    var debtValue = parseFloat(button.getAttribute('data-debt'));
+                    
+                    var debtFormatted = isNaN(debtValue) ? "RD$ 0.00" : "RD$ " + debtValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-                    var cancelCardIdInput = document.getElementById('cancelCardIdInput');
-                    var cancelModalMessage = document.getElementById('cancelModalMessage');
-                    var debtWarning = document.getElementById('debtWarning');
+                    // Seteamos los datos dinámicos en el modal
+                    document.getElementById('modalCardId').value = cardId;
+                    document.getElementById('modalLastFour').textContent = "**** **** **** " + lastFour;
+                    document.getElementById('modalDebt').textContent = debtFormatted;
 
-                    cancelCardIdInput.value = cardId;
-                    cancelModalMessage.textContent = '¿Está seguro que desea cancelar la tarjeta [' + lastFour + ']?';
+                    var warningAlert = document.getElementById('modalDebtWarning');
+                    var infoAlert = document.getElementById('modalCleanInfo');
+                    var submitBtn = document.getElementById('btnConfirmCancel');
 
-                    if (debt > 0) {
-                        debtWarning.classList.remove('d-none');
+                    // Lógica para alternar las alertas y habilitar/deshabilitar el botón de submit
+                    if (!isNaN(debtValue) && debtValue > 0) {
+                        warningAlert.classList.remove('d-none');
+                        infoAlert.classList.add('d-none');
+                        submitBtn.disabled = true;
                     } else {
-                        debtWarning.classList.add('d-none');
+                        warningAlert.classList.add('d-none');
+                        infoAlert.classList.remove('d-none');
+                        submitBtn.disabled = false;
                     }
                 });
             }
         });
     </script>
-
-
 }

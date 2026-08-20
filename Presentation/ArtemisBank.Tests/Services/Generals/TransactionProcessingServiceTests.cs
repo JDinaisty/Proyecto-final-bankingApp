@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces.Generics;
 using ArtemisBankLogic.Services;
 using Core.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System;
 using System.Threading.Tasks;
@@ -16,6 +17,7 @@ namespace ArtemisBank.Tests.Services
         private readonly Mock<IGenericWriteRepository<Loan>> _mockLoanWriteRepo;
         private readonly Mock<IGenericWriteRepository<Consumption>> _mockConsumptionWriteRepo;
         private readonly Mock<IGenericWriteRepository<AmortizationQuota>> _mockQuotaWriteRepo;
+        private readonly Mock<ILogger<TransactionProcessingService>> _mockLogger;
         private readonly TransactionProcessingService _service;
 
         public TransactionProcessingServiceTests()
@@ -26,6 +28,7 @@ namespace ArtemisBank.Tests.Services
             _mockLoanWriteRepo = new Mock<IGenericWriteRepository<Loan>>();
             _mockConsumptionWriteRepo = new Mock<IGenericWriteRepository<Consumption>>();
             _mockQuotaWriteRepo = new Mock<IGenericWriteRepository<AmortizationQuota>>();
+            _mockLogger = new Mock<ILogger<TransactionProcessingService>>();
 
             _service = new TransactionProcessingService(
                 _mockTransactionWriteRepo.Object,
@@ -33,7 +36,8 @@ namespace ArtemisBank.Tests.Services
                 _mockCardWriteRepo.Object,
                 _mockLoanWriteRepo.Object,
                 _mockConsumptionWriteRepo.Object,
-                _mockQuotaWriteRepo.Object
+                _mockQuotaWriteRepo.Object,
+                _mockLogger.Object
             );
         }
 

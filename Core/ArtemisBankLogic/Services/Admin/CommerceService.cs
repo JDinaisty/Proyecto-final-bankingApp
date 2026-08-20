@@ -49,7 +49,6 @@ namespace ArtemisBankLogic.Services.Admin
 
                 var dtos = _mapper.Map<List<CommerceDto>>(commerces.OrderByDescending(c => c.CreatedAt));
 
-                // Llenar HasAssociatedUser
                 var allUsersResponse = await _userQueriesService.GetAllAsync(null);
                 var commerceUsers = allUsersResponse.Data?.Where(u => u.Role == "Comercio").ToList();
 
@@ -62,7 +61,7 @@ namespace ArtemisBankLogic.Services.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener comercios.");
+                _logger.LogError(ex, "Error al obtener el listado de comercios con estado {Status}.", status);
                 return new ResponseDto<IReadOnlyList<CommerceDto>> { HasError = true, Error = "Error interno al consultar comercios." };
             }
         }
@@ -77,7 +76,6 @@ namespace ArtemisBankLogic.Services.Admin
 
                 var dto = _mapper.Map<CommerceDto>(commerce);
 
-                // Buscar usuario asociado
                 var allUsersResponse = await _userQueriesService.GetAllAsync(null);
                 var associatedUser = allUsersResponse.Data?.FirstOrDefault(u => u.Role == "Comercio" && u.id.ToString() == id);
 
@@ -88,7 +86,7 @@ namespace ArtemisBankLogic.Services.Admin
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al obtener el comercio {Id}", id);
+                _logger.LogError(ex, "Error al obtener el comercio con ID {Id}", id);
                 return new ResponseDto<CommerceDto> { HasError = true, Error = "Error interno al consultar el comercio." };
             }
         }
@@ -117,12 +115,13 @@ namespace ArtemisBankLogic.Services.Admin
                 };
 
                 await _commerceWriteRepo.CreateAsync(commerce);
+                _logger.LogInformation("Comercio creado exitosamente: {CommerceName} con RNC {RNC}", commerce.Name, commerce.RNC);
 
                 return new ResponseDto<CommerceDto> { HasError = false, Data = _mapper.Map<CommerceDto>(commerce) };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al crear comercio.");
+                _logger.LogError(ex, "Error crítico al intentar crear el comercio {CommerceName}.", dto.Name);
                 return new ResponseDto<CommerceDto> { HasError = true, Error = "Ocurrió un error al crear el comercio." };
             }
         }
@@ -152,11 +151,13 @@ namespace ArtemisBankLogic.Services.Admin
                     c.RNC = dto.RNC;
                 });
 
+                _logger.LogInformation("Comercio {Id} actualizado correctamente con RNC {RNC}.", id, dto.RNC);
+
                 return new ResponseDto { HasError = false };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al actualizar comercio {Id}", id);
+                _logger.LogError(ex, "Error al actualizar la información del comercio {Id}.", id);
                 return new ResponseDto { HasError = true, Error = "Ocurrió un error al actualizar el comercio." };
             }
         }
@@ -171,7 +172,6 @@ namespace ArtemisBankLogic.Services.Admin
 
                 await _commerceWriteRepo.UpdateAsync(Guid.Parse(id), c => c.IsActive = status);
 
-                // REGLA: Si status es false, el comercio debe quedar inactivo, y sus usuarios asociados también.
                 if (!status)
                 {
                     var allUsersResponse = await _userQueriesService.GetAllAsync(null);
@@ -180,15 +180,17 @@ namespace ArtemisBankLogic.Services.Admin
                     if (associatedUser != null && associatedUser.IsActive)
                     {
                         await _userStatusService.DesactivateAsync(associatedUser.id);
+                        _logger.LogInformation("Usuario asociado {UserId} inactivado tras desactivar el comercio {CommerceId}.", associatedUser.id, id);
                     }
                 }
-                // Si es true (Reactivar), los usuarios NO deben activarse automáticamente, lo cual ya se cumple al no hacer nada aquí.
+
+                _logger.LogInformation("Estado del comercio {Id} modificado a {Status}.", id, status ? "Activo" : "Inactivo");
 
                 return new ResponseDto { HasError = false };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cambiar estado del comercio {Id}", id);
+                _logger.LogError(ex, "Error al intentar cambiar el estado del comercio {Id} a {Status}.", id, status);
                 return new ResponseDto { HasError = true, Error = "Ocurrió un error al modificar el estado del comercio." };
             }
         }

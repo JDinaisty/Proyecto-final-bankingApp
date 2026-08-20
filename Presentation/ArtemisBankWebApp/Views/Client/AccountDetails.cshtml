@@ -1,0 +1,48 @@
+﻿@model Core.Domain.Entities.SavingsAccount
+@{
+    ViewData["Title"] = "Detalles de Cuenta";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Movimientos de la Cuenta: <span class="font-monospace">@Model?.AccountNumber</span></h2>
+        <a asp-action="Index" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Volver atrás</a>
+    </div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="text-success mb-3">Balance Actual: RD$ @Model?.Balance.ToString("N2")</h5>
+            <hr />
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Origen</th>
+                        <th>Beneficiario</th>
+                        <th class="text-end">Monto</th>
+                        <th class="text-center">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.Transactions != null && Model.Transactions.Any())
+                    {
+                        foreach (var tx in Model.Transactions.OrderByDescending(t => t.TransactionDate))
+                        {
+                            <tr>
+                                <td>@tx.TransactionDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td><span class="badge @(tx.TransactionType == "CRÉDITO" ? "bg-success" : "bg-danger")">@tx.TransactionType</span></td>
+                                <td class="font-monospace">@tx.Origin</td>
+                                <td class="font-monospace">@tx.Beneficiary</td>
+                                <td class="text-end fw-bold">RD$ @tx.Amount.ToString("N2")</td>
+                                <td class="text-center"><span class="badge bg-primary">@tx.Status</span></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" class="text-center text-muted">No hay transacciones registradas en esta cuenta.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

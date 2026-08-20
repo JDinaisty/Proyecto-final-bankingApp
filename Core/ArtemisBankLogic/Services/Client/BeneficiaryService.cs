@@ -77,7 +77,6 @@ namespace ArtemisBankLogic.Services.Client
                 if (existingBeneficiary != null)
                     return new ResponseDto<BeneficiaryViewModel> { HasError = true, Error = "Esta cuenta ya se encuentra registrada como beneficiario." };
 
-                // Obtener datos del cliente dueño de la cuenta a través de Identity (IUserQueriesService)
                 var accountOwnerResponse = await _userQueriesService.GetByIdAsync(account.ClientId);
                 if (accountOwnerResponse.HasError || accountOwnerResponse.Data == null)
                     return new ResponseDto<BeneficiaryViewModel> { HasError = true, Error = "No se pudieron obtener los datos del titular de la cuenta destino." };
@@ -95,13 +94,14 @@ namespace ArtemisBankLogic.Services.Client
 
                 await _beneficiaryWriteRepo.CreateAsync(beneficiary);
 
-                _logger.LogInformation("Beneficiario {AccountId} agregado exitosamente por {ClientId}", vm.AccountNumber, clientId);
+                _logger.LogInformation("Beneficiario agregado exitosamente. Cuenta: {AccountId} añadida por el cliente {ClientId}.",
+                    vm.AccountNumber, clientId);
 
                 return new ResponseDto<BeneficiaryViewModel> { HasError = false, Data = _mapper.Map<BeneficiaryViewModel>(beneficiary) };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al crear beneficiario.");
+                _logger.LogError(ex, "Error interno al crear el beneficiario {AccountNumber} para el cliente {ClientId}.", vm.AccountNumber, clientId);
                 return new ResponseDto<BeneficiaryViewModel> { HasError = true, Error = "Error interno al procesar la solicitud para crear un beneficiario." };
             }
         }
@@ -118,13 +118,15 @@ namespace ArtemisBankLogic.Services.Client
                     return new ResponseDto { HasError = true, Error = "Beneficiario no encontrado o no pertenece a este cliente." };
 
                 await _beneficiaryWriteRepo.DeleteAsync(beneficiary.Id);
-                _logger.LogInformation("Beneficiario {BeneficiaryId} eliminado por el cliente {ClientId}", id, clientId);
+
+                _logger.LogInformation("Beneficiario eliminado exitosamente. BeneficiarioId: {BeneficiaryId} eliminado por el cliente {ClientId}.",
+                    id, clientId);
 
                 return new ResponseDto { HasError = false };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al eliminar beneficiario.");
+                _logger.LogError(ex, "Error interno al eliminar el beneficiario {BeneficiaryId} del cliente {ClientId}.", id, clientId);
                 return new ResponseDto { HasError = true, Error = "Error interno al eliminar el beneficiario." };
             }
         }
