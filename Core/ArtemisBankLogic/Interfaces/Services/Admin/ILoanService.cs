@@ -7,5 +7,6 @@ namespace ArtemisBankLogic.Interfaces.Services.Admin
     {
         Task<ResponseDto> AssignLoanAsync(LoanSaveViewModel vm, string adminUserName);
         Task<ResponseDto> UpdateInterestRateAsync(Guid loanId, decimal newRate);
+        Task ProcessOverdueLoansAsync();
     }
 }

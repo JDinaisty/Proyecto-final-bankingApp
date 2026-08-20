@@ -21,8 +21,8 @@ namespace ArtemisBankLogic.Services.Admin
         private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
         private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
-        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;   // <-- NUEVO REPOSITORIO
-        private readonly IGenericWriteRepository<AmortizationQuota> _quotaWriteRepo; // <-- NUEVO REPOSITORIO
+        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;  
+        private readonly IGenericWriteRepository<AmortizationQuota> _quotaWriteRepo; 
         private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
 
@@ -33,8 +33,8 @@ namespace ArtemisBankLogic.Services.Admin
             IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
             IGenericWriteRepository<Transaction> transactionWriteRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IGenericReadRepository<AmortizationQuota> quotaReadRepo,   // <-- INYECTADO
-            IGenericWriteRepository<AmortizationQuota> quotaWriteRepo, // <-- INYECTADO
+            IGenericReadRepository<AmortizationQuota> quotaReadRepo,   
+            IGenericWriteRepository<AmortizationQuota> quotaWriteRepo,
             IUserQueriesService userQueriesService,
             IEmailService emailService)
         {
@@ -44,8 +44,8 @@ namespace ArtemisBankLogic.Services.Admin
             _savingsWriteRepo = savingsWriteRepo;
             _transactionWriteRepo = transactionWriteRepo;
             _creditCardReadRepo = creditCardReadRepo;
-            _quotaReadRepo = quotaReadRepo;     // <-- ASIGNADO
-            _quotaWriteRepo = quotaWriteRepo;   // <-- ASIGNADO
+            _quotaReadRepo = quotaReadRepo;     
+            _quotaWriteRepo = quotaWriteRepo;   
             _userQueriesService = userQueriesService;
             _emailService = emailService;
         }
@@ -342,6 +342,38 @@ namespace ArtemisBankLogic.Services.Admin
         {
             var random = new Random();
             return random.Next(100000000, 999999999).ToString();
+        }
+        public async Task ProcessOverdueLoansAsync()
+        {
+            // 1. Obtener todos los préstamos activos
+            var allLoans = await _loanReadRepo.GetAllAsync();
+            var activeLoans = allLoans.Where(l => l.Status == "Activo").ToList();
+
+            // 2. Obtener todas las cuotas
+            var allQuotas = await _quotaReadRepo.GetAllAsync();
+
+            // 3. Evaluar cuotas por cada préstamo activo
+            foreach (var loan in activeLoans)
+            {
+                var loanQuotas = allQuotas.Where(q => q.LoanId == loan.Id).ToList();
+
+                foreach (var quota in loanQuotas)
+                {
+                    // Regla A: Marcar como atrasada si la fecha ya pasó y NO está pagada completamente
+                    if (quota.PaymentStatus != "Pagada" && quota.DueDate.Date < DateTime.Today)
+                    {
+                        if (!quota.IsLate) // Solo actualizar si hay un cambio en el estado
+                        {
+                            await _quotaWriteRepo.UpdateAsync(quota.Id, q => q.IsLate = true);
+                        }
+                    }
+                    // Regla B: Si una cuota atrasada es pagada posteriormente, quitar el atraso
+                    else if (quota.PaymentStatus == "Pagada" && quota.IsLate)
+                    {
+                        await _quotaWriteRepo.UpdateAsync(quota.Id, q => q.IsLate = false);
+                    }
+                }
+            }
         }
     }
 }
