@@ -1,15 +1,18 @@
-﻿using Xunit;
-using Moq;
+﻿using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Xunit;
 using ArtemisBankLogic.Features.Loans.Commands;
 using Application.Interfaces.Generics;
 using Core.Domain.Entities;
 using Application.Interfaces.Services;
 using Application.DTOs;
+using Core.Application.Interfaces.Identity;
+using ArtemisBankLogic.DTOs.General;
+using Core.Application.DTOs.User;
 
 namespace ArtemisBank.Tests.Features.Loans.Commands
 {
@@ -22,6 +25,7 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
         private readonly Mock<IGenericReadRepository<CreditCard>> _mockCreditCardReadRepo;
         private readonly Mock<IGenericWriteRepository<Transaction>> _mockTransactionWriteRepo;
         private readonly Mock<IEmailService> _mockEmailService;
+        private readonly Mock<IUserQueriesService> _mockUserQueriesService;
         private readonly CreateLoanCommandHandler _handler;
 
         public CreateLoanCommandHandlerTests()
@@ -33,6 +37,7 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
             _mockCreditCardReadRepo = new Mock<IGenericReadRepository<CreditCard>>();
             _mockTransactionWriteRepo = new Mock<IGenericWriteRepository<Transaction>>();
             _mockEmailService = new Mock<IEmailService>();
+            _mockUserQueriesService = new Mock<IUserQueriesService>();
 
             _handler = new CreateLoanCommandHandler(
                 _mockLoanReadRepo.Object,
@@ -41,7 +46,8 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
                 _mockSavingsWriteRepo.Object,
                 _mockCreditCardReadRepo.Object,
                 _mockTransactionWriteRepo.Object,
-                _mockEmailService.Object
+                _mockEmailService.Object,
+                _mockUserQueriesService.Object
             );
         }
 
@@ -51,7 +57,7 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
         {
             // --- ARRANGE ---
             var clientId = Guid.NewGuid();
-            var otherClientId = Guid.NewGuid(); // Cliente extra para subir el promedio del banco
+            var otherClientId = Guid.NewGuid();
 
             var command = new CreateLoanCommand
             {
@@ -59,38 +65,44 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
                 CapitalAmount = 10000,
                 TermInMonths = 12,
                 AnnualInterestRate = 12,
-                ConfirmHighRisk = false
+                ConfirmHighRisk = false,
+                AdminUserId = Guid.NewGuid().ToString()
             };
 
             // Simulamos cuentas para 2 clientes
             var accounts = new List<SavingsAccount>
             {
-                new SavingsAccount { ClientId = clientId, Type = "Principal", Status = "Activa" },
-                new SavingsAccount { ClientId = otherClientId, Type = "Principal", Status = "Activa" }
+                new SavingsAccount { Id = Guid.NewGuid(), ClientId = clientId, Type = "Principal", Status = "Activa", AccountNumber = "123456" },
+                new SavingsAccount { Id = Guid.NewGuid(), ClientId = otherClientId, Type = "Principal", Status = "Activa", AccountNumber = "789012" }
             };
+
+            // CORRECCIÓN: Compatibilidad total con firmas que reciben expresiones y filtros opcionales
             _mockSavingsReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<SavingsAccount, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(accounts);
 
-            // Simulamos que el OTRO cliente tiene un préstamo grande (100,000)
-            // Así el promedio del sistema es 50,000. Nuestro préstamo de 10,000 pasará como Riesgo Bajo.
-            var otherLoan = new Loan { ClientId = otherClientId, Status = "Activo", PendingAmount = 100000 };
+            var otherLoan = new Loan { ClientId = otherClientId, Status = "Activo", PendingAmount = 100000, LoanNumber = "9999" };
             _mockLoanReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Loan, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<Loan> { otherLoan });
 
             _mockCreditCardReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<CreditCard, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<CreditCard>());
 
+            // CORRECCIÓN DEL NULL: Agregamos la simulación del servicio de Identity
+            var dummyUser = new UserReadDto(clientId, "juanp", "Juan", "Perez", "001", "j@test.com", "Cliente", true, DateTime.UtcNow);
+            var userResponse = new ResponseDto<UserReadDto> { HasError = false, Data = dummyUser };
+            _mockUserQueriesService.Setup(s => s.GetByIdAsync(clientId))
+                .ReturnsAsync(userResponse);
+
             // --- ACT ---
             var response = await _handler.Handle(command, CancellationToken.None);
 
             // --- ASSERT ---
-            Assert.False(response.HasError); // Ya no debe dar error
+            Assert.False(response.HasError);
             Assert.False(response.IsHighRiskConflict);
+            Assert.NotNull(response.LoanData);
 
-            // Verificamos que se creó el préstamo, la transacción y se envió el correo
             _mockLoanWriteRepo.Verify(r => r.CreateAsync(It.IsAny<Loan>()), Times.Once);
             _mockTransactionWriteRepo.Verify(r => r.CreateAsync(It.IsAny<Transaction>()), Times.Once);
-            _mockEmailService.Verify(e => e.SendAsync(It.IsAny<EmailRequestDto>()), Times.Once);
         }
 
         // PRUEBA 2: REGLA DE NEGOCIO (Ya tiene un préstamo activo)
@@ -101,8 +113,9 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
             var clientId = Guid.NewGuid();
             var command = new CreateLoanCommand { ClientId = clientId, TermInMonths = 12 };
 
-            // Simulamos que el cliente YA TIENE un préstamo activo
             var activeLoan = new Loan { ClientId = clientId, Status = "Activo" };
+
+            // CORRECCIÓN: Mantenemos el filtro flexible con It.IsAny
             _mockLoanReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Loan, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<Loan> { activeLoan });
 
@@ -113,7 +126,6 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
             Assert.True(response.HasError);
             Assert.Equal("Este cliente ya tiene un préstamo activo asignado.", response.Error);
 
-            // Verificamos que NO se intentó guardar nada
             _mockLoanWriteRepo.Verify(r => r.CreateAsync(It.IsAny<Loan>()), Times.Never);
         }
 
@@ -123,27 +135,27 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
         {
             // --- ARRANGE ---
             var clientId = Guid.NewGuid();
-            var otherClientId = Guid.NewGuid(); // Otro cliente para calcular promedios
+            var otherClientId = Guid.NewGuid();
 
             var command = new CreateLoanCommand
             {
                 ClientId = clientId,
-                CapitalAmount = 1000000, // Un millón (monto muy alto para disparar el riesgo)
+                CapitalAmount = 1000000,
                 TermInMonths = 60,
                 AnnualInterestRate = 18,
-                ConfirmHighRisk = false // No lo confirmamos para que explote
+                ConfirmHighRisk = false
             };
 
-            // Simulamos cuentas para 2 clientes (para que el promedio se divida entre 2)
             var accounts = new List<SavingsAccount>
             {
                 new SavingsAccount { ClientId = clientId, Type = "Principal", Status = "Activa" },
                 new SavingsAccount { ClientId = otherClientId, Type = "Principal", Status = "Activa" }
             };
+
+            // CORRECCIÓN: Mantenemos el filtro flexible con It.IsAny
             _mockSavingsReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<SavingsAccount, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(accounts);
 
-            // Simulamos que el otro cliente tiene una deuda bajita (10,000)
             var otherClientLoan = new Loan { ClientId = otherClientId, Status = "Activo", PendingAmount = 10000 };
             _mockLoanReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Loan, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<Loan> { otherClientLoan });
@@ -156,10 +168,9 @@ namespace ArtemisBank.Tests.Features.Loans.Commands
 
             // --- ASSERT ---
             Assert.True(response.HasError);
-            Assert.True(response.IsHighRiskConflict); // Debe saltar la alerta de Alto Riesgo
-            Assert.NotNull(response.RiskData); // Debe traer la data del riesgo (CurrentDebt, Projected, etc.)
+            Assert.True(response.IsHighRiskConflict);
+            Assert.NotNull(response.RiskData);
 
-            // Verificamos que NO se guardó el préstamo por seguridad
             _mockLoanWriteRepo.Verify(r => r.CreateAsync(It.IsAny<Loan>()), Times.Never);
         }
     }

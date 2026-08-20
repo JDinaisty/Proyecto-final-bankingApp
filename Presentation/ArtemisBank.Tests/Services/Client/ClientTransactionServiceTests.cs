@@ -1,5 +1,4 @@
-﻿using Application.DTOs;
-using Application.Interfaces.Generics;
+﻿using Application.Interfaces.Generics;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
 using ArtemisBankLogic.Interfaces.Services; // Necesario para ITransactionProcessingService
@@ -10,11 +9,7 @@ using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Client
 {
@@ -44,8 +39,6 @@ namespace ArtemisBank.Tests.Services.Client
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
             _mockLogger = new Mock<ILogger<ClientTransactionService>>();
 
-
-            // CORRECCIÓN: Firma exacta de 8 argumentos del constructor real de ClientTransactionService
             _service = new ClientTransactionService(
                 _mockSavingsReadRepo.Object,
                 _mockCardReadRepo.Object,
@@ -91,7 +84,6 @@ namespace ArtemisBank.Tests.Services.Client
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificación utilizando el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(sourceAccId, vm.Amount, false), Times.Once);
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(destAccount.Id, vm.Amount, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Exactly(2));
@@ -127,7 +119,6 @@ namespace ArtemisBank.Tests.Services.Client
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificación mediante el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.UpdateCreditCardDebtAsync(cardId, 2000m, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Once);
         }
@@ -160,7 +151,6 @@ namespace ArtemisBank.Tests.Services.Client
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificación mediante el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(sourceAccId, vm.Amount, false), Times.Once);
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(destAccId, vm.Amount, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Exactly(2));

@@ -1,9 +1,4 @@
-﻿using Xunit;
-using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Moq;
 using ArtemisBankLogic.Services.Admin;
 using ArtemisBankLogic.ViewModels.UserVM;
 using Application.Interfaces.Generics;
@@ -21,7 +16,6 @@ namespace ArtemisBank.Tests.Services.Admin
 {
     public class UserServiceTests
     {
-        // SOLUCIÓN: Declaración estricta de tipos genéricos en los mocks para evitar errores de compilación
         private readonly Mock<IUserQueriesService> _mockUserQueriesService;
         private readonly Mock<IUserManagementService> _mockUserManagementService;
         private readonly Mock<IUserStatusService> _mockUserStatusService;
@@ -74,7 +68,6 @@ namespace ArtemisBank.Tests.Services.Admin
         [Fact]
         public async Task CreateUserAsync_ShouldCreateAccountAndTransaction_WhenRoleIsClienteAndInitialAmountProvided()
         {
-            // CORRECCIÓN: Se añade explicitamente el UserName al ViewModel para que el FirstOrDefault lo encuentre
             var vm = new UserSaveViewModel { Role = "Cliente", UserName = "juanp", InitialAmount = 1500m };
             var userId = Guid.NewGuid();
 

@@ -7,7 +7,7 @@ namespace Core.Application.Features.Users.Commands.ToggleUserStatus
     public class ToggleUserStatusCommand : IRequest<ResponseDto>
     {
         public string Id { get; set; } = string.Empty;
-        public bool Status { get; set; } // Opcional, dependiendo de si obligas a enviar true/false
+        public bool Status { get; set; }
     }
 
     public class ToggleUserStatusCommandHandler : IRequestHandler<ToggleUserStatusCommand, ResponseDto>

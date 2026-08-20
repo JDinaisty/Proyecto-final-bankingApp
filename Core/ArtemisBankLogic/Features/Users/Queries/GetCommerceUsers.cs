@@ -18,7 +18,7 @@ namespace Core.Application.Features.Users.Queries.GetCommerceUsers
 
         public async Task<ResponseDto<IReadOnlyList<UserViewModel>>> Handle(GetCommerceUsersQuery request, CancellationToken cancellationToken)
         {
-            return await _userService.GetAllUsersAsync("Comercio"); // Forzamos el filtro de comercio
+            return await _userService.GetAllUsersAsync("Comercio");
         }
     }
 }

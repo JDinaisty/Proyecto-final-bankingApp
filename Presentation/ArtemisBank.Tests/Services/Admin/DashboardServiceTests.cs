@@ -6,11 +6,7 @@ using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Admin
 {
@@ -67,7 +63,6 @@ namespace ArtemisBank.Tests.Services.Admin
             var loans = new List<Loan> { new Loan { Status = "Activo", PendingAmount = 10000m } };
             var cards = new List<CreditCard> { new CreditCard { Status = "Activa", CurrentDebt = 5000m } };
 
-            // FIX CS0854: Pasamos los parámetros de expresión y strings opcionales explícitamente a Moq
             _mockTransactionRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Transaction, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(transactions);
 
@@ -113,7 +108,6 @@ namespace ArtemisBank.Tests.Services.Admin
                 new Transaction { TransactionDate = today, CashierId = cashierId, Status = "APROBADA", TransactionType = "DÉBITO", Beneficiary = "1234", Origin = "ACC" }
             };
 
-            // FIX CS0854 aplicado aquí también
             _mockTransactionRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Transaction, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(transactions);
 

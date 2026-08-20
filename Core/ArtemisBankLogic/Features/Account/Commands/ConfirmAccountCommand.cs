@@ -17,9 +17,6 @@ namespace Core.Application.Features.Account.Commands.ConfirmAccount
 
         public async Task<ResponseDto> Handle(ConfirmAccountCommand request, CancellationToken cancellationToken)
         {
-            // NOTA: ConfrimAccountAsync de tu servicio actual pide UserId y Token.
-            // Si en la API solo envías el Token, deberás extraer el UserId aquí o pasarlo como "dummy" temporal
-            // Ejemplo asumiendo que tu servicio fue ajustado o lo extraes:
             return await _userStatusService.ConfrimAccountAsync(request.userName, request.Token);
         }
     }

@@ -1,5 +1,4 @@
-﻿using Application.DTOs;
-using Application.Interfaces.Generics;
+﻿using Application.Interfaces.Generics;
 using Application.Interfaces.Services;
 using ArtemisBankLogic.DTOs.General;
 using ArtemisBankLogic.Interfaces.Services;
@@ -10,11 +9,7 @@ using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Admin
 {
@@ -44,7 +39,6 @@ namespace ArtemisBank.Tests.Services.Admin
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
             _mockLogger = new Mock<ILogger<LoanService>>();
 
-            // CORRECCIÓN: Firma exacta de 8 argumentos del constructor real de LoanService
             _service = new LoanService(
                 _mockLoanReadRepo.Object,
                 _mockSavingsReadRepo.Object,
@@ -118,7 +112,6 @@ namespace ArtemisBank.Tests.Services.Admin
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificaciones mediante el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.CreateLoanAsync(It.IsAny<Loan>()), Times.Once);
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(mainAccount.Id, vm.CapitalAmount, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Once);
@@ -155,7 +148,6 @@ namespace ArtemisBank.Tests.Services.Admin
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificaciones mediante el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.UpdateAmortizationQuotaAsync(quotaId, It.IsAny<Action<AmortizationQuota>>()), Times.Once);
             _mockTransactionProcessor.Verify(p => p.UpdateLoanInterestRateAsync(loanId, 15m, It.IsAny<decimal>()), Times.Once);
         }

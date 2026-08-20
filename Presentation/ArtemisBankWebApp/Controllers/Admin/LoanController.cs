@@ -20,7 +20,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
         private readonly ILoanService _loanService;
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
-        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo; // <-- NUEVO: Repositorio de Cuotas
+        private readonly IGenericReadRepository<AmortizationQuota> _quotaReadRepo;
         private readonly IUserQueriesService _userQueriesService;
         private readonly IMapper _mapper;
 
@@ -28,19 +28,18 @@ namespace ArtemisBankWebApp.Controllers.Admin
             ILoanService loanService,
             IGenericReadRepository<Loan> loanReadRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
-            IGenericReadRepository<AmortizationQuota> quotaReadRepo, // <-- NUEVO
+            IGenericReadRepository<AmortizationQuota> quotaReadRepo,
             IUserQueriesService userQueriesService,
             IMapper mapper)
         {
             _loanService = loanService;
             _loanReadRepo = loanReadRepo;
             _creditCardReadRepo = creditCardReadRepo;
-            _quotaReadRepo = quotaReadRepo; // <-- NUEVO
+            _quotaReadRepo = quotaReadRepo;
             _userQueriesService = userQueriesService;
             _mapper = mapper;
         }
 
-        // --- 1. PANTALLA INICIAL (LISTADO) ---
         [HttpGet]
         public async Task<IActionResult> Index(string? identification, string status = "Activos", int page = 1)
         {
@@ -78,7 +77,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             var viewModels = _mapper.Map<List<LoanViewModel>>(pagedLoans);
 
-            // NUEVO: Traemos todas las cuotas de la base de datos
             var allQuotas = await _quotaReadRepo.GetAllAsync();
 
             foreach (var vm in viewModels)
@@ -87,7 +85,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
                 var clientObj = allClients.FirstOrDefault(c => c.id.ToString().ToLower() == vm.ClientId.ToString().ToLower());
                 vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
 
-                // NUEVO: Filtramos y contamos las cuotas exactas de este préstamo
                 var loanQuotas = allQuotas.Where(q => q.LoanId == vm.Id).ToList();
                 vm.TotalInstallments = loanQuotas.Count;
                 vm.PaidInstallments = loanQuotas.Count(q => q.PaymentStatus == "Pagada");
@@ -102,7 +99,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return View(viewModels);
         }
 
-        // --- 2. ASIGNAR PRÉSTAMO (GET) ---
         [HttpGet]
         public async Task<IActionResult> Create(string? identification)
         {
@@ -110,7 +106,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return View(new LoanSaveViewModel());
         }
 
-        // --- 3. ASIGNAR PRÉSTAMO (POST) ---
         [HttpPost]
         public async Task<IActionResult> Create(LoanSaveViewModel vm)
         {
@@ -141,7 +136,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return RedirectToAction(nameof(Index));
         }
 
-        // --- 4. VER DETALLES / TABLA DE AMORTIZACIÓN ---
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
@@ -158,8 +152,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             var clientObj = allClients.FirstOrDefault(c => c.id .ToString().ToLower() == vm.ClientId.ToString().ToLower());
             vm.ClientFullName = clientObj != null ? $"{clientObj.FirstName} {clientObj.LastName}" : "Desconocido";
-
-            // NUEVO: Buscamos las cuotas directamente con el repositorio
             var allQuotas = await _quotaReadRepo.GetAllAsync();
             var loanQuotasEntities = allQuotas.Where(q => q.LoanId == id).OrderBy(q => q.InstallmentNumber).ToList();
 
@@ -175,7 +167,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return View(vm);
         }
 
-        // --- 5. EDITAR TASA DE INTERÉS (GET) ---
         [HttpGet]
         public async Task<IActionResult> Edit(Guid id)
         {
@@ -192,7 +183,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return View(vm);
         }
 
-        // --- 6. EDITAR TASA DE INTERÉS (POST) ---
         [HttpPost]
         public async Task<IActionResult> Edit(LoanUpdateRateViewModel vm)
         {
@@ -209,7 +199,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return RedirectToAction(nameof(Index));
         }
 
-        // --- METODO DE AYUDA ---
         private async Task LoadClientsToViewBag(string? identification = null)
         {
             var activeClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);

@@ -1,11 +1,8 @@
-﻿using System;
-using System.Security.Claims;
-using System.Threading.Tasks;
+﻿using System.Security.Claims;
 using ArtemisBankLogic.ViewModels.ClientTransactionVM;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Linq;
 using ArtemisBankLogic.Interfaces.Services.Client;
 using ArtemisBankLogic.Interfaces.Services.Admin;
 
@@ -16,16 +13,16 @@ namespace ArtemisBankWebApp.Controllers.Client
     {
         private readonly ICashAdvanceService _cashAdvanceService;
         private readonly ICreditCardService _creditCardService;
-        private readonly ISavingsAccountService _savingsAccountService; // <-- Descomentado
+        private readonly ISavingsAccountService _savingsAccountService;
 
         public CashAdvanceController(
             ICashAdvanceService cashAdvanceService,
             ICreditCardService creditCardService,
-            ISavingsAccountService savingsAccountService) // <-- Descomentado
+            ISavingsAccountService savingsAccountService)
         {
             _cashAdvanceService = cashAdvanceService;
             _creditCardService = creditCardService;
-            _savingsAccountService = savingsAccountService; // <-- Descomentado
+            _savingsAccountService = savingsAccountService;
         }
 
         [HttpGet]
@@ -51,9 +48,6 @@ namespace ArtemisBankWebApp.Controllers.Client
 
             if (response.HasError)
             {
-                // Si el error fue por correo, el proceso fue exitoso de todas formas.
-                // En nuestra lógica de servicio, atrapamos el error del correo internamente,
-                // así que si llega aquí con HasError = true, significa que falló financieramente o por validación.
                 TempData["ErrorMessage"] = response.Error;
                 await LoadDropdownsAsync();
                 return View("Index", model);
@@ -67,13 +61,9 @@ namespace ArtemisBankWebApp.Controllers.Client
         {
             var clientId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            // Asumiendo que GetAllAsync en CreditCardService no filtra por cliente actualmente, 
-            // traemos las activas y filtramos por el cliente.
             var allCardsResponse = await _creditCardService.GetAllAsync("Activa", null);
             var clientCards = allCardsResponse.Data?.Where(c => c.ClientId.ToString() == clientId).ToList();
 
-            // Lo mismo para las cuentas. Asegúrate de tener este método en tu ISavingsAccountService
-            // Si el método se llama diferente, ajusta esta línea.
             var allAccountsResponse = await _savingsAccountService.GetAllAsync("Activa", null);
             var clientAccounts = allAccountsResponse.Data?.Where(a => a.ClientId.ToString() == clientId).ToList();
 

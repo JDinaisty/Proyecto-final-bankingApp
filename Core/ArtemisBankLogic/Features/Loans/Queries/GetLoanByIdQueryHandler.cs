@@ -35,7 +35,6 @@ namespace ArtemisBankLogic.Features.Loans.Queries
                 return response;
             }
 
-            // AQUÍ ESTÁ EL SECRETO: Pasamos "AmortizationQuotas" como parámetro de inclusión
             var loans = await _loanReadRepo.GetAllAsync(l => l.Id == loanId, "AmortizationQuotas");
             var loan = loans.FirstOrDefault();
 

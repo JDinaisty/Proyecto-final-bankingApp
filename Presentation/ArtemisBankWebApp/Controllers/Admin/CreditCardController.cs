@@ -1,11 +1,13 @@
-﻿using Core.Application.Interfaces.Identity;
+﻿using Application.Interfaces.Generics;
+using ArtemisBankLogic.DTOs.General;
+using ArtemisBankLogic.Interfaces.Services.Admin;
+using ArtemisBankLogic.ViewModels.CreditCardVM;
+using Core.Application.DTOs.User;
+using Core.Application.Interfaces.Identity;
+using Core.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using ArtemisBankLogic.DTOs.General;
-using Core.Application.DTOs.User;
-using ArtemisBankLogic.Interfaces.Services.Admin;
-using ArtemisBankLogic.ViewModels.CreditCardVM;
 
 namespace ArtemisBankWebApp.Controllers.Admin
 {
@@ -14,12 +16,16 @@ namespace ArtemisBankWebApp.Controllers.Admin
     {
         private readonly ICreditCardService _creditCardService;
         private readonly IUserQueriesService _userQueriesService;
+        private readonly IGenericReadRepository<Loan> _loanReadRepo;
 
-        public CreditCardController(ICreditCardService creditCardService,
-                                    IUserQueriesService userQueriesService)
+        public CreditCardController(
+            ICreditCardService creditCardService,
+            IUserQueriesService userQueriesService,
+            IGenericReadRepository<Loan> loanReadRepo)
         {
             _creditCardService = creditCardService;
             _userQueriesService = userQueriesService;
+            _loanReadRepo = loanReadRepo;
         }
 
         public async Task<IActionResult> Index(string identification = "", string status = "Activa", int page = 1)
@@ -32,56 +38,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
         public async Task<IActionResult> Create()
         {
-            // 1. Obtener todos los usuarios desde Identity
-            var allUsersResponse = await _userQueriesService.GetAllAsync(null);
-
-            // 2. Filtrar únicamente los Clientes Activos
-            var activeClients = new List<UserReadDto>();
-            if (!allUsersResponse.HasError && allUsersResponse.Data != null)
-            {
-                activeClients = allUsersResponse.Data
-                                .Where(u => u.Role == "Cliente" && u.IsActive)
-                                .ToList();
-            }
-
-            // 3. Calcular la deuda promedio de todos los clientes activos (Como lo exige el doc funcional)
-            // Ya que la deuda requiere leer los préstamos y tarjetas, lo calcularemos consultando el servicio.
-            // Para simplificar aquí, consultaremos todas las tarjetas y calcularemos
-            // (Si tienes un IClientService o IDashboardService que calcule esto, es mejor inyectarlo aquí)
-            decimal totalDebt = 0m;
-            int activeClientsCount = activeClients.Count;
-
-            var allCardsResponse = await _creditCardService.GetAllAsync("Activa", null);
-            if (!allCardsResponse.HasError && allCardsResponse.Data != null)
-            {
-                // Sumar la deuda de las tarjetas de los clientes activos
-                foreach (var card in allCardsResponse.Data)
-                {
-                    totalDebt += card.CurrentDebt;
-                }
-            }
-
-            // Nota: Aquí faltaría sumar la deuda de los PRÉSTAMOS para que sea exacto al documento,
-            // pero asumiendo que integrarás el ILoanService luego, dejaremos el cálculo base listo.
-
-            decimal deudaPromedioCalculada = activeClientsCount > 0 ? (totalDebt / activeClientsCount) : 0m;
-
-            // 4. Crear un listado anónimo/ViewModel para la vista con lo que requiere la tabla
-            var clientsToView = activeClients.Select(c => new
-            {
-                Id = c.id,
-                Identification = c.Identification,
-                FirstName = c.FirstName,
-                LastName = c.LastName,
-                Email = c.Email,
-                // Simulando la deuda por cliente (Idealmente debes calcularla por cliente)
-                TotalDebt = allCardsResponse.Data?.Where(card => card.ClientFullName.Contains(c.FirstName)).Sum(card => card.CurrentDebt) ?? 0m
-            }).ToList();
-
-
-            ViewBag.ActiveClients = clientsToView;
-            ViewBag.AverageDebt = deudaPromedioCalculada;
-
+            await LoadCreateViewBagsAsync();
             return View(new CreditCardSaveViewModel());
         }
 
@@ -91,7 +48,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
         {
             if (!ModelState.IsValid)
             {
-                // Si el modelo no es válido, hay que recargar ViewBag para que la vista no se caiga
                 await LoadCreateViewBagsAsync();
                 return View(model);
             }
@@ -184,32 +140,55 @@ namespace ArtemisBankWebApp.Controllers.Admin
         // Método auxiliar para recargar los ViewBags si el ModelState falla en el POST
         private async Task LoadCreateViewBagsAsync()
         {
+            // 1. Obtener clientes activos desde Identity
             var allUsersResponse = await _userQueriesService.GetAllAsync(null);
             var activeClients = new List<UserReadDto>();
             if (!allUsersResponse.HasError && allUsersResponse.Data != null)
-                activeClients = allUsersResponse.Data.Where(u => u.Role == "Cliente" && u.IsActive).ToList();
+            {
+                activeClients = allUsersResponse.Data
+                                .Where(u => u.Role == "Cliente" && u.IsActive)
+                                .ToList();
+            }
 
-            decimal totalDebt = 0m;
+            // 2. Traer todas las tarjetas activas y préstamos activos del sistema
+            var allCardsResponse = await _creditCardService.GetAllAsync("Activa", null);
+            var allLoans = await _loanReadRepo.GetAllAsync();
+            var activeLoans = allLoans?.Where(l => l.Status == "Activo").ToList() ?? new List<Loan>();
+
+            decimal grandTotalSystemDebt = 0m;
             int activeClientsCount = activeClients.Count;
 
-            var allCardsResponse = await _creditCardService.GetAllAsync("Activa", null);
-            if (!allCardsResponse.HasError && allCardsResponse.Data != null)
-                totalDebt = allCardsResponse.Data.Sum(c => c.CurrentDebt);
+            // 3. Construir la lista de clientes con su deuda real calculada por ID
+            var clientsToView = activeClients.Select(c => {
+                // Sumar la deuda de las tarjetas de este cliente específico
+                decimal cardDebt = allCardsResponse.Data?
+                    .Where(card => card.ClientId == c.id.ToString())
+                    .Sum(card => card.CurrentDebt) ?? 0m;
 
-            decimal deudaPromedioCalculada = activeClientsCount > 0 ? (totalDebt / activeClientsCount) : 0m;
+                // Sumar la deuda de los préstamos de este cliente específico
+                decimal loanDebt = activeLoans
+                    .Where(loan => loan.ClientId == c.id)
+                    .Sum(loan => loan.PendingAmount);
 
-            var clientsToView = activeClients.Select(c => new
-            {
-                Id = c.id,
-                Identification = c.Identification,
-                FirstName = c.FirstName,
-                LastName = c.LastName,
-                Email = c.Email,
-                TotalDebt = allCardsResponse.Data?.Where(card => card.ClientFullName.Contains(c.FirstName)).Sum(card => card.CurrentDebt) ?? 0m
+                decimal clientTotalDebt = cardDebt + loanDebt;
+                grandTotalSystemDebt += clientTotalDebt;
+
+                return new
+                {
+                    Id = c.id,
+                    Identification = c.Identification,
+                    FirstName = c.FirstName,
+                    LastName = c.LastName,
+                    Email = c.Email,
+                    TotalDebt = clientTotalDebt // <--- Deuda exacta por cliente
+                };
             }).ToList();
 
+            // 4. Calcular el Monto Promedio de Deuda por Cliente (Deuda Total / Cantidad de Clientes Activos)
+            decimal promedioDeudaSistema = activeClientsCount > 0 ? (grandTotalSystemDebt / activeClientsCount) : 0m;
+
             ViewBag.ActiveClients = clientsToView;
-            ViewBag.AverageDebt = deudaPromedioCalculada;
+            ViewBag.AverageDebt = promedioDeudaSistema;
         }
     }
 }

@@ -51,7 +51,6 @@ namespace ArtemisBankLogic.Features.HermesPay.Commands
 
             Guid targetCommerceId = request.UrlCommerceId;
 
-            // Regla de Comportamiento: Comercio usa su propio ID, ignora la URL
             if (request.UserRole == "Comercio")
             {
                 var userCommerce = allCommerces.FirstOrDefault(c => c.ApplicationUserId.ToString() == request.UserId);
@@ -86,7 +85,6 @@ namespace ArtemisBankLogic.Features.HermesPay.Commands
                 return response;
             }
 
-            // CORRECCIÓN CLAVE: Buscar la cuenta principal DEL COMERCIO, no la primera que aparezca en la BD
             var allAccounts = await _savingsReadRepo.GetAllAsync();
             var commerceMainAccount = allAccounts.FirstOrDefault(a => a.ClientId == commerceUserId && a.Type == "Principal" && a.Status == "Activa");
 
@@ -204,7 +202,6 @@ namespace ArtemisBankLogic.Features.HermesPay.Commands
 
                 await _emailService.SendAsync(new EmailRequestDto
                 {
-                    // En un escenario real, buscaríamos el User del card.ClientId para sacar su correo real.
                     To = "correo_del_cliente_de_la_tarjeta@artemis.com",
                     Subject = $"Consumo realizado con la tarjeta {lastFourDigits}",
                     HtmlBody = clientEmailBody
@@ -226,7 +223,7 @@ namespace ArtemisBankLogic.Features.HermesPay.Commands
 
                 await _emailService.SendAsync(new EmailRequestDto
                 {
-                    To = commerce.Email, // Usamos el correo real del comercio guardado en base de datos
+                    To = commerce.Email,
                     Subject = $"Pago recibido a través de tarjeta {lastFourDigits}",
                     HtmlBody = commerceEmailBody
                 });

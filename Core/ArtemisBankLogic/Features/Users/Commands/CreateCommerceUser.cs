@@ -90,8 +90,7 @@ namespace Core.Application.Features.Users.Commands.CreateCommerceUser
             }
             catch (Exception)
             {
-                // Si falla la actualización del comercio, idealmente habría que hacer rollback del usuario,
-                // pero por ahora regresamos un error para informar.
+
                 return new ResponseDto<UserViewModel> { HasError = true, Error = "Usuario creado, pero no se pudo vincular al comercio." };
             }
 

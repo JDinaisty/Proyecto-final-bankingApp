@@ -23,7 +23,7 @@ namespace ArtemisBankWebApp.Controllers.Admin
         private readonly IGenericReadRepository<Loan> _loanReadRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
         private readonly IUserQueriesService _userQueriesService;
-        private readonly IMapper _mapper; // <-- Inyectamos AutoMapper
+        private readonly IMapper _mapper;
 
         public SavingsAccountController(
             ISavingsAccountService savingsService,
@@ -43,7 +43,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             _mapper = mapper;
         }
 
-        // --- 1. LISTADO PRINCIPAL ---
         [HttpGet]
         public async Task<IActionResult> Index(string identification, string status = "Activas", string type = "Todas", int page = 1)
         {
@@ -63,7 +62,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
                 }
                 else
                 {
-                    // Asumimos que es comparando strings o Guids según tu Entity
                     accounts = accounts.Where(a => a.ClientId.ToString().ToLower() == searchClient.id.ToString().ToLower()).ToList();
                     if (!accounts.Any())
                         ViewBag.Error = "Este cliente no tiene cuentas de ahorro registradas.";
@@ -83,10 +81,8 @@ namespace ArtemisBankWebApp.Controllers.Admin
 
             var pagedAccounts = sortedAccounts.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
-            // 1. EL PODER DE AUTOMAPPER: Mapea todo automático de Entity a ViewModel
             var viewModels = _mapper.Map<List<SavingsAccountViewModel>>(pagedAccounts);
 
-            // 2. Asignamos el nombre del cliente cruzando con Identity
             foreach (var vm in viewModels)
             {
                 vm.ClientFullName = GetClientFullName(allClients, vm.ClientId);
@@ -101,7 +97,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return View(viewModels);
         }
 
-        // --- 2. ASIGNAR CUENTA SECUNDARIA (GET) ---
         [HttpGet]
         public async Task<IActionResult> Create(string identification)
         {
@@ -109,7 +104,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return View(new SavingsAccountSaveViewModel());
         }
 
-        // --- 3. ASIGNAR CUENTA SECUNDARIA (POST) ---
         [HttpPost]
         public async Task<IActionResult> Create(SavingsAccountSaveViewModel vm)
         {
@@ -132,7 +126,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             return RedirectToAction(nameof(Index));
         }
 
-        // --- 4. VER DETALLES (TRANSACCIONES) ---
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
@@ -145,7 +138,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             var inactiveClients = await _userQueriesService.GetUsersByRoleAsync("Cliente", false);
             var allClients = clients.Data.Concat(inactiveClients.Data).ToList();
 
-            // Mapeamos a ViewModel usando AutoMapper
             var accountVm = _mapper.Map<SavingsAccountViewModel>(account);
             accountVm.ClientFullName = GetClientFullName(allClients, account.ClientId);
 
@@ -157,13 +149,11 @@ namespace ArtemisBankWebApp.Controllers.Admin
                 .OrderByDescending(t => t.TransactionDate)
                 .ToList();
 
-            // Mapeamos el historial usando AutoMapper
             var accountTransactions = _mapper.Map<List<TransactionHistoryViewModel>>(accountTransactionsEntities);
 
             return View(accountTransactions);
         }
 
-        // --- 5. CANCELAR CUENTA (GET) ---
         [HttpGet]
         public async Task<IActionResult> Cancel(Guid id)
         {
@@ -175,13 +165,11 @@ namespace ArtemisBankWebApp.Controllers.Admin
                 return RedirectToAction(nameof(Index));
             }
 
-            // Mapeamos a ViewModel para no romper la Onion Architecture
             var vm = _mapper.Map<SavingsAccountViewModel>(account);
 
             return View(vm);
         }
 
-        // --- 6. CANCELAR CUENTA (POST) ---
         [HttpPost, ActionName("Cancel")]
         public async Task<IActionResult> CancelConfirmed(Guid id)
         {

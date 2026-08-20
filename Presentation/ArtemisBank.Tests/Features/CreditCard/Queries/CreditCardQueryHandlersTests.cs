@@ -5,11 +5,6 @@ using ArtemisBankLogic.ViewModels.CreditCardVM;
 using Core.Application.Features.CreditCards.Queries.GetAllCreditCards;
 using Core.Application.Features.CreditCards.Queries.GetCreditCardDetails;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.CreditCards.Queries
 {

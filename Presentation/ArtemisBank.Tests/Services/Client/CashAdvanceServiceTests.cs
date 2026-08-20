@@ -7,10 +7,7 @@ using ArtemisBankLogic.ViewModels.ClientTransactionVM;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Client
 {

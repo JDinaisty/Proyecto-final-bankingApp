@@ -23,7 +23,6 @@ namespace Infrastructure.Identity.Mappings
                     src.IsActiveAccount, // Mapea directamente IsActiveAccount al parámetro 'isActive'
                     src.CreatedAt
                 ))
-                // Esta línea asegura que la propiedad 'IsActive' se entienda correctamente si realizas proyecciones LinQ (.ProjectTo)
                 .ForMember(dest => dest.IsActive, opt => opt.MapFrom(src => src.IsActiveAccount));
 
             // 2. Write DTOs -> Entidad de Identity (Permanece igual)

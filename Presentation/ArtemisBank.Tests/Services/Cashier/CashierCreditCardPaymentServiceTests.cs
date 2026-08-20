@@ -34,8 +34,6 @@ namespace ArtemisBank.Tests.Services.Cashier
             _mockEmailService = new Mock<IEmailService>();
             _mockLogger = new Mock<ILogger<CashierCreditCardPaymentService>>();
 
-            // CORRECCIÓN: El constructor del servicio real usa TransactionProcessingService 
-            // en lugar de inyectar WriteRepos múltiples veces.
             _service = new CashierCreditCardPaymentService(
                 _mockSavingsReadRepo.Object,
                 _mockCreditCardReadRepo.Object,
@@ -150,8 +148,6 @@ namespace ArtemisBank.Tests.Services.Cashier
             Assert.False(result.HasError);
             Assert.Equal("Pago procesado exitosamente.", result.Error);
 
-            // CORRECCIÓN: Ahora verificamos que el procesador transaccional haya sido llamado, 
-            // ya que él es el encargado de la escritura en Base de Datos.
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(account.Id, vm.EffectiveAmount, false), Times.Once);
             _mockTransactionProcessor.Verify(p => p.UpdateCreditCardDebtAsync(card.Id, vm.EffectiveAmount, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Once);

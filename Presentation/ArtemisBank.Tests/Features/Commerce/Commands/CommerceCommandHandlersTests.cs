@@ -5,9 +5,6 @@ using Core.Application.Features.Commerces.Commands.CreateCommerce;
 using Core.Application.Features.Commerces.Commands.ToggleCommerceStatus;
 using Core.Application.Features.Commerces.Commands.UpdateCommerce;
 using Moq;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.Commerces.Commands
 {
@@ -21,7 +18,7 @@ namespace ArtemisBank.Tests.Features.Commerces.Commands
         }
 
         // ==========================================
-        // CreateCommerceCommand[cite: 24]
+        // CreateCommerceCommand
         // ==========================================
 
         [Fact]
@@ -49,7 +46,7 @@ namespace ArtemisBank.Tests.Features.Commerces.Commands
         }
 
         // ==========================================
-        // UpdateCommerceCommand[cite: 26]
+        // UpdateCommerceCommand
         // ==========================================
 
         [Fact]
@@ -77,7 +74,7 @@ namespace ArtemisBank.Tests.Features.Commerces.Commands
         }
 
         // ==========================================
-        // ToggleCommerceStatusCommand[cite: 25]
+        // ToggleCommerceStatusCommand
         // ==========================================
 
         [Fact]

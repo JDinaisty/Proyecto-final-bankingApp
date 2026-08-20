@@ -8,12 +8,7 @@ using Core.Application.Features.Users.Commands.ToggleUserStatus;
 using Core.Application.Features.Users.Commands.UpdateUser;
 using Core.Domain.Entities;
 using Moq;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.Users.Commands
 {
@@ -31,7 +26,7 @@ namespace ArtemisBank.Tests.Features.Users.Commands
         }
 
         // ==========================================
-        // CreateCommerceUserCommand[cite: 8]
+        // CreateCommerceUserCommand
         // ==========================================
 
         [Fact]
@@ -110,7 +105,7 @@ namespace ArtemisBank.Tests.Features.Users.Commands
         }
 
         // ==========================================
-        // CreateUserCommand[cite: 9]
+        // CreateUserCommand
         // ==========================================
 
         [Fact]
@@ -129,7 +124,7 @@ namespace ArtemisBank.Tests.Features.Users.Commands
         }
 
         // ==========================================
-        // ToggleUserStatusCommand[cite: 10]
+        // ToggleUserStatusCommand
         // ==========================================
 
         [Fact]
@@ -148,7 +143,7 @@ namespace ArtemisBank.Tests.Features.Users.Commands
         }
 
         // ==========================================
-        // UpdateUserCommand[cite: 11]
+        // UpdateUserCommand
         // ==========================================
 
         [Fact]

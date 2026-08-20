@@ -1,10 +1,5 @@
-﻿using Xunit;
-using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using Moq;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
 using ArtemisBankLogic.Services.Admin;
 using ArtemisBankLogic.ViewModels.CreditCardVM;
 using ArtemisBankLogic.DTOs.CreditCard;
@@ -20,7 +15,6 @@ namespace ArtemisBank.Tests.Services.Admin
 {
     public class CreditCardServiceTests
     {
-        // SOLUCIÓN: Definición explícita de tipos genéricos en los mocks
         private readonly Mock<IGenericReadRepository<CreditCard>> _mockCardReadRepo;
         private readonly Mock<IGenericWriteRepository<CreditCard>> _mockCardWriteRepo;
         private readonly Mock<IUserQueriesService> _mockUserQueriesService;
@@ -217,7 +211,7 @@ namespace ArtemisBank.Tests.Services.Admin
                 Id = cardId,
                 CurrentDebt = 0, // No tiene deuda
                 Status = "Activa",
-                CardNumber = "1234567890123456", // <--- ¡ESTO ES VITAL!
+                CardNumber = "1234567890123456",
                 ClientId = Guid.NewGuid()
             };
             var vm = new CreditCardUpdateLimitViewModel { Id = cardId, CreditLimit = 70000m };
@@ -228,7 +222,6 @@ namespace ArtemisBank.Tests.Services.Admin
             var result = await _service.UpdateLimitAsync(cardId, vm);
 
             Assert.False(result.HasError);
-            // CORRECCIÓN: Se agrega <CreditCard> al tipo de la acción delegada
             _mockCardWriteRepo.Verify(r => r.UpdateAsync(cardId, It.IsAny<Action<CreditCard>>()), Times.Once);
         }
 
@@ -260,7 +253,7 @@ namespace ArtemisBank.Tests.Services.Admin
                 Id = cardId,
                 CurrentDebt = 0, // No tiene deuda
                 Status = "Activa",
-                CardNumber = "1234567890123456", // <--- ¡ESTO ES VITAL!
+                CardNumber = "1234567890123456",
                 ClientId = Guid.NewGuid()
             };
 
@@ -270,7 +263,6 @@ namespace ArtemisBank.Tests.Services.Admin
             var result = await _service.CancelAsync(cardId);
 
             Assert.False(result.HasError);
-            // CORRECCIÓN: Se agrega <CreditCard> al tipo de la acción delegada
             _mockCardWriteRepo.Verify(r => r.UpdateAsync(cardId, It.IsAny<Action<CreditCard>>()), Times.Once);
         }
     }

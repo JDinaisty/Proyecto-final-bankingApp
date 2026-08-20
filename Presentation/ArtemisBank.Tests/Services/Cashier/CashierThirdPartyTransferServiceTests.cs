@@ -10,11 +10,7 @@ using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Cashier
 {
@@ -36,7 +32,6 @@ namespace ArtemisBank.Tests.Services.Cashier
             _mockEmailService = new Mock<IEmailService>();
             _mockLogger = new Mock<ILogger<CashierThirdPartyTransferService>>();
 
-            // Ajustado al constructor real de 4 argumentos de CashierThirdPartyTransferService
             _service = new CashierThirdPartyTransferService(
                 _mockSavingsReadRepo.Object,
                 _mockUserQueriesService.Object,

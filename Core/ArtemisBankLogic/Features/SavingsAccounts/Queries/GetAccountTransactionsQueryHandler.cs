@@ -36,7 +36,6 @@ namespace ArtemisBankLogic.Features.SavingsAccounts.Queries
 
             int pageSize = request.PageSize > 20 ? 20 : request.PageSize;
 
-            // Asegúrate que tu repositorio genérico esté incluyendo el Include(a => a.Transactions)
             var allAccounts = await _savingsReadRepo.GetAllAsync(null, "Transactions");
             var account = allAccounts.FirstOrDefault(a => a.AccountNumber == request.AccountNumber);
 

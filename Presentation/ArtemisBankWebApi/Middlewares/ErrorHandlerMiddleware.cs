@@ -24,7 +24,6 @@ namespace ArtemisBankWebApi.Middlewares
         {
             try
             {
-                // Deja que la petición siga su curso normal
                 await _next(context);
             }
             catch (Exception error)

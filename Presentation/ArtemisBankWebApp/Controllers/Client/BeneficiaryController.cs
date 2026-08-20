@@ -23,7 +23,6 @@ namespace ArtemisBankWebApp.Controllers.Client
             var clientId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var response = await _beneficiaryService.GetAllByClientIdAsync(clientId!);
 
-            // Asumiendo que tu response devuelve el ResponseDto y la Data es la lista de ViewModel
             var beneficiaries = response.Data ?? new List<BeneficiaryViewModel>();
 
             return View(beneficiaries);

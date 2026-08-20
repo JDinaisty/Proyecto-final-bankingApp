@@ -9,12 +9,7 @@ using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Admin
 {
@@ -115,7 +110,6 @@ namespace ArtemisBank.Tests.Services.Admin
             var userDto = new UserReadDto(commerceId, "comm01", "Comercio", "Test", "123", "c@test.com", "Comercio", true, DateTime.UtcNow);
             var usersResponse = new ResponseDto<List<UserReadDto>> { HasError = false, Error = string.Empty, Data = new List<UserReadDto> { userDto } };
 
-            // Ajusta este Setup si IUserQueriesService tiene parámetros distintos
             _mockUserQueriesService.Setup(s => s.GetAllAsync(null)).ReturnsAsync(usersResponse);
 
             var result = await _service.GetAllAsync("activo");
@@ -258,7 +252,6 @@ namespace ArtemisBank.Tests.Services.Admin
             _mockCommerceReadRepo.Setup(r => r.GetFirstOrDefaultAsync(It.IsAny<Expression<Func<Commerce, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(commerce);
 
-            // CORRECCIÓN DEFINITIVA: Aseguramos el tipado correcto y mapeamos el ID del usuario al del comercio usando parámetros nombrados
             var userDto = new UserReadDto(
                 id: commerceId, // Mapeamos el ID para asegurar la vinculación lógica del servicio
                 UserName: "comm01",

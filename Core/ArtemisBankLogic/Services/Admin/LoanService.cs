@@ -167,7 +167,6 @@ namespace ArtemisBankLogic.Services.Admin
 
                 await _transactionProcessor.CreateTransactionAsync(disbursementTx);
 
-                // Regla: Creación de préstamos[cite: 35]
                 _logger.LogInformation("Creación de préstamo exitosa. Préstamo {LoanNumber} asignado al cliente {ClientId} por un monto de {Amount}. Admin: {AdminUser}",
                     newLoan.LoanNumber, vm.ClientId, vm.CapitalAmount, adminUserName);
 
@@ -276,7 +275,6 @@ namespace ArtemisBankLogic.Services.Admin
 
         private async Task<decimal> CalculateAverageSystemDebtAsync()
         {
-            // (Código de cálculo sin cambios para ahorrar espacio visual, su funcionamiento es correcto)
             var activeClientsR = await _userQueriesService.GetUsersByRoleAsync("Cliente", true);
             var activeClients = activeClientsR.Data;
             if (activeClients == null || !activeClients.Any()) return 0;

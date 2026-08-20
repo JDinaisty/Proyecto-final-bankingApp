@@ -42,8 +42,6 @@ namespace ArtemisBankWebApp.Controllers.Admin
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Generar el Origin a partir de la petición actual de la WebApp
-            // Esto es útil para que el backend construya enlaces en los correos (Ej. Activación de cuenta)
             var origin = $"{Request.Scheme}://{Request.Host.Value}";
 
             var response = await _userService.CreateUserAsync(model, origin);

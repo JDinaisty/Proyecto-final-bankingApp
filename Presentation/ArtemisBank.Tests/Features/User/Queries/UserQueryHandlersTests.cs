@@ -5,10 +5,6 @@ using Core.Application.Features.Users.Queries.GetAllUsers;
 using Core.Application.Features.Users.Queries.GetCommerceUsers;
 using Core.Application.Features.Users.Queries.GetUserById;
 using Moq;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.Users.Queries
 {
@@ -21,8 +17,8 @@ namespace ArtemisBank.Tests.Features.Users.Queries
             _mockUserService = new Mock<IUserService>();
         }
 
-        // ==========================================
-        // GetAllUsersQuery[cite: 12]
+        // =========================================
+        // GetAllUsersQuery
         // ==========================================
 
         [Fact]
@@ -48,7 +44,7 @@ namespace ArtemisBank.Tests.Features.Users.Queries
         }
 
         // ==========================================
-        // GetCommerceUsersQuery[cite: 13]
+        // GetCommerceUsersQuery
         // ==========================================
 
         [Fact]
@@ -75,7 +71,7 @@ namespace ArtemisBank.Tests.Features.Users.Queries
         }
 
         // ==========================================
-        // GetUserByIdQuery[cite: 14]
+        // GetUserByIdQuery
         // ==========================================
 
         [Fact]

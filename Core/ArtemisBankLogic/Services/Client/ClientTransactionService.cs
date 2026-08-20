@@ -8,9 +8,6 @@ using ArtemisBankLogic.ViewModels.ClientTransactionVM;
 using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services.Client
 {

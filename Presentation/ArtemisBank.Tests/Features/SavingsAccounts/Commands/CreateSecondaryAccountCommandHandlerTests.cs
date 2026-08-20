@@ -1,16 +1,11 @@
-﻿using Xunit;
-using Moq;
-using System;
-using System.Collections.Generic;
+﻿using Moq;
 using System.Linq.Expressions;
-using System.Threading;
-using System.Threading.Tasks;
 using ArtemisBankLogic.Features.SavingsAccounts.Commands;
 using Application.Interfaces.Generics;
 using Core.Domain.Entities;
 using Core.Application.Interfaces.Identity;
 using ArtemisBankLogic.DTOs.General;
-using Core.Application.DTOs.User; // FIX CS0246: Agregado el namespace correcto
+using Core.Application.DTOs.User;
 
 namespace ArtemisBank.Tests.Features.SavingsAccounts.Commands
 {
@@ -53,7 +48,6 @@ namespace ArtemisBank.Tests.Features.SavingsAccounts.Commands
                 InitialBalance = 5000
             };
 
-            // FIX CS7036: Mandamos los 9 parámetros exactos del record UserReadDto
             // Guid Id, UserName, FirstName, LastName, Identification, Email, Role, IsActive, CreatedAt
             var dummyUser = new UserReadDto(Guid.NewGuid(), "juanp", "Juan", "Pérez", "00100000000", "juan@test.com", "Cliente", true, DateTime.UtcNow);
 
@@ -94,7 +88,6 @@ namespace ArtemisBank.Tests.Features.SavingsAccounts.Commands
             var clientId = Guid.NewGuid();
             var command = new CreateSecondaryAccountCommand { ClientId = clientId, InitialBalance = 0 };
 
-            // FIX CS7036: Los 9 parámetros exactos
             var dummyUser = new UserReadDto(Guid.NewGuid(), "juanp", "Juan", "Pérez", "00100000000", "juan@test.com", "Cliente", true, DateTime.UtcNow);
 
             var userResponse = new ResponseDto<UserReadDto>

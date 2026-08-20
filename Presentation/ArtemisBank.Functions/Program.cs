@@ -1,14 +1,13 @@
-using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Builder;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
-using Infrastructure.Identity; // Tu namespace donde está AddPersistenceLayerIocForWebApp
+using Infrastructure.Identity;
 using ArtemisBankLogic.Interfaces.Services.Admin;
 using ArtemisBankLogic.Services.Admin;
 
 var builder = FunctionsApplication.CreateBuilder(args);
 
-// Configuramos la aplicación (Esto arregla la advertencia AZFW001)
+// Configuramos la aplicación
 builder.ConfigureFunctionsWebApplication();
 
 // Agregamos tus capas de base de datos

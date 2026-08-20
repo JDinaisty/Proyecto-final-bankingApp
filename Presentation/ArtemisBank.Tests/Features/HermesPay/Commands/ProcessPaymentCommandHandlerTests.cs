@@ -1,10 +1,5 @@
-﻿using Xunit;
-using Moq;
-using System;
-using System.Collections.Generic;
-using System.Linq.Expressions; // <- AGREGADO PARA ARREGLAR EL ERROR CS0854
-using System.Threading;
-using System.Threading.Tasks;
+﻿using Moq;
+using System.Linq.Expressions;
 using ArtemisBankLogic.Features.HermesPay.Commands;
 using Application.Interfaces.Generics;
 using Core.Domain.Entities;
@@ -79,14 +74,12 @@ namespace ArtemisBank.Tests.Features.HermesPay.Commands
             // Simulamos que la base de datos devuelve un Comercio Activo
             var commerce = new Commerce { Id = commerceId, IsActive = true, Name = "Tienda Prueba" };
 
-            // FIX CS0854: Usamos It.IsAny para indicar a Moq qué hacer con los parámetros opcionales
             _mockCommerceReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Commerce, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<Commerce> { commerce });
 
             // Simulamos que la base de datos devuelve una Cuenta Principal Activa
             var savingsAccount = new SavingsAccount { Id = Guid.NewGuid(), Type = "Principal", Status = "Activa", AccountNumber = "123456789", Balance = 0 };
 
-            // FIX CS0854 aplicado aquí también
             _mockSavingsReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<SavingsAccount, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<SavingsAccount> { savingsAccount });
 
@@ -101,7 +94,6 @@ namespace ArtemisBank.Tests.Features.HermesPay.Commands
                 CurrentDebt = 1000 // Tiene 4000 disponibles, el pago es de 500, así que pasa.
             };
 
-            // FIX CS0854 aplicado aquí también
             _mockCardReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<CreditCard, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<CreditCard> { card });
 
@@ -133,7 +125,6 @@ namespace ArtemisBank.Tests.Features.HermesPay.Commands
             };
 
             // Simulamos que la base de datos devuelve una lista vacía (no hay comercios)
-            // FIX CS0854 aplicado aquí también
             _mockCommerceReadRepo.Setup(r => r.GetAllAsync(It.IsAny<Expression<Func<Commerce, bool>>>(), It.IsAny<string[]>()))
                 .ReturnsAsync(new List<Commerce>());
 

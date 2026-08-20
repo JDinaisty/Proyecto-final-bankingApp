@@ -1,9 +1,5 @@
-﻿using Xunit;
-using Moq;
-using System;
-using System.Collections.Generic;
+﻿using Moq;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
 using ArtemisBankLogic.Services.Admin;
 using ArtemisBankLogic.ViewModels.SavingsAccountVM;
 using Application.Interfaces.Generics;
@@ -11,7 +7,6 @@ using Core.Domain.Entities;
 using Core.Application.Interfaces.Identity;
 using ArtemisBankLogic.DTOs.General;
 using Core.Application.DTOs.User;
-using Application.DTOs;
 using AutoMapper;
 using Microsoft.Extensions.Logging;
 using ArtemisBankLogic.Interfaces.Services;
@@ -38,7 +33,6 @@ namespace ArtemisBank.Tests.Services.Admin
             _mockMapper = new Mock<IMapper>();
             _mockLogger = new Mock<ILogger<SavingsAccountService>>();
 
-            // CORRECCIÓN: Firma exacta de 6 argumentos del constructor real de SavingsAccountService
             _service = new SavingsAccountService(
                 _mockSavingsReadRepo.Object,
                 _mockLoanReadRepo.Object,
@@ -89,7 +83,6 @@ namespace ArtemisBank.Tests.Services.Admin
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificaciones mediante el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.CreateSavingsAccountAsync(It.IsAny<SavingsAccount>()), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Once);
         }
@@ -126,7 +119,6 @@ namespace ArtemisBank.Tests.Services.Admin
 
             Assert.False(result.HasError);
 
-            // CORRECCIÓN: Verificaciones mediante el TransactionProcessor
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Exactly(2));
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(principalId, 3000m, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CancelSavingsAccountAsync(secondaryId), Times.Once);

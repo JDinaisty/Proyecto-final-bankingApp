@@ -2,8 +2,6 @@
 using ArtemisBankLogic.Interfaces.Services;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Threading.Tasks;
 
 namespace ArtemisBankLogic.Services
 {

@@ -10,11 +10,7 @@ using Core.Application.Interfaces.Identity;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services.Cashier
 {
@@ -36,7 +32,6 @@ namespace ArtemisBank.Tests.Services.Cashier
             _mockTransactionProcessor = new Mock<ITransactionProcessingService>();
             _mockLogger = new Mock<ILogger<CashierDepositService>>();
 
-            // CORRECCIÓN: Orden exacto (4 parámetros) según la firma del constructor real
             _service = new CashierDepositService(
                 _mockSavingsReadRepo.Object,
                 _mockUserQueriesService.Object,
@@ -131,7 +126,6 @@ namespace ArtemisBank.Tests.Services.Cashier
             Assert.False(result.HasError);
             Assert.Equal("Depósito realizado exitosamente.", result.Error);
 
-            // CORRECCIÓN: Verificamos que el procesador transaccional haya sido llamado para el depósito
             _mockTransactionProcessor.Verify(p => p.UpdateSavingsAccountBalanceAsync(account.Id, vm.Amount, true), Times.Once);
             _mockTransactionProcessor.Verify(p => p.CreateTransactionAsync(It.IsAny<Transaction>()), Times.Once);
 

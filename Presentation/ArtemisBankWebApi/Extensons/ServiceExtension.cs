@@ -29,8 +29,8 @@ namespace RealEstateApi.Extensions
                 {
                     Name = "Authorization",
                     In = ParameterLocation.Header,
-                    Type = SecuritySchemeType.Http, // Cambiado de ApiKey a Http
-                    Scheme = "Bearer",              // Esto le dice a Swagger que agregue "Bearer " automáticamente
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "Bearer",  
                     BearerFormat = "JWT",
                     Description = "Ingrese su token JWT directamente (sin escribir la palabra 'Bearer' delante)."
                 });

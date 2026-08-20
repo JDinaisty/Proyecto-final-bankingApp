@@ -5,10 +5,6 @@ using Core.Application.Features.CreditCards.Commands.CancelCreditCard;
 using Core.Application.Features.CreditCards.Commands.CreateCreditCard;
 using Core.Application.Features.CreditCards.Commands.UpdateCreditCardLimit;
 using Moq;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.CreditCards.Commands
 {
@@ -71,7 +67,6 @@ namespace ArtemisBank.Tests.Features.CreditCards.Commands
         [Fact]
         public async Task CreateCreditCard_ShouldThrowFormatException_WhenClientIdIsInvalidGuid()
         {
-            // Nota: Dado que el handler hace Guid.Parse directamente sin TryParse, esperamos que lance la excepción.
             var handler = new CreateCreditCardCommandHandler(_mockCreditCardService.Object);
             var command = new CreateCreditCardCommand { ClientId = "invalid-guid", CreditLimit = 15000m };
 

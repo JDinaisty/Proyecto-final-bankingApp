@@ -8,9 +8,6 @@ using Core.Application.Features.Account.Commands.ForgotPassword;
 using Core.Application.Features.Account.Commands.ResetPassword;
 using Core.Application.Interfaces.Identiti;
 using Moq;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.Account.Commands
 {
@@ -28,7 +25,7 @@ namespace ArtemisBank.Tests.Features.Account.Commands
         }
 
         // ==========================================
-        // AuthenticateCommand[cite: 20]
+        // AuthenticateCommand
         // ==========================================
 
         [Fact]
@@ -49,7 +46,7 @@ namespace ArtemisBank.Tests.Features.Account.Commands
         }
 
         // ==========================================
-        // ConfirmAccountCommand[cite: 21]
+        // ConfirmAccountCommand
         // ==========================================
 
         [Fact]
@@ -68,7 +65,7 @@ namespace ArtemisBank.Tests.Features.Account.Commands
         }
 
         // ==========================================
-        // ForgotPasswordCommand[cite: 22]
+        // ForgotPasswordCommand
         // ==========================================
 
         [Fact]
@@ -89,7 +86,7 @@ namespace ArtemisBank.Tests.Features.Account.Commands
         }
 
         // ==========================================
-        // ResetPasswordCommand[cite: 23]
+        // ResetPasswordCommand
         // ==========================================
 
         [Fact]

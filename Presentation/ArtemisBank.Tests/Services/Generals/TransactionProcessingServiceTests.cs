@@ -3,9 +3,6 @@ using ArtemisBankLogic.Services;
 using Core.Domain.Entities;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Services
 {

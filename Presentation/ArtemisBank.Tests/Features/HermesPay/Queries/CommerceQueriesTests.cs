@@ -1,11 +1,5 @@
-﻿using Xunit;
-using Moq;
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
+﻿using Moq;
 using ArtemisBankLogic.Features.HermesPay.Queries;
-using ArtemisBankLogic.DTOs.General;
 using Core.Domain.Entities;
 using Application.Interfaces.Generics;
 

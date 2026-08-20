@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Core.Application.Interfaces.Identity;
 
 namespace ArtemisBankLogic.Features.Loans.Commands
 {
@@ -21,6 +22,7 @@ namespace ArtemisBankLogic.Features.Loans.Commands
         private readonly IGenericWriteRepository<SavingsAccount> _savingsWriteRepo;
         private readonly IGenericReadRepository<CreditCard> _creditCardReadRepo;
         private readonly IGenericWriteRepository<Transaction> _transactionWriteRepo;
+        private readonly IUserQueriesService _userQueriesService;
         private readonly IEmailService _emailService;
 
         public CreateLoanCommandHandler(
@@ -30,7 +32,8 @@ namespace ArtemisBankLogic.Features.Loans.Commands
             IGenericWriteRepository<SavingsAccount> savingsWriteRepo,
             IGenericReadRepository<CreditCard> creditCardReadRepo,
             IGenericWriteRepository<Transaction> transactionWriteRepo,
-            IEmailService emailService)
+            IEmailService emailService,
+            IUserQueriesService userQueriesService)
         {
             _loanReadRepo = loanReadRepo;
             _loanWriteRepo = loanWriteRepo;
@@ -39,6 +42,7 @@ namespace ArtemisBankLogic.Features.Loans.Commands
             _creditCardReadRepo = creditCardReadRepo;
             _transactionWriteRepo = transactionWriteRepo;
             _emailService = emailService;
+            _userQueriesService = userQueriesService;
         }
 
         public async Task<CreateLoanResponse> Handle(CreateLoanCommand request, CancellationToken cancellationToken)
@@ -205,8 +209,9 @@ namespace ArtemisBankLogic.Features.Loans.Commands
             }
             catch (Exception)
             {
-                // Silencioso, como manda la regla: "Si ocurre un error al enviar el correo, el préstamo no debe eliminarse ni revertirse."
             }
+
+            var user = await _userQueriesService.GetByIdAsync(request.ClientId);
 
             // 8. Preparar respuesta exitosa (201 Created)
             return new CreateLoanResponse
@@ -217,7 +222,7 @@ namespace ArtemisBankLogic.Features.Loans.Commands
                     id = loan.Id,
                     loanNumber = loan.LoanNumber,
                     clientId = request.ClientId,
-                    clientFullName = "Cliente", // Cuando implementes el endpoint GET puedes hacer Join con Identity
+                    clientFullName = $"{user.Data.FirstName} {user.Data.LastName}",
                     capitalAmount = request.CapitalAmount,
                     termInMonths = request.TermInMonths,
                     annualInterestRate = request.AnnualInterestRate,

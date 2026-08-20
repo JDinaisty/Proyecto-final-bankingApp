@@ -4,10 +4,6 @@ using ArtemisBankLogic.Interfaces.Services;
 using Core.Application.Features.Commerces.Queries.GetAllCommerces;
 using Core.Application.Features.Commerces.Queries.GetCommerceById;
 using Moq;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-using Xunit;
 
 namespace ArtemisBank.Tests.Features.Commerces.Queries
 {
@@ -21,7 +17,7 @@ namespace ArtemisBank.Tests.Features.Commerces.Queries
         }
 
         // ==========================================
-        // GetAllCommercesQuery[cite: 27]
+        // GetAllCommercesQuery
         // ==========================================
 
         [Fact]
@@ -69,7 +65,7 @@ namespace ArtemisBank.Tests.Features.Commerces.Queries
         }
 
         // ==========================================
-        // GetCommerceByIdQuery[cite: 28]
+        // GetCommerceByIdQuery
         // ==========================================
 
         [Fact]

@@ -15,7 +15,6 @@ namespace Core.Application.DTOs.SavingsAccounts
         DateTime CreatedAt
     ) : ReadDto(id)
     {
-        // CONSTRUCTOR VACÍO ADAPTADO PARA AUTOMAPPER
         public SavingsAccountReadDto() : this(
             Guid.Empty,          // id
             string.Empty,        // AccountNumber
